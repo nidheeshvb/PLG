@@ -18,7 +18,7 @@ Today, messages sent through the forms are only kept in the website's admin area
 
 ![Home page form](client-action-items/1-home-form.png)
 
-1. Where should these messages go? For example "email to hello@…" or "add to HubSpot". If HubSpot, please add us as a user on your HubSpot account.
+1. Where should these messages go? For example "email to hello@…" or "add to HubSpot".
 
    **Your answer:**
 
@@ -44,19 +44,11 @@ Today, messages sent through the forms are only kept in the website's admin area
 
 Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you.
 
-4. Do you want to receive CVs?
+4. How long should CVs be kept?
 
    **Your answer:**
 
-5. Who may open them?
-
-   **Your answer:**
-
-6. How long should they be kept?
-
-   **Your answer:**
-
-7. Are PDF and Word files up to 10 MB fine?
+5. Are PDF and Word files up to 10 MB fine?
 
    **Your answer:**
 
@@ -68,7 +60,7 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 **Decided:** on the first visit, the site asks the visitor to accept or refuse cookies, using Cookiebot (free plan). Cookiebot also writes the list of cookies for the Cookies page.
 
-8. Please create a free Cookiebot account in PLG's name and add us as a user.
+6. Please create a free Cookiebot account in PLG's name and add us as a user.
 
    **Your answer (done / not yet):**
 
@@ -89,15 +81,15 @@ About the free plan:
 
 **Decided:** when a visitor accepts cookies, visits are counted with Google Analytics. It's free and shows how many people visit, which pages they read and where they come from.
 
-9. Please create a Google Analytics account in PLG's name and add us as a user.
+7. Please create a Google Analytics account in PLG's name and add us as a user.
 
    **Your answer (done / not yet):**
 
-10. Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.
+8. Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.
 
     **Your answer:**
 
-11. Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.
+9. Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.
 
     **Your answer:**
 
@@ -115,13 +107,13 @@ About the free plan:
 
 Today the icons open the Instagram and LinkedIn home pages.
 
-12. Send us the links to your real pages.
+10. Send us the links to your real pages.
 
     **Instagram:**
 
     **LinkedIn:**
 
-13. Do you want other channels too, for example X or YouTube? If yes, send those links.
+11. Do you want other channels too, for example X or YouTube? If yes, send those links.
 
     **Your answer:**
 
@@ -133,7 +125,7 @@ You'll update the website yourselves in its admin area (`/admin`). We'll give yo
 
 You can also add other people: open **Users**, add the person's name and email, set a starting password and give it to them privately (not by email). They can change it after they sign in. Everyone you add has the same full access.
 
-14. Who should get the first account?
+12. Who should get the first account?
 
     **Name:**
 
