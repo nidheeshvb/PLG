@@ -285,7 +285,7 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
 | App | DigitalOcean App Platform: one always-on Node app (`next start`), the same as on EC2. Automatic restart, zero-downtime deploys from GitHub, one-click rollback. Size 2 GB (1 GB to test) |
 | Database | DigitalOcean Managed PostgreSQL (UTF-8): daily backups, 7-day point-in-time restore. Optional standby node (~US$15/month) for about 1-minute failover |
 | Media | DigitalOcean Spaces with its CDN, through the existing S3 adapter (`S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY`, `MEDIA_PUBLIC_URL`). 250 GB + 1 TB transfer included. A separate private bucket for CVs later |
-| CDN, DNS, firewall | Cloudflare free plan in front of the app |
+| CDN, DNS, firewall | Cloudflare free plan in front of the app. **DNS decided 2026-11-22 (Route 1):** PLG's domain stays registered at GoDaddy, and only its nameservers move to Cloudflare. Before the switch, check every imported record against GoDaddy (email MX/SPF/DKIM, other subdomains, verification records). The old site keeps running until launch day, when one record changes. A `staging.` record can be added at any time. Videos and media are served from the Spaces CDN, not proxied through Cloudflare (Cloudflare's free-plan terms on serving video) |
 | Region | No UAE data centre: Frankfurt or Bangalore. App, database and Spaces in the same region, so first-time image optimisation reads the originals quickly |
 | Cost | About US$45/month at list prices, monthly, no contract |
 
@@ -464,7 +464,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Firewall | AWS WAF | Optional |
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
 | Email | Amazon SES (SMTP adapter built in, switched on by `SMTP_HOST`) | Client decision needed; code ready |
-| Server sizing & cost | Depends on expected monthly visitors | **Client input needed** |
+| Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Client decision needed** (Option B replaced on 22 Nov 2026) |
 | Form destinations | CMS inbox now; notification email and HubSpot (enquiries) later, as an env-gated integration | Client decision needed (`docs/client-action-items.md` A1–A2) |
 | Cookie consent & analytics | Platform to be chosen | Client decision needed |

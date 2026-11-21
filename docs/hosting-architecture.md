@@ -2,7 +2,7 @@
 
 _Local copy of the Google Doc "PLG Acachet: Proposed Hosting Architecture", prepared 12 November 2026._
 _Source: https://docs.google.com/document/d/14CcWwoTUNQkkwt1IuCfE7VIPfJSv9roqHMVf5_4o5S4/edit_
-_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026, and the video section shortened the same day (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
+_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026, the video section shortened and a "Visitors and bandwidth" section added the same day (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
 
 > **Status:** this is the production architecture the project is being built for. Decisions may change later; the application keeps every external service (storage, CDN invalidation, email) behind environment variables so it can be switched without code changes.
 
@@ -33,7 +33,7 @@ Option B runs the same website on DigitalOcean's managed services, with Cloudfla
 
 | # | Component | Service | Purpose |
 |---|---|---|---|
-| 1 | DNS | Cloudflare (free plan) | Domain management and routing |
+| 1 | DNS | Cloudflare (free plan). The domain stays registered at GoDaddy; only its nameservers point to Cloudflare | Domain management and routing |
 | 2 | SSL certificate | Cloudflare and DigitalOcean App Platform (included) | Free HTTPS certificates with automatic renewal |
 | 3 | Content delivery network (CDN) | Cloudflare (free plan) and the DigitalOcean Spaces CDN (included) | Caches pages, images and videos on servers close to visitors, including locations in the UAE |
 | 4 | Application server | DigitalOcean App Platform | Runs the website (Next.js) and the content management system (Payload CMS). Restarts automatically if it fails, and updates go live without downtime |
@@ -49,7 +49,7 @@ Option B runs the same website on DigitalOcean's managed services, with Cloudfla
 - **Database failure:** DigitalOcean restores the database from its backups. A standby database (about US$15 per month more) can be added to switch over in about a minute. Content deleted by mistake can be restored to any point in the last 7 days.
 - **Updates:** each release goes live without downtime and can be rolled back to the previous version in one step.
 - **Storage:** the site uses less than 10 MB of media today and is expected to grow by about 0.5 GB a year. The 250 GB included lasts for many years, and more can be added at any time.
-- **Cost:** about US$45 per month at current list prices, billed monthly with no contract. We will confirm the figures once the expected monthly visitors are known.
+- **Cost:** about US$45 per month at current list prices, billed monthly with no contract. This covers up to about 100,000 visitors a month.
 
 ## How images and videos load fast
 
@@ -68,6 +68,18 @@ We reviewed the current site's media. It has two video files, both short:
 
 For now, these videos are stored with the other media in the storage service of the chosen setup (Amazon S3, or DigitalOcean Spaces in Option B) and delivered through its CDN, so no separate video service is needed. If the site later needs to handle more or longer videos, for example full case-study films with a player, we will consider a video service such as Bunny Stream.
 
+## Visitors and bandwidth
+
+Both setups include about 1 TB of data transfer each month at no extra cost. A typical visit uses about 8 MB, most of it the homepage video, so the current plan handles up to about 100,000 visitors a month without buying more bandwidth. If the site gets more than 100,000 visitors a month, we will need to consider buying more bandwidth, which is billed by usage.
+
+To check the current site's monthly visitors in Google Analytics:
+
+1. Sign in at analytics.google.com and open the property for the current website.
+2. In the left menu, go to Reports, then Acquisition, then Traffic acquisition.
+3. At the top right, set the date range to one month, for example last month or the busiest month of the year.
+4. Read the totals at the top of the table: Users (visitors) and Sessions (visits).
+5. Only if either number is above 100,000, please send us the monthly figures for the last 12 months.
+
 ## Next steps
 
-- Confirm expected monthly visitors so we can size the server and database and prepare a cost estimate.
+- Check monthly visitors in Google Analytics (see Visitors and bandwidth). Only if they are above 100,000 a month, send us the figures so we can plan extra bandwidth.

@@ -77,99 +77,140 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
 td ul{margin:6px 0 0;padding-left:18px;gap:2px}
 td p+p{margin-top:8px}
 </style>
+<style>
+figure.shot{margin:4px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;max-width:760px}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--surface)}
+ol.qs{margin:4px 0 0;padding-left:28px;display:flex;flex-direction:column;gap:14px}
+ol.qs li::marker{color:var(--accent);font-weight:600}
+.ans{margin-top:8px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:14px;max-width:70ch}
+.ans b{color:var(--fg)}
+.ans + .ans{margin-top:6px}
+.sub{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+</style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>What we need from you</h1>
-    <div class="meta"><span>Last updated 19 November 2026</span><span>For: PLG Acachet marketing team</span><span class="pill plan">4 answers · 3 accounts</span></div>
+    <div class="meta"><span>Last updated 22 November 2026</span><span>For: PLG Acachet marketing team</span><span class="pill plan">14 questions</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
     <p>Contents</p>
     <ol>
-      <li><a href="#happen">What should happen</a></li>
+      <li><a href="#forms">Forms</a></li>
+      <li><a href="#cookies">Cookies and visitor statistics</a></li>
+      <li><a href="#social">Social links in the footer</a></li>
       <li><a href="#editors">Who will edit the website?</a></li>
-      <li><a href="#decided">Already decided</a></li>
-      <li><a href="#next">What happens next</a></li>
     </ol>
   </nav>
 
   <main>
     <section id="intro">
       <p class="lead">All pages of the new website are built, as in the approved design. A few parts are on the site but don't do their final job yet, because we need your answer or access to one of your accounts.</p>
-      <p><b>How to use this document:</b> please fill in the empty cells and send us what the <b>Note</b> column asks for. Everything here is needed before the site goes live.</p>
+      <p><b>How to use this document:</b> write your answer after each <b>Your answer:</b>. Everything here is needed before the site goes live.</p>
       <p>Page addresses are written without the domain, for example <code>/contact</code>. Add them to the website address to open the page.</p>
     </section>
 
-    <section id="happen">
-      <h2><span>01</span>What should happen</h2>
-      <p>One row for each part of the site we need to know more about. Where <b>What should happen</b> is empty (shaded), please write your answer in your own words. Rows marked <b>Decided</b> need no answer, only what the Note asks for.</p>
-      <div class="table"><table>
-        <thead><tr><th>Section / element</th><th>Action</th><th>What should happen</th><th>Note</th></tr></thead>
-        <tbody>
-          <tr><td class="wrap">Home page form (<code>/#contact</code>)</td><td class="wrap">A visitor sends it</td><td class="fill"></td><td class="wrap">Tell us where these messages should go, for example "add to HubSpot" or "email to hello@…". Today they are only kept in the website's admin area, and nobody is told when one arrives. If HubSpot: we need access to your HubSpot account.</td></tr>
-          <tr><td class="wrap">Contact page form (<code>/contact</code>)</td><td class="wrap">A visitor sends it</td><td class="fill"></td><td class="wrap">Same as above.</td></tr>
-          <tr><td class="wrap">Job application form, Join Us page (<code>/about/join#apply</code>)</td><td class="wrap">A visitor sends it</td><td class="fill"></td><td class="wrap">For example "email to careers@…" or "send to our recruiting system" (tell us which one).</td></tr>
-          <tr><td class="wrap">CV box on the job application form (<code>/about/join#apply</code>)</td><td class="wrap">A visitor adds a CV</td><td class="fill"></td><td class="wrap">Today the CV is <b>not sent</b>. Do you want to receive CVs? Who may open them? How long should they be kept? Are PDF and Word files up to 10 MB fine?</td></tr>
-          <tr><td class="wrap">Cookie banner (every page)</td><td class="wrap">First visit to the site</td><td class="wrap"><span class="dec">Decided:</span> ask the visitor to accept or refuse cookies (Cookiebot, free plan)</td><td class="wrap">
-            <p>Please create a free Cookiebot account in PLG's name and add us as a user. Cookiebot also writes the list of cookies for the Cookies page.</p>
-            <p><b>The free plan costs nothing.</b> It covers one website with up to 50 pages (ours has about 11).</p>
-            <p><b>What the free plan doesn't have</b> (the paid plan, about €7 a month, adds them):</p>
-            <ul>
-              <li>the banner is in one language only (English is fine for this site);</li>
-              <li>Cookiebot's standard look: no PLG logo or colours;</li>
-              <li>visitors are asked again <b>every month</b>, instead of once a year;</li>
-              <li>the site isn't re-checked for new cookies every month (we re-check when the site changes);</li>
-              <li>no email support.</li>
-            </ul>
-            <p><b>Other free options:</b></p>
-            <ul>
-              <li><b>CookieYes:</b> free up to 5,000 page views a month, then paid (from about $10 a month);</li>
-              <li><b>Silktide:</b> free with no limits, but keeps no record of visitors' choices, which is useful if you're ever asked to prove consent.</li>
-            </ul>
-          </td></tr>
-          <tr><td class="wrap">Visitor statistics (every page)</td><td class="wrap">A visitor accepts cookies</td><td class="wrap"><span class="dec">Decided:</span> count visits with Google Analytics</td><td class="wrap">
-            <p>Please create a Google Analytics account in PLG's name and add us as a user.</p>
-            <p>Google Analytics is the tool we usually use for websites like this one: it's free and shows how many people visit, which pages they read and where they come from.</p>
-            <p><b>Please tell us:</b></p>
-            <ul>
-              <li>Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.</li>
-              <li>Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.</li>
-            </ul>
-          </td></tr>
-          <tr><td class="wrap">"Manage Cookie Preferences" button, Cookies page (<code>/legal/cookies</code>)</td><td class="wrap">Click</td><td class="wrap"><span class="dec">Decided:</span> opens the visitor's cookie settings</td><td class="wrap">Nothing needed.</td></tr>
-          <tr><td class="wrap">Social icons in the footer (every page)</td><td class="wrap">Click</td><td class="wrap">Opens PLG's page on Instagram / LinkedIn</td><td class="wrap">Send the links to your real pages. Today they go to the Instagram / LinkedIn home pages. If you want other channels too (for example X or YouTube), tell us.</td></tr>
-        </tbody>
-      </table></div>
+    <section id="forms">
+      <h2><span>01</span>Forms</h2>
+      <p>Today, messages sent through the forms are only kept in the website's admin area, and nobody is told when one arrives.</p>
+
+      <div class="sub">
+        <h3>1.1 Home page form (<code>/#contact</code>)</h3>
+        <figure class="shot"><img src="client-action-items/1-home-form.png" alt="The enquiry form at the bottom of the Home page" width="1440" height="702" loading="lazy"><figcaption>Home page form</figcaption></figure>
+        <ol class="qs" start="1">
+          <li>Where should these messages go? For example "email to hello@…" or "add to HubSpot". If HubSpot, please add us as a user on your HubSpot account.<div class="ans"><b>Your answer:</b></div></li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <h3>1.2 Contact page form (<code>/contact</code>)</h3>
+        <figure class="shot"><img src="client-action-items/2-contact-form.png" alt="The enquiry form on the Contact page" width="1440" height="1092" loading="lazy"><figcaption>Contact page form</figcaption></figure>
+        <ol class="qs" start="2">
+          <li>Where should these messages go? You can write "same as 1".<div class="ans"><b>Your answer:</b></div></li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <h3>1.3 Job application form, Join Us page (<code>/about/join#apply</code>)</h3>
+        <figure class="shot"><img src="client-action-items/3-job-application-form.png" alt="The job application form on the Join Us page" width="1440" height="885" loading="lazy"><figcaption>Job application form</figcaption></figure>
+        <ol class="qs" start="3">
+          <li>Where should job applications go? For example "email to careers@…" or "send to our recruiting system" (tell us which one).<div class="ans"><b>Your answer:</b></div></li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <h3>1.4 CV box on the job application form (<code>/about/join#apply</code>)</h3>
+        <figure class="shot"><img src="client-action-items/4-cv-box.png" alt="The job application form with the CV box outlined in orange" width="724" height="709" loading="lazy" style="max-width:520px"><figcaption>The CV box (outlined)</figcaption></figure>
+        <p>Today the CV is <b>not sent</b>: visitors can pick a file, but it doesn't reach you.</p>
+        <ol class="qs" start="4">
+          <li>Do you want to receive CVs?<div class="ans"><b>Your answer:</b></div></li>
+          <li>Who may open them?<div class="ans"><b>Your answer:</b></div></li>
+          <li>How long should they be kept?<div class="ans"><b>Your answer:</b></div></li>
+          <li>Are PDF and Word files up to 10 MB fine?<div class="ans"><b>Your answer:</b></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="cookies">
+      <h2><span>02</span>Cookies and visitor statistics</h2>
+
+      <div class="sub">
+        <h3>2.1 Cookie banner (every page)</h3>
+        <p><span class="dec">Decided:</span> on the first visit, the site asks the visitor to accept or refuse cookies, using Cookiebot (free plan). Cookiebot also writes the list of cookies for the Cookies page.</p>
+        <ol class="qs" start="8">
+          <li>Please create a free Cookiebot account in PLG's name and add us as a user.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
+        </ol>
+        <p><b>About the free plan:</b> it costs nothing and covers one website with up to 50 pages (ours has about 11). What it doesn't have (the paid plan, about €7 a month, adds them):</p>
+        <ul>
+          <li>the banner is in one language only (English is fine for this site);</li>
+          <li>Cookiebot's standard look: no PLG logo or colours;</li>
+          <li>visitors are asked again <b>every month</b>, instead of once a year;</li>
+          <li>the site isn't re-checked for new cookies every month (we re-check when the site changes);</li>
+          <li>no email support.</li>
+        </ul>
+        <p><b>Other free options:</b></p>
+        <ul>
+          <li><b>CookieYes:</b> free up to 5,000 page views a month, then paid (from about $10 a month);</li>
+          <li><b>Silktide:</b> free with no limits, but keeps no record of visitors' choices, which is useful if you're ever asked to prove consent.</li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3>2.2 Visitor statistics (every page)</h3>
+        <p><span class="dec">Decided:</span> when a visitor accepts cookies, visits are counted with Google Analytics. It's free and shows how many people visit, which pages they read and where they come from.</p>
+        <ol class="qs" start="9">
+          <li>Please create a Google Analytics account in PLG's name and add us as a user.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
+          <li>Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.<div class="ans"><b>Your answer:</b></div></li>
+          <li>Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.<div class="ans"><b>Your answer:</b></div></li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <h3>2.3 "Manage Cookie Preferences" button, Cookies page (<code>/legal/cookies</code>)</h3>
+        <figure class="shot"><img src="client-action-items/5-cookie-preferences-button.png" alt="The Manage Cookie Preferences button outlined in orange on the Cookies page" width="1004" height="389" loading="lazy"><figcaption>The button (outlined)</figcaption></figure>
+        <p><span class="dec">Decided:</span> the button opens the visitor's cookie settings. Nothing needed from you.</p>
+      </div>
+    </section>
+
+    <section id="social">
+      <h2><span>03</span>Social links in the footer (every page)</h2>
+      <figure class="shot"><img src="client-action-items/6-footer-social-icons.png" alt="The site footer with the Instagram and LinkedIn icons outlined in orange" width="1440" height="118" loading="lazy"><figcaption>The social icons (outlined)</figcaption></figure>
+      <p>Today the icons open the Instagram and LinkedIn home pages.</p>
+      <ol class="qs" start="12">
+        <li>Send us the links to your real pages.<div class="ans"><b>Instagram:</b></div><div class="ans"><b>LinkedIn:</b></div></li>
+        <li>Do you want other channels too, for example X or YouTube? If yes, send those links.<div class="ans"><b>Your answer:</b></div></li>
+      </ol>
     </section>
 
     <section id="editors">
-      <h2><span>02</span>Who will edit the website?</h2>
+      <h2><span>04</span>Who will edit the website?</h2>
       <p>You'll update the website yourselves in its admin area (<code>/admin</code>). We'll give you <b>one account</b>. With it you can change, add and remove anything on the website, and read the messages sent through the forms.</p>
       <p>You can also add other people: open <b>Users</b>, add the person's name and email, set a starting password and give it to them privately (not by email). They can change it after they sign in. Everyone you add has the same full access.</p>
-      <p class="note"><b>Your answer:</b> the name and email of the person who should get the first account.</p>
-    </section>
-
-    <section id="decided">
-      <h2><span>03</span>Already decided</h2>
-      <p>Nothing needed from you. Tell us if you'd like any of these changed.</p>
-      <div class="table"><table>
-        <thead><tr><th>Topic</th><th>Decision</th></tr></thead>
-        <tbody>
-          <tr><td class="wrap">Scheduling a change to go live later</td><td class="wrap">Not used: changes go live when you click <b>Publish</b></td></tr>
-          <tr><td class="wrap">Arabic version</td><td class="wrap">Not planned. The site is in English</td></tr>
-          <tr><td class="wrap">Hosting</td><td class="wrap">Handled separately from this document</td></tr>
-        </tbody>
-      </table></div>
-    </section>
-
-    <section id="next">
-      <h2><span>04</span>What happens next</h2>
-      <ol class="steps">
-        <li>Fill in the empty cells and send this document back to us.</li>
-        <li>To give us access to an account (HubSpot, Google Analytics, Cookiebot), add us as a user. Please never send passwords by email or chat.</li>
-        <li>We'll set up each part as your answers arrive, and show you everything before the site goes live.</li>
+      <ol class="qs" start="14">
+        <li>Who should get the first account?<div class="ans"><b>Name:</b></div><div class="ans"><b>Email:</b></div></li>
       </ol>
     </section>
   </main>
