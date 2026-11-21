@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 20 November 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 22 November 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -278,6 +278,29 @@ flowchart LR
 
 The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-architecture.md`](hosting-architecture.md) (prepared 12 November 2026). Development proceeds on that basis. It may change later, so every external service is connected through environment variables and can be swapped without code changes (section B9).
 
+**Option B (DigitalOcean managed setup), in the hosting doc since 22 November 2026.** It replaced the 21 November AWS cost-optimised option. PLG chooses between the proposed AWS setup and Option B.
+
+| Area | Option B |
+|---|---|
+| App | DigitalOcean App Platform: one always-on Node app (`next start`), the same as on EC2. Automatic restart, zero-downtime deploys from GitHub, one-click rollback. Size 2 GB (1 GB to test) |
+| Database | DigitalOcean Managed PostgreSQL (UTF-8): daily backups, 7-day point-in-time restore. Optional standby node (~US$15/month) for about 1-minute failover |
+| Media | DigitalOcean Spaces with its CDN, through the existing S3 adapter (`S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY`, `MEDIA_PUBLIC_URL`). 250 GB + 1 TB transfer included. A separate private bucket for CVs later |
+| CDN, DNS, firewall | Cloudflare free plan in front of the app |
+| Region | No UAE data centre: Frankfurt or Bangalore. App, database and Spaces in the same region, so first-time image optimisation reads the originals quickly |
+| Cost | About US$45/month at list prices, monthly, no contract |
+
+- **One app instance:** Next.js keeps its page cache per instance, and `revalidatePath` only refreshes that instance's copy. Scaling to two instances would need a shared cache handler.
+- **App work if Option B is chosen:**
+  - set the Spaces endpoint for media (no code change expected; to verify);
+  - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
+  - an App Platform spec with the health check `/next/health`;
+  - check that 1 GB of memory is enough and that sharp works on the platform;
+  - the email provider (SES or Resend) through the existing SMTP switch.
+- **Storage measured on 22 November 2026:**
+  - media is 6.8 MB (41 files; the Home video is 4.5 MB of it);
+  - the database is well under 100 MB, and page history is capped at 30 versions per page;
+  - expected growth is about 0.5 GB a year (about 5 GB a year with heavy use).
+
 ## B1. Hosting requirements
 
 The application is a **long-running Node.js server** (not a static export): the CMS admin, API, form handling, preview and on-demand page rebuilds need a running server. That fits Amazon EC2.
@@ -442,5 +465,6 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
 | Email | Amazon SES (SMTP adapter built in, switched on by `SMTP_HOST`) | Client decision needed; code ready |
 | Server sizing & cost | Depends on expected monthly visitors | **Client input needed** |
+| Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Client decision needed** (Option B replaced on 22 Nov 2026) |
 | Form destinations | CMS inbox now; notification email and HubSpot (enquiries) later, as an env-gated integration | Client decision needed (`docs/client-action-items.md` A1–A2) |
 | Cookie consent & analytics | Platform to be chosen | Client decision needed |
