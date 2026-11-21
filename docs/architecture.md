@@ -287,7 +287,8 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
 | Media | DigitalOcean Spaces with its CDN, through the existing S3 adapter (`S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY`, `MEDIA_PUBLIC_URL`). 250 GB + 1 TB transfer included. A separate private bucket for CVs later |
 | CDN, DNS, firewall | Cloudflare free plan in front of the app. **DNS decided 2026-11-22 (Route 1):** PLG's domain stays registered at GoDaddy, and only its nameservers move to Cloudflare. Before the switch, check every imported record against GoDaddy (email MX/SPF/DKIM, other subdomains, verification records). The old site keeps running until launch day, when one record changes. A `staging.` record can be added at any time. Videos and media are served from the Spaces CDN, not proxied through Cloudflare (Cloudflare's free-plan terms on serving video) |
 | Region | No UAE data centre: Frankfurt or Bangalore. App, database and Spaces in the same region, so first-time image optimisation reads the originals quickly |
-| Cost | About US$45/month at list prices, monthly, no contract |
+| Cost | About US$45/month at list prices, monthly, no contract (live site only) |
+| Staging | Optional own small App Platform app plus a separate database in the same managed PostgreSQL cluster: about US$5–12/month extra (total about US$50–57). Can be switched off when not needed |
 
 - **One app instance:** Next.js keeps its page cache per instance, and `revalidatePath` only refreshes that instance's copy. Scaling to two instances would need a shared cache handler.
 - **App work if Option B is chosen:**

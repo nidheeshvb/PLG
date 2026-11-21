@@ -2,7 +2,7 @@
 
 _Local copy of the Google Doc "PLG Acachet: Proposed Hosting Architecture", prepared 12 November 2026._
 _Source: https://docs.google.com/document/d/14CcWwoTUNQkkwt1IuCfE7VIPfJSv9roqHMVf5_4o5S4/edit_
-_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026, the video section shortened and a "Visitors and bandwidth" section added the same day (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
+_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026, the video section shortened and "Visitors and bandwidth" and "Test (staging) site" sections added the same day (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
 
 > **Status:** this is the production architecture the project is being built for. Decisions may change later; the application keeps every external service (storage, CDN invalidation, email) behind environment variables so it can be switched without code changes.
 
@@ -41,6 +41,14 @@ Option B runs the same website on DigitalOcean's managed services, with Cloudfla
 | 6 | Media storage | DigitalOcean Spaces | Stores images, videos and documents uploaded through the CMS. 250 GB included |
 | 7 | Security | Cloudflare (free plan) | Firewall and protection against bots and DDoS attacks |
 | 8 | Monitoring | DigitalOcean alerts and an external uptime monitor | Uptime, performance and error alerts by email |
+
+## Test (staging) site
+
+A test site is a private copy of the website on its own address, for example a staging subdomain of the website's domain. PLG can review new pages, content and updates there before they go live, without affecting visitors.
+
+- **Setup:** its own small DigitalOcean app, and a separate database on the same database server as the live site, so test content never mixes with live content.
+- **Cost:** about US$5 to US$12 per month on top of Option B. The US$45 for Option B covers the live site only, so with the test site the total is about US$50 to US$57 per month.
+- **Optional:** the test site can be switched off when it is not needed, and added again later.
 
 ## How Option B keeps the site reliable
 
