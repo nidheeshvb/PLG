@@ -2,7 +2,7 @@
 
 _Local copy of the Google Doc "PLG Acachet: Proposed Hosting Architecture", prepared 12 November 2026._
 _Source: https://docs.google.com/document/d/14CcWwoTUNQkkwt1IuCfE7VIPfJSv9roqHMVf5_4o5S4/edit_
-_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026 (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
+_Copied 13 November 2026; Option B added 21 November 2026 and replaced with the DigitalOcean setup on 22 November 2026, and the video section shortened the same day (in the Google Doc and here). If the Google Doc changes, update this copy and `docs/architecture.md` Part B._
 
 > **Status:** this is the production architecture the project is being built for. Decisions may change later; the application keeps every external service (storage, CDN invalidation, email) behind environment variables so it can be switched without code changes.
 
@@ -57,7 +57,7 @@ Option B runs the same website on DigitalOcean's managed services, with Cloudfla
 - **Videos:** the site's videos are short background clips, so they are stored as optimised MP4 files on S3 and delivered through the CDN. Phones get a lighter mobile version, and a preview image shows instantly while the video loads.
 - **Pages:** pages are pre-built and cached at the CDN, so most visits never have to wait for the server.
 
-## Video hosting and Bunny Stream
+## Video hosting
 
 We reviewed the current site's media. It has two video files, both short:
 
@@ -66,11 +66,7 @@ We reviewed the current site's media. It has two video files, both short:
 | Homepage hero reel | 50.5 seconds | 960 × 540 | 4.7 MB | Muted background loop on Home and Our Work |
 | UCI case-study clip | 2.2 seconds | 1280 × 720 | 0.6 MB | Case-study clip (background loop and with player controls) |
 
-There are no long videos and no YouTube or Vimeo embeds. Short muted clips like these load fastest as plain MP4 files from S3 and CloudFront, so a separate video streaming service is not needed at launch.
-
-Bunny Stream was considered for video delivery. It is built for longer videos with a player: it converts uploads into several qualities automatically and streams them adaptively. For short background loops it adds a player and start-up delay, a second provider and a custom CMS integration, without making the videos load faster.
-
-If the site later needs long videos with a player (for example full case-study films), or the team wants to upload raw footage and have it compressed automatically, we can add Bunny Stream or AWS MediaConvert at that point. The rest of the architecture stays the same.
+For now, these videos are stored with the other media in the storage service of the chosen setup (Amazon S3, or DigitalOcean Spaces in Option B) and delivered through its CDN, so no separate video service is needed. If the site later needs to handle more or longer videos, for example full case-study films with a player, we will consider a video service such as Bunny Stream.
 
 ## Next steps
 

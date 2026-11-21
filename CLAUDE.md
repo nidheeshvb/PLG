@@ -87,7 +87,7 @@ Also update "Last updated" dates on the docs you touch. In the wrap-up, list whi
 | Lint | ESLint 9 flat config importing `eslint-config-next/core-web-vitals` + `/typescript` directly | FlatCompat crashed with Next 16 config. React-hooks rules are strict (see gotchas). |
 
 ## Production target & integrations
-Proposed production (decisions may change; keep everything swappable): **AWS me-central-1** — Route 53, ACM, CloudFront (caches whole site + media), **EC2** running `next start` (long-running Node, not serverless), **RDS PostgreSQL**, **S3** media, optional WAF, CloudWatch. Videos: plain MP4 on S3/CloudFront, no streaming service at launch (Bunny Stream/MediaConvert only if long videos with a player are needed later).
+Proposed production (decisions may change; keep everything swappable): **AWS me-central-1** — Route 53, ACM, CloudFront (caches whole site + media), **EC2** running `next start` (long-running Node, not serverless), **RDS PostgreSQL**, **S3** media, optional WAF, CloudWatch. Videos: plain MP4 stored with the other media (S3, or Spaces in Option B) and delivered through the CDN. No video service at launch; the hosting doc says a service such as Bunny Stream is considered only if more or longer videos are needed later.
 
 Every external service is an **env-gated integration** in `web/src/integrations/` — off locally, on in production, no code change:
 | File | Switch | Does |

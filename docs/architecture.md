@@ -369,7 +369,7 @@ When an editor publishes, the application clears the changed page from both Next
 | Images | Uploaded to S3. `next/image` serves each device a resized AVIF/WebP version; those versions are cached on the server and at CloudFront |
 | Background videos | Optimised MP4 files in S3, delivered through CloudFront. The banner supports a separate lighter **mobile video** (≤900px) and shows the poster image instantly |
 | Logos (SVG) | Served as-is from S3 via CloudFront |
-| Long videos with a player | Not needed at launch. If required later, add Bunny Stream or AWS MediaConvert; the rest of the architecture stays the same |
+| More or longer videos | Not needed at launch: the two short clips are stored with the other media (S3, or Spaces in Option B) and delivered through the CDN. If more or longer videos (e.g. full films with a player) are needed later, consider a video service such as Bunny Stream; the rest of the architecture stays the same |
 
 ## B5. Data, backups and migrations
 
