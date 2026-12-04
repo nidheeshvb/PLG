@@ -12,7 +12,8 @@
   max-width: 100%;
   color: #d0d0d0;
 }
-.eyebrow {
+/* two classes: the global .eyebrow (orange) has the same weight and loads later in production builds */
+.head .eyebrow {
   color: #d0d0d0;
 }
 
@@ -36,12 +37,24 @@
   overflow: hidden;
   cursor: none;
   display: block;
+  /* keep the zoomed photo sealed inside the rounded frame (no hairline at the edges while it eases back) */
+  background: transparent;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 .full {
   grid-column: 1 / -1;
 }
 .proj img {
+  /* the photo bleeds 1px past every edge */
+  inset: -1px !important;
+  width: calc(100% + 2px) !important;
+  height: calc(100% + 2px) !important;
+  max-width: none;
   object-fit: cover;
+  transform: scale(1.002);
+  backface-visibility: hidden;
+  will-change: transform;
   transition: transform 1.2s var(--ease-out);
 }
 .proj:hover img {
@@ -122,13 +135,13 @@
   opacity: 1;
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1189px) {
   .gallery {
     padding-top: 18px;
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1188px) {
   .proj {
     width: clamp(300px, 40vw, 600px);
     height: min(720px, 48vw);

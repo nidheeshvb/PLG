@@ -1,5 +1,7 @@
 import * as migration_20261118_161446_initial from './20261118_161446_initial';
 import * as migration_20261119_174010_users_admin_default_no_scheduling from './20261119_174010_users_admin_default_no_scheduling';
+import * as migration_20261203_170341_case_study_banner_autoplay from './20261203_170341_case_study_banner_autoplay';
+import * as migration_20261204_045256_footer_style_short_labels from './20261204_045256_footer_style_short_labels';
 
 export const migrations = [
   {
@@ -10,6 +12,16 @@ export const migrations = [
   {
     up: migration_20261119_174010_users_admin_default_no_scheduling.up,
     down: migration_20261119_174010_users_admin_default_no_scheduling.down,
-    name: '20261119_174010_users_admin_default_no_scheduling'
+    name: '20261119_174010_users_admin_default_no_scheduling',
+  },
+  {
+    up: migration_20261203_170341_case_study_banner_autoplay.up,
+    down: migration_20261203_170341_case_study_banner_autoplay.down,
+    name: '20261203_170341_case_study_banner_autoplay',
+  },
+  {
+    up: migration_20261204_045256_footer_style_short_labels.up,
+    down: migration_20261204_045256_footer_style_short_labels.down,
+    name: '20261204_045256_footer_style_short_labels'
   },
 ];

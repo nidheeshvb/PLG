@@ -15,10 +15,12 @@ type LinkOptions = {
   appearance?: boolean
   required?: boolean
   description?: string
+  /** Add an optional "Short text" shown in the Home and About Us footers (footer legal links). */
+  shortLabel?: boolean
 }
 
 /** The fields that make up one link. Shared by `link` and `linkArray`. */
-const linkFields = ({ appearance = true, required = true }: LinkOptions): Field[] => [
+const linkFields = ({ appearance = true, required = true, shortLabel = false }: LinkOptions): Field[] => [
   {
     type: 'row',
     fields: [
@@ -38,6 +40,20 @@ const linkFields = ({ appearance = true, required = true }: LinkOptions): Field[
               defaultValue: 'primary',
               options: [...linkAppearances],
               admin: { width: '50%' },
+            },
+          ] satisfies Field[])
+        : []),
+      ...(shortLabel
+        ? ([
+            {
+              name: 'shortLabel',
+              type: 'text',
+              label: 'Short text (optional)',
+              admin: {
+                width: '50%',
+                description:
+                  'Shown instead of Text in the Home footer and on pages whose Footer style is "As About Us" (e.g. Privacy).',
+              },
             },
           ] satisfies Field[])
         : []),

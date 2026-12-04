@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 22 November 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 4 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -116,16 +116,16 @@ erDiagram
 
 | Entity | Key fields | Notes |
 |---|---|---|
-| Pages | title, slug, parent, path (computed), layout (sections), meta (SEO) | Drafts, autosave, versions (no scheduled publish) |
+| Pages | title, slug, parent, path (computed), forwardTo, footerStyle (standard / As About Us), layout (sections), meta (SEO) | Drafts, autosave, versions (no scheduled publish) |
 | Section (block) | blockType + its fields + Section settings (anchorId, navLabel, theme, hideSection) | Stored inside the page |
-| Case studies | title, slug, cardTitle, summary, client, services[], image, video, wide, keyVisualPending, market, year, brief, approach, results[], points[], gallery[], still, film, captions, metaDescription, sortOrder | Tiles (Home, Our Work) and the full case study at `/our-work#case-<slug>`; `[brackets]` = to be confirmed |
+| Case studies | title, slug, cardTitle, summary, client, services[], image, video, autoplayClip, heroImage, wide, keyVisualPending, market, year, brief, approach, results[], points[], gallery[] (≤5), still, film, captions, metaDescription, sortOrder | Tiles (Home, Our Work) and the full case study at `/our-work#case-<slug>`; `[brackets]` = to be confirmed |
 | Partners | name, logo, height, mobileHeight, sortOrder | |
 | Team members | name, jobTitle, photo, group (management / creative / staff), department (top / commercial / delivery / operations), headOfDepartment, accountOwner, bio, linkedin, instagram, x, sortOrder | The Team page directory; org chart derived from department + head |
 | Open roles | title, team (commercial / delivery / creative / analytics), location, employmentType, summary, points[], isOpen, sortOrder | Join Us "Open roles" list and the application form's role list (only `isOpen`) |
 | Media | file, alt, focal point | Images, SVG, MP4/WebM |
 | Form submissions | form (enquiry / application), name, email, phone, company, interests, consent, role, discipline, profileLink, message, page | Created only by the website. Application fields shown only for job applications. No CV file yet: the form shows the CV field, but the file is not sent (backlog) |
 | Users | email, password, name, role (admin / editor; defaults to admin and is hidden: everyone PLG adds has full access) | |
-| Site settings (global) | headerLinks (+ subLinks for the mobile menu), mobileMenuNote, cta (site-wide call to action), company (name, email, address, phone), footerLinks, legalLinks, social, copyright | |
+| Site settings (global) | headerLinks (+ subLinks for the mobile menu), mobileMenuNote, cta (site-wide call to action), company (name, email, address, phone), footerLinks, legalLinks (each with an optional short text for the Home and About Us style footers), social, copyright | |
 
 **Page addresses** are computed, not typed: `home` → `/`; other pages → their nested path (e.g. `/about/our-story`, `/legal/terms`), stored in `path` and used for lookups. Our Story, The Team and Join Us are children of About.
 
@@ -158,7 +158,7 @@ sequenceDiagram
 ```
 
 - All published pages are generated at build time (`generateStaticParams`) and served as static HTML.
-- Images are resized and converted per device by `next/image`; files come from media storage.
+- Images are resized and converted per device by `next/image`; files come from media storage. A photo cropped to fill a box narrower than itself (banners on phones, tall tiles) asks for a file as wide as the photo is drawn, worked out from the photo's own shape (`Media` `CoverSize`).
 - A page linked from another page (buttons, tiles, menus, the legal switcher) is loaded with only its name, address and breadcrumbs (`defaultPopulate` on Pages), not its sections, which keeps each page's HTML small (Home 111 KB).
 
 ## A7. Editing and publishing lifecycle
@@ -200,6 +200,8 @@ sequenceDiagram
 
 All case study content is part of the statically built Our Work page, so opening one needs no server request.
 
+The banner of an open case study is its **Banner image** if set, else its clip, else its key visual. The gallery shows up to five photos: a full five-photo gallery on its own, a shorter one after the key visual. A tile clip plays on hover (on phones, when the tile is on screen); with **autoplayClip** it plays whenever a quarter of the tile is on screen.
+
 ## A8. Form submission flow
 
 ```mermaid
@@ -235,7 +237,7 @@ Later: notification email and CRM/careers-system hand-off from the same server a
 | Styling | Global tokens + shared typography; everything else in per-component CSS Modules |
 | Header tone | Sections with white backgrounds mark themselves `data-nav-tone="light"`; the header reads that while scrolling |
 | Accessibility | Reduced-motion respected everywhere; keyboard menu; labelled controls; sideways-scrolling rows (sliders, cookie table) focusable; form errors marked on the field, linked to it and announced; no heading level skipped |
-| Long text | Buttons, diagram labels and long words wrap instead of pushing the page wider; one-line titles stay on one line until they reach the screen edge |
+| Long text | Button labels stay on one line and are clipped when the button reaches its column or the screen edge (as in the design); diagram labels and long words wrap; nothing editable pushes the page wider; one-line titles stay on one line until they reach the screen edge |
 
 ## A10. Security model
 

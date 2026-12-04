@@ -1,6 +1,6 @@
 # Backlog: features waiting for a decision
 
-_Last updated: 20 November 2026_
+_Last updated: 4 December 2026_
 
 **Client-facing version:** [client-action-items.md](client-action-items.md) is the plain-language list PLG answers (reviewed with the user on 2026-11-19): what each form should do, the CV box, Cookiebot + Google Analytics accounts, footer social links, and the first CMS account.
 
@@ -20,7 +20,7 @@ Each item links to a detail doc. That doc covers what is built, what is skipped,
 | # | Feature | Closed | Decision |
 |---|---|---|---|
 | 4 | Extra case study sections | 2026-11-19 | Not built: the approved design keeps them switched off, and the site matches it. See [backlog-case-study-extras.md](backlog-case-study-extras.md) if PLG asks for them later |
-| 5 | Footer legal link wording | 2026-11-19 | Keep "Privacy · Terms & Conditions · Cookies" (the Home/About design wording). PLG can change it in the CMS. See [backlog-footer-legal-wording.md](backlog-footer-legal-wording.md) |
+| 5 | Footer legal link wording | 2026-11-19, built 2026-12-04 | Each page shows its prototype wording: short names on Home and About (page Footer style *As About Us*), long names elsewhere. See [backlog-footer-legal-wording.md](backlog-footer-legal-wording.md) |
 
 ## Adding an item
 

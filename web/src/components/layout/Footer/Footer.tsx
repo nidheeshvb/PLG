@@ -39,7 +39,17 @@ export function Footer({ settings }: { settings: SiteSetting }) {
         )}
         {settings.copyright && <p className={styles.copy}>{settings.copyright}</p>}
         <div className={styles.legal}>
-          {settings.legalLinks?.map((l, i) => <CMSLink key={l.id ?? i} link={l} as="text" />)}
+          {settings.legalLinks?.map((l, i) =>
+            l.shortLabel ? (
+              // both names are rendered; the CSS shows the short one in the Home and About Us footers
+              <CMSLink key={l.id ?? i} link={l} as="text">
+                <span className={styles.long}>{l.label}</span>
+                <span className={styles.short}>{l.shortLabel}</span>
+              </CMSLink>
+            ) : (
+              <CMSLink key={l.id ?? i} link={l} as="text" />
+            ),
+          )}
         </div>
       </div>
     </footer>

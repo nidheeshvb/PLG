@@ -207,7 +207,16 @@ export function StatsCarouselBlock({ stats, autoplaySeconds, anchorId }: StatsCa
           {items.map((s, i) => (
             <div key={s.id ?? i} className={styles.stat} data-stat="">
               <div className={styles.bg} data-stat-bg="">
-                <Media resource={s.image} fill decorative sizes="100vw" />
+                <Media
+                  resource={s.image}
+                  fill
+                  decorative
+                  sizes={[
+                    { media: '(max-width: 480px)', vw: 114, box: 0.55 },
+                    { media: '(max-width: 1100px)', vw: 114, box: 1.1 },
+                    { vw: 114, box: 1.6 },
+                  ]}
+                />
               </div>
               <div className={styles.txt} data-stat-txt="">
                 <p className={styles.num} data-count={s.value} data-suffix={s.suffix ?? ''}>

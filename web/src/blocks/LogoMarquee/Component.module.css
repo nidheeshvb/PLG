@@ -26,9 +26,13 @@
   padding-top: 18px;
 }
 
+/* about 40 client logos: tighter gaps and a slow loop (prototype: 150s, 130s on phones) */
 .set {
-  gap: 120px;
-  padding: 0 60px;
+  gap: 96px;
+  padding: 0 48px;
+}
+.logos .track {
+  animation-duration: 150s;
 }
 
 .logo {
@@ -86,6 +90,9 @@
   .set {
     gap: 36px;
     padding: 0 18px;
+  }
+  .logos .track {
+    animation-duration: 130s;
   }
   .logo img {
     height: var(--hm);

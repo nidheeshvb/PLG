@@ -64,6 +64,7 @@ For staging/production, point `DATABASE_URL` at a normal Postgres and run `npm r
 |---|---|
 | `npm run db` | Start the local database (UTF-8; warns if an older local database isn't) |
 | `npm run db:utf8` | One-off: convert an older WIN1252 local database to UTF-8, keeping the content |
+| `node scripts/serve-prototype.mjs [port]` | Serves the static HTML prototype (repo root) on :8000 for visual comparison (launch config `plg-site`; `web-prod` runs `npm run start`) |
 | `npm run seed` | Load prototype content into the CMS (safe to re-run; updates instead of duplicating) |
 | `npm run dev` / `build` / `start` | Next.js |
 | `npm run lint` / `typecheck` | Checks |
@@ -126,9 +127,9 @@ src/
 | `statements` (Side-by-side statements) | 1–3 items, brand mark | About vision & mission | — |
 | `backgroundText` (Text over image) | parallax image, ticker | About why the UAE | — |
 | `statsCarousel` (Key numbers) | autoplay | Home | — |
-| `logoMarquee` (Logo strip) | optional label (→ slim strip, label in the corner) | Home; Our Work | — |
+| `logoMarquee` (Logo strip) | optional label (→ slim strip, label in the corner); 96px gaps, 150s loop (130s on phones) for ~40 logos | Home; Our Work | — |
 | `caseStudyGallery` (Case study showcase) | full-width tiles, optional per-tile photo | Home | — |
-| `caseStudyGrid` (Case study grid) | sticky filter by service, numbered tiles (clip on hover), full case study view at `#case-<slug>` | Our Work | — |
+| `caseStudyGrid` (Case study grid) | sticky filter by service, numbered tiles (clip on hover, or on screen with `autoplayClip`), full case study view at `#case-<slug>` (banner = `heroImage` › clip › key visual; gallery ≤5) | Our Work | — |
 | `ownership` (Group structure) | facts (count-up), closing, nested levels | About ownership | — |
 | `teamDirectory` (Team directory) | intro + orange words, `members` (empty = all from `team-members`), `showOrgChart`, `showFilter`; client grid ↔ org chart, filter with counts, profile drawer (portal) | Team "Leadership" | — |
 | `groupScale` (Group chain) | statement, 1–5 chain names (first highlighted), optional text link | Team "Group scale" | — |
@@ -184,7 +185,7 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 - CV upload logic on the Join Us application form (the field is shown but the file is not sent): on hold, see `docs/backlog-cv-upload.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).
 - Team bios and social profile links (seeded as placeholders: no bios, platform home pages); photos for two people.
-- Case study key visuals (G42, Pizza Hut, Red Bull) and gallery photos are library placeholders; extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
+- The G42 case study still uses library photos (key visual and gallery); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
 - Email notifications / CRM for form messages (the SMTP adapter is ready; it needs SES/SMTP details).
 - Provisioning the AWS environment (adapters for S3, CloudFront and email are built and switched on by env vars).
 - Thumbnails for the block picker.

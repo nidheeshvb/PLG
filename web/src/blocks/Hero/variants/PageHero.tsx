@@ -4,7 +4,7 @@ import { preload } from 'react-dom'
 
 import type { BlockContext } from '@/blocks/context'
 import { CMSLink } from '@/components/ui/CMSLink'
-import { isMediaDoc, isVideo, Media } from '@/components/ui/Media'
+import { BANNER_SIZES, isMediaDoc, isVideo, Media } from '@/components/ui/Media'
 import { Parallax } from '@/components/ui/Parallax'
 import { RichText } from '@/components/ui/RichText'
 import type { HeroBlock } from '@/payload-types'
@@ -123,7 +123,7 @@ export function PageHero({
             <source src={videoUrl} type={(isMediaDoc(video) && video.mimeType) || 'video/mp4'} />
           </video>
         ) : (
-          <Media resource={poster} fill priority decorative className={styles.cover} />
+          <Media resource={poster} fill priority decorative className={styles.cover} sizes={BANNER_SIZES} />
         )}
       </Parallax>
       <div className={styles.fade} />

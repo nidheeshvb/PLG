@@ -76,7 +76,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>Website Technical Documentation</h1>
-    <div class="meta"><span>Last updated 20 November 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
+    <div class="meta"><span>Last updated 4 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
@@ -144,6 +144,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
       <ul>
         <li><b>Page name</b> and <b>URL name</b>. The web address is worked out automatically, including nested pages such as <code>/about/our-story</code> or <code>/legal/terms</code>. The breadcrumb at the top of inner pages is built from this page tree automatically.</li>
         <li><b>Sections</b>: the ordered list of content blocks.</li>
+        <li><b>Footer style</b>: <i>Standard</i>, or <i>As About Us</i> (short legal link names, wider margins, lighter grey), as the design shows on the About Us page.</li>
         <li><b>SEO</b>: page title, description and share image for search engines and social media.</li>
         <li><b>Drafts and versions</b>: changes save as drafts automatically, can be previewed live, go live when published, and earlier versions can be restored.</li>
       </ul>
@@ -151,13 +152,13 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
       <div class="table"><table>
         <thead><tr><th>Collection</th><th>Used for</th></tr></thead>
         <tbody>
-          <tr><td>Case studies</td><td class="wrap">Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, gallery, photo and film, search description, order. Text in [square brackets] shows highlighted as "to be confirmed"</td></tr>
-          <tr><td>Partner logos</td><td class="wrap">The scrolling logo strip, with order and display size per logo</td></tr>
+          <tr><td>Case studies</td><td class="wrap">Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, banner image, gallery of up to 5 photos, photo and film, search description, order; a tile clip can play on hover or whenever the tile is on screen. Text in [square brackets] shows highlighted as "to be confirmed"</td></tr>
+          <tr><td>Partner logos</td><td class="wrap">The scrolling logo strip (40 client logos), with order and display size per logo on desktop and phone</td></tr>
           <tr><td>Team members</td><td class="wrap">The Team page: name, job title, photo, filter group, org chart position (and column head), "Senior account owner" label, bio, social links, order</td></tr>
           <tr><td>Open roles</td><td class="wrap">Join Us job listings: title, team, location, type, description, key points, a "show on the website" switch and order. Also fills the application form's role list</td></tr>
           <tr><td>Images &amp; videos</td><td class="wrap">Every uploaded image, logo and video, with alt text and focal point</td></tr>
           <tr><td>Form messages</td><td class="wrap">Enquiries and job applications sent from the website's forms (read-only inbox)</td></tr>
-          <tr><td>Header &amp; footer</td><td class="wrap">Menu links (with optional mobile sub-links), the site-wide "Start a conversation" banner, company details (for the legal documents), footer links, legal links, social media links, copyright line</td></tr>
+          <tr><td>Header &amp; footer</td><td class="wrap">Menu links (with optional mobile sub-links), the site-wide "Start a conversation" banner, company details (for the legal documents), footer links, legal links (with an optional short name for the Home and About Us footers), social media links, copyright line</td></tr>
         </tbody>
       </table></div>
       <h3>Sections available today</h3>
@@ -216,7 +217,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
         <li><b>Motion</b> from the prototype: showreel intro, scroll reveals, stacking panels, auto-advancing key numbers, word-by-word statement and lead paragraph, banner and background parallax, drawn diagram lines, counting facts, a highlighted group structure, expanding link tiles, and a "View" cursor on case studies. All motion respects the visitor's reduced-motion setting.</li>
         <li><b>Navigation</b>: the current page is highlighted in the menu, inner pages have an automatic breadcrumb, and long pages have a section menu that follows the reader (swipeable on phones).</li>
         <li><b>Accessibility</b>: skip-to-content link, keyboard-operable menu (Escape closes it), labelled controls, a pause button for the background video, alt text managed in the CMS, form errors read out by screen readers, sideways-scrolling rows reachable by keyboard, and a correct heading order on every page.</li>
-        <li><b>Robust to long text</b>: long button labels, headings and words wrap instead of breaking the layout, so the site stays tidy when the content team writes longer text than the design, on screens down to 320 px wide.</li>
+        <li><b>Robust to long text</b>: headings and long words wrap, and button labels stay on one line as in the design (a label too long for a phone is cut off at the button's edge), so longer text than the design never makes the page wider than the screen, down to 320 px wide.</li>
         <li><b>Performance</b>: static pages, images resized and converted (WebP/AVIF) for each device, self-hosted fonts, the showreel pauses when off screen, and scroll effects run at most once per frame.</li>
         <li><b>SEO</b>: per-page title and description, canonical URLs, share images, and automatic <code>sitemap.xml</code> and <code>robots.txt</code>.</li>
         <li><b>Forms</b>: checked in the browser and on the server, protected by a spam trap, and stored in the CMS inbox; a quick double click sends only once, and if a send is refused the visitor keeps what they typed. The job application form only accepts roles that are currently open and has keyboard-operable dropdowns.</li>
@@ -300,6 +301,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
           <tr><td>7</td><td class="wrap"><b>Our Work</b>: video banner with pause button, filter bar, eight case study tiles, full case study view, brand logos, call to action. Extra case study sections from the design kept in the backlog</td><td><span class="pill">Complete, in review</span></td></tr>
           <tr><td>8</td><td class="wrap"><b>Contact</b>: banner, detailed enquiry form with promises and choices, office with live local time, copy and directions</td><td><span class="pill">Complete, in review</span></td></tr>
           <tr><td>9</td><td class="wrap"><b>Legal</b>: Terms &amp; Conditions, Privacy Policy and Cookies, with header, document switcher, numbered contents, sections, cookie table and questions box; <code>/legal</code> opens Terms. Wording by counsel still needed; the cookie preferences button waits for the consent platform</td><td><span class="pill">Complete, in review</span></td></tr>
+          <tr><td>—</td><td class="wrap"><b>New photos from the design team</b> (3 December): own photos for Home (banner video, sections, key numbers, case study tiles), Services (banner, categories, service photos) and seven of the eight case studies (tile, banner, five-photo gallery, photo after the impact); 40 client logos in the logo strip. Case studies gained a banner image and a &ldquo;play the clip whenever on screen&rdquo; option. Also taken over: the new Home card photo shape and sliders from 1188&nbsp;px, new favicons; photo crops now follow the design on every banner and call to action. Compared with the design at desktop, tablet and phone widths</td><td><span class="pill">Done</span></td></tr>
           <tr><td>—</td><td class="wrap"><b>Pre-launch fixes from testing</b> (20 November): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video</td><td><span class="pill">Done</span></td></tr>
           <tr><td>10</td><td class="wrap">Go-live on AWS (me-central-1): EC2, RDS, S3, CloudFront, SES and domain; analytics and cookie consent</td><td><span class="pill plan">Planned</span></td></tr>
         </tbody>

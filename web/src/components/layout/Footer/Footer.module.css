@@ -116,6 +116,36 @@
   }
 }
 
+/* legal links with a short name: long name by default, short one in the Home and About Us footers */
+.short {
+  display: none;
+}
+:global(main:has([data-hero='showreel'])) ~ .footer .long,
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer .long {
+  display: none;
+}
+:global(main:has([data-hero='showreel'])) ~ .footer .short,
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer .short {
+  display: inline;
+}
+
+/* ---------- About Us (about.html): fixed 84/85px sides, lighter grey (page Footer style "As About Us") ---------- */
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer {
+  padding: 14px 84px 13px 85px;
+}
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer .copy,
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer .legal a {
+  color: #888;
+}
+:global(html:has(meta[name='footer-style'][content='about-us'])) .footer .legal a:hover {
+  color: #000;
+}
+@media (max-width: 900px) {
+  :global(html:has(meta[name='footer-style'][content='about-us'])) .footer {
+    padding: 24px 24px 28px;
+  }
+}
+
 /* ---------- Home: compact one-row footer (index.html) ---------- */
 :global(main:has([data-hero='showreel'])) ~ .footer {
   padding: 14px 84px 13px 85px;

@@ -1,6 +1,6 @@
 # PLG Acachet website: end-to-end test plan (before go-live)
 
-Last updated: 2026-11-20 (fix #3: the 18 code fixes that don’t depend on the hosting decisions)
+Last updated: 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
 
 Every kind of test the site should pass before it goes live, in one list so we can work through it and track progress. Each test has:
 - **Priority**: **Must** before launch, **Should** before launch, **Later** (nice to have, or after launch).
@@ -142,7 +142,7 @@ Three forms: Home enquiry, Contact, Join Us application.
 
 | # | Test | Priority | Where | Status |
 |---|---|---|---|---|
-| 5.1 | Very long headlines, names and button labels: wrap or shrink without breaking the layout (all widths) | Must | Local | ✅ buttons, headings and diagram labels wrap; long text in every short field of 7 pages at 1440/1000/375/320: nothing editable pushes the page wider (E2E-5-1 fixed 20 Nov, fix log #3) |
+| 5.1 | Very long headlines, names and button labels: wrap or shrink without breaking the layout (all widths) | Must | Local | ✅ headings and diagram labels wrap; button labels stay on one line and are clipped at the button edge, as in the prototype (since 4 Dec); long text in every short field at 1440/1000/375/320: nothing editable pushes the page wider (E2E-5-1 fixed 20 Nov, fix log #3; button labels re-tested 4 Dec on all 11 pages + a case study) |
 | 5.2 | Optional fields left empty in every section: no empty boxes, stray dividers or "undefined" | Must | Local | 🟡 all 11 pages render with optional fields empty; 3 empty headings/links left (Our Story 1, Services 2) |
 | 5.3 | Lists at their minimum and maximum (e.g. 1 vs 4 tiles, 1 vs 5 chain names, 0 open roles → empty text) | Must | Local | ✅ 33 list limits enforced; uncapped lists render with 30 rows |
 | 5.4 | Collections empty: no case studies matching a filter, no open roles, no team in a department | Should | Local | ✅ no open roles: "No open roles" text, form offers General application |
@@ -263,7 +263,7 @@ Target: WCAG 2.2 AA.
 | 12.3 | List every cookie and third-party request the site makes; match the Cookies page | Must | Staging | ✅ visitors get no cookies, no local/session storage and no third-party requests on any page (the Cookies page lists placeholder cookies: align it, 12.1) |
 | 12.4 | Form data: who can read it, how long it's kept, how to delete on request (UAE PDPL) | Must | Prod | ⏸️ PLG: retention and deletion of form messages |
 | 12.5 | Consent checkbox text and stored consent on the Contact form | Should | Local | ✅ the consent box is required (browser and server) and stored as "consent: true" with the message (3.1–3.3) |
-| 12.6 | Footer legal link wording (FOOT-2, backlog 5) | Should | — | ⏸️ PLG: FOOT-2 (backlog 5) |
+| 12.6 | Footer legal link wording (FOOT-2, backlog 5) | Should | Local | ✅ each page shows its prototype wording (Footer style + Short text, 4 Dec) |
 
 ## 13. Hosting and deployment
 
@@ -485,7 +485,7 @@ Decisions needed from PLG or you before some tests can run:
 <a id="e2e-5-1"></a>
 ### E2E-5-1: long labels push the page wider than the screen
 
-- **Status**: ✅ Fixed 20 Nov (fix log #3). Button labels wrap (the pill keeps its height for one line and grows for two), diagram labels wrap, words longer than their line break (`overflow-wrap: break-word` on the page), and the Home "What we do" title stays on one line until it reaches the screen edge. Re-tested by putting a 99-character sentence into every short text on 7 pages at 1440, 1000, 375 and 320: only fixed code labels (Copy, section numbers, the team count) can still overflow, and editors can't change those. With the normal content, every page at 1440, 1000 and 375 measures exactly as before (section tops and heights, footer, page height, button sizes), except the Cookies page "Manage Cookie Preferences" button at 375, which was clipping its label (also in the prototype) and now shows it on two lines
+- **Status**: ✅ Fixed 20 Nov (fix log #3). Button labels wrap (the pill keeps its height for one line and grows for two), diagram labels wrap, words longer than their line break (`overflow-wrap: break-word` on the page), and the Home "What we do" title stays on one line until it reaches the screen edge. **Changed 4 Dec:** button labels no longer wrap: they stay on one line and are clipped like the prototype (case study "Discuss a Similar Challenge" and the Cookies button at 375 now match it exactly); buttons, the banner/chapter button rows and the phone form columns can shrink to their column, and a label is never wider than the screen minus 120 px, so the 99-character test still leaves every page (11 + a case study) exactly as wide as the screen at 320, 375 and 1000. Re-tested by putting a 99-character sentence into every short text on 7 pages at 1440, 1000, 375 and 320: only fixed code labels (Copy, section numbers, the team count) can still overflow, and editors can't change those. With the normal content, every page at 1440, 1000 and 375 measures exactly as before (section tops and heights, footer, page height, button sizes), except the Cookies page "Manage Cookie Preferences" button at 375, which was clipping its label (also in the prototype) and now shows it on two lines
 - **Steps**: on each page, add a realistic sentence (~110 characters, longest word 20 letters) to every short text field; look at 1440 and 375.
 - **Expected**: text wraps; the page never scrolls sideways.
 - **Actual**: the page becomes wider than the screen on 7 of 11 pages:

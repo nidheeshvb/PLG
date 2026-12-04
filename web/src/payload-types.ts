@@ -192,6 +192,10 @@ export interface Page {
    * Visitors opening this page are sent on to the chosen page (e.g. Legal → Terms & Conditions). Its sections are not shown.
    */
   forwardTo?: (number | null) | Page;
+  /**
+   * As About Us: short legal link names, wider side margins and lighter grey text, as the design shows on About Us only. Home always has its own compact footer.
+   */
+  footerStyle: 'standard' | 'aboutUs';
   breadcrumbs?:
     | {
         doc?: (number | null) | Page;
@@ -879,13 +883,17 @@ export interface CaseStudy {
    */
   services?: ('strategy' | 'events' | 'media' | 'creative')[] | null;
   /**
-   * Tile picture, case study banner and first gallery photo. Set the focal point to choose the crop.
+   * Tile picture. Also the case study banner when no banner image is set, and a gallery photo when the gallery has fewer than 5. Set the focal point to choose the crop.
    */
   image: number | Media;
   /**
-   * Muted MP4. Plays on the Our Work tile on hover and in the case study banner.
+   * Muted MP4. Plays on the Our Work tile on hover, and in the case study banner when no banner image is set.
    */
   video?: (number | null) | Media;
+  /**
+   * For a clip that is the tile’s picture. Off: it plays only while the mouse is over the tile (on phones, when the tile is on screen).
+   */
+  autoplayClip?: boolean | null;
   /**
    * Spans the full width; the others sit two per row.
    */
@@ -894,6 +902,10 @@ export interface CaseStudy {
    * For case studies still using a library photo.
    */
   keyVisualPending?: boolean | null;
+  /**
+   * The photo at the top of the open case study. Leave empty to use the short clip, or else the key visual. Set the focal point to choose the crop.
+   */
+  heroImage?: (number | null) | Media;
   market?: string | null;
   year?: string | null;
   /**
@@ -918,7 +930,7 @@ export interface CaseStudy {
       }[]
     | null;
   /**
-   * Up to 4, shown after the key visual: two halves, one full width, two halves.
+   * Up to 5, laid out as two halves, one full width, two halves. With fewer than 5, the key visual opens the gallery.
    */
   gallery?:
     | {
@@ -1961,6 +1973,7 @@ export interface PagesSelect<T extends boolean = true> {
   slug?: T;
   path?: T;
   forwardTo?: T;
+  footerStyle?: T;
   breadcrumbs?:
     | T
     | {
@@ -2816,8 +2829,10 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   services?: T;
   image?: T;
   video?: T;
+  autoplayClip?: T;
   wide?: T;
   keyVisualPending?: T;
+  heroImage?: T;
   market?: T;
   year?: T;
   brief?: T;
@@ -3101,11 +3116,15 @@ export interface SiteSetting {
       }[]
     | null;
   /**
-   * Small links such as Privacy, Terms and Cookies.
+   * Small links such as Privacy Policy, Terms and Conditions and Cookies.
    */
   legalLinks?:
     | {
         label: string;
+        /**
+         * Shown instead of Text in the Home footer and on pages whose Footer style is "As About Us" (e.g. Privacy).
+         */
+        shortLabel?: string | null;
         type?: ('page' | 'section' | 'url') | null;
         page?: (number | null) | Page;
         /**
@@ -3198,6 +3217,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
+        shortLabel?: T;
         type?: T;
         page?: T;
         section?: T;

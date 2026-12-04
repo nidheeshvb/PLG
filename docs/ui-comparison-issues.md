@@ -1,6 +1,6 @@
 # UI comparison: prototype vs website
 
-Last updated: 2026-11-17
+Last updated: 2026-12-04
 
 This report compares every page of the static prototype (the visual source of truth) with the Next.js website, at five screen widths. Use it to check each result and fix the issues one at a time. When an issue is fixed, set its **Status** to Fixed and re-measure that page.
 
@@ -100,7 +100,7 @@ This report compares every page of the static prototype (the visual source of tr
 <a id="foot-2"></a>
 ### FOOT-2: legal link wording in the footer
 
-- **Status**: Closed 2026-11-19: keep the Home/About wording (matches the approved design; PLG can change it in the CMS). Was backlog item 5: [backlog-footer-legal-wording.md](backlog-footer-legal-wording.md).
+- **Status**: Fixed 2026-12-04: each page now shows the wording its prototype page shows. Legal links have a **Short text** ("Privacy", "Terms & Conditions") used by the Home footer and by pages whose **Footer style** is *As About Us* (About only); every other page shows the long names. The About Us footer also has the prototype's 84/85px sides and #888 grey. Re-measured at 1440/1000/768/375 on Home, About, Team and Legal: footer heights, link positions, sizes and colours identical to the prototype. (Closed 2026-11-19 with the Home/About wording everywhere; reopened 2026-12-04 by the "match the prototype exactly" decision.)
 - **What's different**:
   - `index.html` and `about.html` say "Privacy · Terms & Conditions · Cookies".
   - `team.html` (and the other later inner pages) say "Privacy Policy · Terms and Conditions · Cookies".

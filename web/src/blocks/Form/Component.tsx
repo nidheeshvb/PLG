@@ -23,7 +23,7 @@ export async function FormBlock(props: FormBlockData) {
       {backgroundImage && (
         <>
           <div className={styles.bg}>
-            <Media resource={backgroundImage} fill decorative sizes="100vw" />
+            <Media resource={backgroundImage} fill decorative sizes={[{ media: '(max-width: 1100px)', vw: 100, box: 1.4 }, { vw: 100, box: 2 }]} />
           </div>
           <div className={styles.blur} />
           <div className={styles.grad} />

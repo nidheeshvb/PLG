@@ -2,7 +2,7 @@
 
 How to update the website yourself using the content management system (CMS). No technical knowledge needed.
 
-_Last updated: 20 November 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
+_Last updated: 4 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
 
 ---
 
@@ -78,6 +78,8 @@ After signing in you see the **Dashboard**. The menu on the left (click ☰ if i
 | Change the order of case studies on Our Work | **Case studies** → each → **Order** (lower first; numbered 01, 02… automatically) |
 | Make a case study tile full width on Our Work | The case study → **Wide tile on Our Work** |
 | Edit a full case study (brief, approach, figures, photos) | The case study → **Case study** tab |
+| Change the photo at the top of an open case study | The case study → **Case study** tab → **Banner image** |
+| Make a tile's clip play without hovering | The case study → **Tile** tab → **Play the clip whenever the tile is on screen** |
 | Mark a fact as still to be confirmed | Put it in [square brackets] in the case study text: it shows highlighted in orange until you remove the brackets |
 | Link to one case study | Use the web address `/our-work#case-` followed by its **URL name** (e.g. `/our-work#case-kfc`) |
 | Change a heading or text on the About page | **Pages → About Us →** open the section → edit → **Publish changes** |
@@ -244,6 +246,8 @@ Numbers on cards ("01", "02"…), the breadcrumb at the top of inner pages ("Hom
 
 **Forward visitors to (right side of a page).** Pick another page to send visitors there instead; the page's own sections are not shown and it is left out of the sitemap. *Legal* uses it to open *Terms & Conditions*.
 
+**Footer style (right side of a page).** *Standard* for most pages. *As About Us* gives that page's footer the short legal link names (see **Header & footer → Legal links → Short text**), wider side margins and lighter grey text, as the design shows on About Us. Home always has its own compact footer, whatever this says.
+
 ## 5. Saving, previewing and publishing
 
 | What you do | What happens on the website |
@@ -296,7 +300,7 @@ Every button in the CMS has the same fields, wherever it appears:
 
 | Field | Options | What it does |
 |---|---|---|
-| **Text** | Any words | What the button says. Short is best (2–4 words). Longer text wraps onto a second line and the button grows taller, which looks less tidy, especially on phones. |
+| **Text** | Any words | What the button says. Short is best (2–4 words). The text always stays on one line, as in the design: if it is longer than the button can be on a phone, the end is cut off. Check long buttons on a phone in the preview. |
 | **Button style** | **Orange button** · **Outline button** · **Dark button** | The button's colour. *Orange*: the main brand button. *Outline*: white outline on a transparent background (for a second button next to an orange one). *Dark*: navy button (for white backgrounds). |
 | **Goes to** | **A page** · **A section on this page** · **A web address** | Where the button takes visitors. |
 | **Page** | List of your pages | Shown for *A page*. Pick the destination page. |
@@ -622,7 +626,7 @@ Messages arrive in **Inbox → Form messages** ([section 15](#15-messages-from-t
 5. **Publish changes**.
 
 ### Choosing what stays visible when images are cropped
-Images are cropped differently on phones and computers. Open the image in **Images & videos**, click **Edit image** and set the **focal point** (click on the most important part, such as a face). Crops keep that point in view.
+Images are cropped differently on phones and computers. Open the image in **Images & videos**, click **Edit image** and set the **focal point** (click on the most important part, such as a face). Crops keep that point in view. A focal point left in the exact centre lets each section use its own designed crop (for example, banners show a little more of the top of the photo, and the call-to-action background keeps its right-hand side in view); move it only when you want to choose the crop yourself.
 
 ### Recommended files
 
@@ -630,7 +634,7 @@ Images are cropped differently on phones and computers. Open the image in **Imag
 |---|---|---|
 | Full-screen backgrounds (Banner, Key numbers) | JPG or WebP | about 1920 px wide, under 500 KB |
 | Section and card pictures | JPG or WebP | about 1200–1600 px wide, under 400 KB |
-| Partner logos | **SVG** (best) or PNG with transparent background, **white** logo | — |
+| Partner logos | **SVG** (best), PNG or WebP with transparent background, **white** logo | — |
 | Background videos | MP4 (H.264), no sound needed | under 8 MB; about 1280 px wide |
 | Lighter phone video | MP4 | under 3 MB; about 720 px wide |
 
@@ -653,8 +657,9 @@ The website automatically creates smaller versions of every picture for each dev
 | **Short title** | Home tiles, "Next case study", the breadcrumb and the browser tab (the full title otherwise) |
 | **One-line summary** | On tiles when hovering, and under the title in the full case study |
 | **Client** / **Services** | Orange client name on the tile; the services are the tags on tiles and in the case study, and decide which filter buttons show it on Our Work |
-| **Key visual** | Tile photo, case study banner and first gallery photo (**required**). Set its focal point to choose the crop |
-| **Short clip (optional)** | Plays on the Our Work tile on hover and in the case study banner |
+| **Key visual** | Tile photo (**required**). Also the case study banner when there's no **Banner image**, and the first gallery photo when the gallery has fewer than 5. Set its focal point to choose the crop |
+| **Short clip (optional)** | Plays on the Our Work tile on hover, and in the case study banner when there's no **Banner image** |
+| **Play the clip whenever the tile is on screen** | Shown once a clip is chosen. Tick it when the clip *is* the tile's picture (UCI): it then plays as soon as the tile scrolls into view, not only on hover |
 | **Wide tile on Our Work** | Spans the full width (others sit two per row) |
 | **Show "Key visual to come"** | A small label on the tile, for case studies still using a library photo |
 
@@ -662,11 +667,12 @@ The website automatically creates smaller versions of every picture for each dev
 
 | Field | Shown where |
 |---|---|
+| **Banner image (optional)** | The photo at the top of the open case study. Empty: the short clip plays there, or else the key visual shows. Set its focal point to choose the crop |
 | **Market** / **Year** | The details row under the banner |
 | **01 The Brief** / **02 The Approach** | The two text sections. Leave an empty line between paragraphs |
 | **03 The Impact: headline figures** | 1–4 big figures with what they measure (e.g. "15,000" / "Attendees across six days") |
 | **Other results (optional)** | A bullet list under the figures |
-| **Gallery photos** | Up to 4, after the key visual: two halves, one full width, two halves |
+| **Gallery photos** | Up to 5: two halves, one full width, two halves. With 5 photos they fill the gallery on their own; with fewer, the key visual comes first |
 | **Photo after the impact** / **Film after the impact** | A photo and a film side by side, each with a small caption. Without a film, the short clip is used |
 | **Search description** | The page description while the case study is open (about 150 characters) |
 | **URL name**, **Order** (right side) | The address `/our-work#case-<URL name>`, and the position on Our Work (lower first) |
@@ -677,7 +683,9 @@ Editing a case study updates it **everywhere** it's shown, after you click **Sav
 
 To show a case study on Home: **Pages → Home → Case study showcase → Case studies → Add Case study**.
 
-> The G42, Pizza Hut and Red Bull case studies use library photos ("Key visual to come"), and the gallery photos are library shots until PLG supplies project photos.
+> Every case study has its own photos except G42, which still uses library photos ("Key visual to come") until PLG supplies project photos.
+>
+> To use the same photo with two different crops (e.g. the tile and the banner), upload it twice and set a focal point on each copy: a focal point applies everywhere the photo is used.
 
 ## 11. Partner logos
 
@@ -686,8 +694,8 @@ To show a case study on Home: **Pages → Home → Case study showcase → Case 
 | Field | What it does |
 |---|---|
 | **Name** | The brand name (also used as the logo's description) |
-| **Logo** | White logo on a transparent background (SVG or PNG) |
-| **Logo height on desktop (px)** | Logos have different shapes; adjust so they look equally sized (default 40) |
+| **Logo** | White logo on a transparent background (SVG, PNG or WebP) |
+| **Logo height on desktop (px)** | Logos have different shapes; adjust so they look equally sized (default 40; decimals allowed, e.g. 31.5) |
 | **Logo height on mobile (px)** | Leave empty to use 45% of the desktop height |
 | **Order** | Lower numbers appear first |
 
@@ -743,7 +751,7 @@ To show a case study on Home: **Pages → Home → Case study showcase → Case 
 | **Company details** | **Company name, Email, Address, Phone** | Used by the legal documents (contact card and "Questions?" box). |
 | **Call to action** | **Small heading, Title, Text, Button, Background image** | The white "Start a conversation" banner shown by every page's **Call to action banner** section (unless the page uses its own text). |
 | **Footer** | **Footer links** | Links next to the logo in the footer |
-| | **Legal links** | Small links such as Privacy, Terms and Cookies |
+| | **Legal links** | Small links such as Privacy Policy, Terms and Conditions and Cookies. **Text** is the name most pages show. **Short text** (optional) is shown instead in the Home footer and on pages whose **Footer style** is *As About Us* (e.g. "Privacy" for "Privacy Policy"), as in the design. |
 | | **Social media** | Pick a platform (Instagram, LinkedIn, X, YouTube, Facebook, TikTok) and paste the profile address. The icon appears automatically. |
 | | **Copyright line** | The small copyright text |
 
@@ -778,6 +786,8 @@ Messages can't be edited. Admins can delete them.
 | Rename a page or move it under another page | Its breadcrumb (and web address) follows automatically, and every other page showing its name or linking to it (menus, buttons, the legal document switcher) updates as soon as you publish. |
 | **Unpublish** a page (**Publish changes ▾ → Unpublish**) | It disappears from the website and the sitemap at once; links to it on other pages refresh. Your content is kept as a draft: **Publish changes** brings it back. |
 | Set **Forward visitors to** on a page | Visitors to that page land on the chosen page instead. |
+| Change a page's **Footer style** | Only that page's footer changes (short legal link names, side margins, grey shade). |
+| Change a legal link's **Short text** | The Home footer and every page with Footer style *As About Us* show the new name. |
 | Change **Header & footer → Company details** | The contact card and "Questions?" box on every legal document update. |
 | **Hide** a section | It disappears from the website; everything is kept. Untick to restore. |
 | **Remove** a section | It's deleted from the page. You can still get it back from **Versions → Restore**. |
@@ -785,7 +795,7 @@ Messages can't be edited. Admins can delete them.
 | Change an **image or video** in **Images & videos** (description, focal point, replaced file) and save | Every page showing it updates within seconds; no need to publish the pages. |
 | Delete an **image or video** that's in use | An empty space appears where it was. |
 | Type a web address that isn't `https://`, `http://`, `mailto:`, `tel:`, `/…` or `#…` | The CMS refuses to save and explains why (this keeps unsafe links off the site). |
-| Write a long button text | The text wraps onto a second line and the button grows taller. Keep buttons to 2–4 words. |
+| Write a long button text | The text stays on one line; on phones the end can be cut off. Keep buttons to 2–4 words. |
 | Delete a **case study**, **partner logo**, **team member** or **open role** | It disappears from every page showing it as soon as you delete it. To take a job down for a while, untick **Show on the website** instead. |
 | Leave a required field (*) empty | The CMS won't publish and highlights the field in red. |
 | Upload a very large video | The page loads slowly, especially on phones. Keep to the sizes in [section 9](#9-images-and-videos). |

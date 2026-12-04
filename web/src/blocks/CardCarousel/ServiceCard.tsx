@@ -16,7 +16,11 @@ export function ServiceCard({ card, index }: { card: Card; index: number }) {
   const inner: ReactNode = (
     <>
       <div className={styles.img}>
-        <Media resource={card.image} fill decorative sizes="(max-width: 900px) 80vw, 25vw" />
+        <Media resource={card.image} fill decorative sizes={[
+            { media: '(max-width: 900px)', vw: 80 },
+            { media: '(max-width: 1188px)', vw: 27, box: 0.71 },
+            { vw: 25, box: 0.56 },
+          ]} />
         {card.text && (
           <p className={styles.desc}>
             <span>{card.text}</span>

@@ -93,39 +93,142 @@ async function seed() {
     stat1: await upsertMedia(payload, { file: 'stat-1.webp' }),
     stat2: await upsertMedia(payload, { file: 'stat-2.webp', alt: 'Athlete in helmet, Mujtamae analytics' }),
     stat3: await upsertMedia(payload, { file: 'stat-3.webp' }),
-    stat4: await upsertMedia(payload, { file: 'stat-4.webp', focalX: 50, focalY: 52 }),
+    stat4: await upsertMedia(payload, { file: 'stat-4.webp' }),
     workUci: await upsertMedia(payload, { file: 'work-uci.webp', alt: 'UCI Cycling Esports World Championships' }),
-    workUciClip: await upsertMedia(payload, { file: 'work-uci-clip.mp4' }),
-    workCod: await upsertMedia(payload, { file: 'work-cod.webp', alt: 'Call of Duty launch event' }),
-    workEa: await upsertMedia(payload, { file: 'work-ea.webp', alt: 'EA Sports FIFA World Cup launch' }),
-    workKfc: await upsertMedia(payload, { file: 'work-kfc.webp', alt: 'KFC gaming platform' }),
     contactBg: await upsertMedia(payload, { file: 'contact-bg.webp' }),
     og: await upsertMedia(payload, { file: 'og-image.jpg', alt: 'PLG Acachet' }),
   }
 
-  // ---------- partner logos ----------
+  // Home's own photos (prototype update of 2026-11-20); the older files above stay in use on the other pages
+  const hm = {
+    poster: await upsertMedia(payload, { file: 'home-hero-poster.webp', alt: 'PLG Acachet showreel' }),
+    reel: await upsertMedia(payload, { file: 'home-hero.mp4', alt: 'PLG Acachet showreel' }),
+    whoWeAre: await upsertMedia(payload, { file: 'home-who-we-are.webp', alt: 'Esports arena during a live PLG event' }),
+    svcStrategy: await upsertMedia(payload, { file: 'home-svc-strategy.webp' }),
+    svcEvents: await upsertMedia(payload, { file: 'home-svc-events.webp' }),
+    svcMedia: await upsertMedia(payload, { file: 'home-svc-media.webp' }),
+    svcCreative: await upsertMedia(payload, { file: 'home-svc-creative.webp' }),
+    bridge: await upsertMedia(payload, { file: 'home-bridge.webp', alt: 'Broadcast camera at a live event' }),
+    mujtamae: await upsertMedia(payload, { file: 'home-mujtamae.webp', alt: 'Esports athlete competing' }),
+    stat1: await upsertMedia(payload, { file: 'home-stat-1.webp' }),
+    stat2: await upsertMedia(payload, { file: 'home-stat-2.webp' }),
+    stat3: await upsertMedia(payload, { file: 'home-stat-3.webp' }),
+    stat4: await upsertMedia(payload, { file: 'home-stat-4.webp', focalX: 50, focalY: 52 }),
+    workUci: await upsertMedia(payload, { file: 'home-work-uci.webp', alt: 'UCI Cycling Esports World Championships' }),
+    workGotf: await upsertMedia(payload, { file: 'home-work-gotf.webp', alt: 'Games of the Future 2025' }),
+    workCod: await upsertMedia(payload, { file: 'home-work-cod.webp', alt: 'Call of Duty launch event' }),
+    workEa: await upsertMedia(payload, { file: 'home-work-ea.webp', alt: 'EA Sports FIFA World Cup launch' }),
+    workKfc: await upsertMedia(payload, { file: 'home-work-kfc.webp', alt: 'KFC gaming platform' }),
+  }
+
+  // ---------- partner logos (assets/clients; heights per logo from the prototype, sized by optical area) ----------
   const partners: [string, string, number, number][] = [
-    ['Intel', 'logo-intel.svg', 38, 15],
-    ['Sony', 'logo-sony.svg', 32, 9],
-    ['Dell', 'logo-dell.svg', 50, 28],
-    ['EA Sports', 'logo-ea.svg', 50, 28],
-    ['Logitech', 'logo-logitech.svg', 46, 20],
-    ['KFC', 'logo-kfc.svg', 39, 14],
+    ['Activision Blizzard', 'activision-blizzard.webp', 52, 28],
+    ['Aspire', 'aspire.webp', 31.0, 15.5],
+    ['Bandai Namco', 'bandai-namco.webp', 52, 26.3],
+    ['Bethesda Game Studios', 'bethesda.webp', 49.4, 24.7],
+    ['Cadillac', 'cadillac.webp', 46.0, 23.0],
+    ['Call of Duty', 'call-of-duty.webp', 30.1, 15.1],
+    ['Clear', 'clear.webp', 40.3, 20.2],
+    ['DEF', 'def.webp', 39.7, 19.9],
+    ['Dell', 'dell.webp', 52, 28],
+    ["Domino's", 'dominos.webp', 52, 28],
+    ['Dubai Economy and Tourism', 'dubai-economy-tourism.webp', 52, 28],
+    ['EA', 'ea.webp', 52, 28],
+    ['Epic Games', 'epic-games.webp', 52, 28],
+    ['Gamers8', 'gamers8.webp', 26.1, 13.0],
+    ['Garena', 'garena.webp', 35.1, 17.6],
+    ['HP', 'hp.webp', 52, 28],
+    ['Huawei', 'huawei.webp', 52, 28],
+    ['KFC', 'kfc.webp', 40.3, 20.1],
+    ['Logitech', 'logitech.webp', 39.4, 19.7],
+    ["L'Oréal", 'loreal.webp', 30.7, 15.3],
+    ['Michelin', 'michelin.webp', 48.2, 24.1],
+    ['Microsoft', 'microsoft.webp', 33.3, 16.7],
+    ['Microsoft Studios', 'microsoft-studios.webp', 52, 28.0],
+    ['MyWhoosh', 'mywhoosh.webp', 46.1, 23.1],
+    ['NIVEA', 'nivea.webp', 52, 28],
+    ['NVIDIA', 'nvidia.webp', 52, 28],
+    ['Pizza Hut', 'pizza-hut.webp', 52, 28],
+    ['PlayStation', 'playstation.webp', 29.3, 14.7],
+    ['Razer', 'razer.webp', 34.1, 17.1],
+    ['Red Bull', 'red-bull.webp', 52, 28],
+    ['Riot Games', 'riot-games.webp', 40.7, 20.3],
+    ['Sadia', 'sadia.webp', 51.1, 25.6],
+    ['Samsung', 'samsung.webp', 27.6, 13.8],
+    ['Saudi', 'saudi.webp', 52, 26.7],
+    ['Sony', 'sony.webp', 30.1, 15.1],
+    ['stc', 'stc.webp', 51.0, 25.5],
+    ['Subway', 'subway.webp', 31.7, 15.8],
+    ['Take-Two', 'take-two.webp', 52, 28],
+    ['Tencent', 'tencent.webp', 29.7, 14.8],
+    ['Games of the Future', 'games-of-the-future.webp', 45.6, 22.8],
   ]
   for (const [i, [name, file, height, mobileHeight]] of partners.entries()) {
-    const logo = await upsertMedia(payload, { file, alt: name })
+    const logo = await upsertMedia(payload, { file: `clients/${file}`, alt: name })
     await upsert(payload, 'partners', { name: { equals: name } }, { name, logo, height, mobileHeight, sortOrder: i })
   }
+  // partners no longer in the prototype's list (the first six SVG logos) are removed
+  await payload.delete({ collection: 'partners', where: { name: { not_in: partners.map(([name]) => name) } }, context })
   payload.logger.info('  partner logos')
 
   // ---------- case studies (content from the PLG Acachet Project Book, as in the prototype) ----------
   // [square brackets] = still to be confirmed by PLG (shown highlighted)
   const cm = {
     servicesHero: await upsertMedia(payload, { file: 'services-hero.webp' }),
-    // Our Work crops these differently from Home, so the case studies use their own copies
-    ea: await upsertMedia(payload, { file: 'work-ea.webp', as: 'work-ea-case.webp', alt: 'EA Sports FIFA World Cup launch', focalX: 50, focalY: 30 }),
-    kfc: await upsertMedia(payload, { file: 'work-kfc.webp', as: 'work-kfc-case.webp', alt: 'KFC gaming platform', focalX: 50, focalY: 25 }),
     g42: await upsertMedia(payload, { file: 'bridge.webp', as: 'bridge-g42.webp', alt: 'Phygital sports programme', focalX: 50, focalY: 35 }),
+  }
+  // each case study's own photos (assets/case-*): banner, five gallery shots (in the prototype's order) and the still.
+  // [x, y] = the prototype's object-position, kept as the photo's focal point (Payload treats 0 as unset: use 0.1)
+  const photo = (file: string, alt: string, focal?: [number, number], as?: string) =>
+    upsertMedia(payload, { file, alt, as, ...(focal ? { focalX: focal[0], focalY: focal[1] } : {}) })
+  const galleryOf = async (prefix: string, order: string[], alt: string, focal: Record<string, [number, number]> = {}) => {
+    const ids: number[] = []
+    for (const shot of order) ids.push(await photo(`case-${prefix}-${shot}.webp`, alt, focal[shot]))
+    return ids
+  }
+  const own = {
+    uci: {
+      image: await photo('uci-thumb-poster.webp', 'UCI Cycling Esports World Championships'),
+      video: await upsertMedia(payload, { file: 'uci-thumb.mp4', alt: 'UCI Cycling Esports World Championships' }),
+      heroImage: await photo('case-uci-hero.webp', 'UCI Cycling Esports World Championships'),
+      gallery: await galleryOf('uci', ['g1', 'g2', 'wide', 'g3', 'g4'], 'UCI Cycling Esports World Championships'),
+    },
+    cod: {
+      heroImage: await photo('case-cod-hero.webp', 'Call of Duty', [50, 60]),
+      gallery: await galleryOf('cod', ['g2', 'g3', 'wide', 'g1', 'g4'], 'Call of Duty'),
+    },
+    ea: {
+      image: await photo('case-ea-card.webp', 'EA Sports FIFA World Cup launch', [50, 30]),
+      heroImage: await photo('case-ea-hero.webp', 'EA Sports FIFA World Cup launch', [50, 40]),
+      gallery: await galleryOf('ea', ['g4', 'g2', 'wide', 'g1', 'g3'], 'EA Sports FIFA World Cup launch', { g3: [38, 50] }),
+      still: await photo('case-ea-still.webp', 'EA Sports FIFA World Cup launch'),
+    },
+    gotf: {
+      // the same photo: 68/50 on the tile, 68/55 in the banner, so the banner gets its own copy
+      image: await photo('case-gotf-hero2.webp', 'Games of the Future 2025', [68, 50]),
+      heroImage: await photo('case-gotf-hero2.webp', 'Games of the Future 2025', [68, 55], 'case-gotf-hero2-banner.webp'),
+      gallery: await galleryOf('gotf', ['g1', 'g2', 'wide', 'g3', 'g4'], 'Games of the Future 2025'),
+      still: await photo('case-gotf-still.webp', 'Games of the Future 2025'),
+    },
+    kfc: {
+      image: await photo('case-kfc-card.webp', 'KFC gaming platform'),
+      heroImage: await photo('case-kfc-hero.webp', 'KFC gaming platform', [62, 50]),
+      gallery: await galleryOf('kfc', ['g2', 'g1', 'wide', 'g3', 'g4'], 'KFC gaming platform', { wide: [0.1, 50] }),
+      still: await photo('case-kfc-still.webp', 'KFC gaming platform'),
+    },
+    pizzaHut: {
+      image: await photo('case-pizzahut-card.webp', 'Pizza Hut Gaming'),
+      heroImage: await photo('case-pizzahut-hero.webp', 'Pizza Hut Gaming', [78, 50]),
+      gallery: await galleryOf('pizzahut', ['g1', 'g2', 'wide', 'g3', 'g4'], 'Pizza Hut Gaming'),
+      still: await photo('case-pizzahut-still.webp', 'Pizza Hut Gaming'),
+    },
+    redBull: {
+      image: await photo('case-redbull-card.webp', 'Red Bull athletes workshop'),
+      heroImage: await photo('case-redbull-hero.webp', 'Red Bull athletes workshop', [62, 50]),
+      gallery: await galleryOf('redbull', ['g1', 'g2', 'wide', 'g3', 'g4'], 'Red Bull athletes workshop'),
+      still: await photo('case-redbull-still.webp', 'Red Bull athletes workshop'),
+    },
   }
   // gallery and media stills: the prototype picks neutral library shots per case study, never another client's
   const lib = [cm.servicesHero, m.stat1, m.stat4, m.intro, m.poster, m.contactBg]
@@ -140,6 +243,11 @@ async function seed() {
     services: string[]
     image: number
     video?: number
+    autoplayClip?: boolean
+    heroImage?: number
+    /** the case's own five photos; without them, four library shots follow the key visual */
+    gallery?: number[]
+    still?: number
     wide?: boolean
     keyVisualPending?: boolean
     market: string
@@ -158,8 +266,8 @@ async function seed() {
       summary: 'Two editions of cycling’s official virtual world championships, delivered end to end in Abu Dhabi for MyWhoosh.',
       client: 'MyWhoosh',
       services: ['events', 'media'],
-      image: m.workUci,
-      video: m.workUciClip,
+      ...own.uci,
+      autoplayClip: true,
       wide: true,
       market: 'Abu Dhabi, UAE',
       year: '2024 & 2025',
@@ -179,7 +287,8 @@ async function seed() {
       summary: 'A long-standing partnership with Activision, launching multiple Call of Duty titles in the region.',
       client: 'Activision',
       services: ['events', 'media', 'creative'],
-      image: m.workCod,
+      image: hm.workCod,
+      ...own.cod,
       market: 'Middle East',
       year: 'Multi-year partnership',
       brief: ['From events to launch trailer concepts and everything in between, each brief challenged us to build a launch plan that maximised the hype around that year’s new Call of Duty title.'],
@@ -198,7 +307,7 @@ async function seed() {
       summary: 'Delivering the EA Sports FIFA World Cup 2022 in-game DLC launch event.',
       client: 'EA Sports',
       services: ['events', 'media'],
-      image: cm.ea,
+      ...own.ea,
       market: 'Dubai, UAE',
       year: '2022',
       brief: ['EA Sports partnered with us to deliver a launch event, coinciding with the 2022 FIFA World Cup in Qatar, to promote the new FIFA World Cup Qatar game mode in FIFA 23. Our scope covered event delivery, influencer management, show management, security, talent management, and content capture and distribution.'],
@@ -216,7 +325,7 @@ async function seed() {
       summary: 'Delivering the world’s largest phygital sports event in Abu Dhabi.',
       client: 'Phygital International, ASPIRE & Ethara',
       services: ['strategy', 'events', 'media'],
-      image: m.mujtamae,
+      ...own.gotf,
       wide: true,
       market: 'Abu Dhabi, UAE',
       year: '2025',
@@ -254,7 +363,7 @@ async function seed() {
       summary: 'We built KFC’s gaming platform in Saudi Arabia and brokered its three-year strategic partnership with the Saudi Esports Federation and Esports World Cup.',
       client: 'KFC',
       services: ['strategy', 'media'],
-      image: cm.kfc,
+      ...own.kfc,
       market: 'Saudi Arabia',
       year: '[2023–2026]',
       brief: ['KFC asked us to build a sponsorship programme that would put the brand at the centre of Saudi Arabia’s Gen Z gaming audience.'],
@@ -275,8 +384,7 @@ async function seed() {
       summary: 'We built Pizza Hut’s gaming ecosystem across the Middle East, unlocking a new audience for the brand.',
       client: 'Pizza Hut',
       services: ['strategy', 'media', 'creative'],
-      image: m.stat2,
-      keyVisualPending: true,
+      ...own.pizzaHut,
       market: 'Middle East',
       year: '[To confirm]',
       brief: ['Audience insight showed that Pizza Hut was struggling to reach Gen Z and Gen Alpha through its regular marketing channels, leaving the brand with low equity among younger audiences.'],
@@ -298,8 +406,7 @@ async function seed() {
       summary: 'A three-day workshop and retreat for Red Bull’s top 100 global e-athletes.',
       client: 'Red Bull',
       services: ['events'],
-      image: m.stat3,
-      keyVisualPending: true,
+      ...own.redBull,
       market: 'Dubai, UAE',
       year: '[To confirm]',
       brief: ['Red Bull tasked us with planning and executing a three-day workshop for its top global esports and gaming talent, balancing work and play in equal measure and delivering a truly local experience with a global feel, in true Dubai fashion.'],
@@ -327,6 +434,8 @@ async function seed() {
       services: c.services,
       image: c.image,
       video: c.video ?? null,
+      autoplayClip: Boolean(c.autoplayClip),
+      heroImage: c.heroImage ?? null,
       wide: Boolean(c.wide),
       keyVisualPending: Boolean(c.keyVisualPending),
       market: c.market,
@@ -335,8 +444,8 @@ async function seed() {
       approach: c.approach.join('\n\n'),
       results: c.results.map(([value, label]) => ({ value, label })),
       points: (c.points ?? []).map((text) => ({ text })),
-      gallery: shotsFor(k).map((image) => ({ image })),
-      still: stillFor(k),
+      gallery: (c.gallery ?? shotsFor(k)).map((image) => ({ image })),
+      still: c.still ?? stillFor(k),
       stillCaption: 'On the ground',
       // the film is the case's own clip, or the showreel
       film: c.video ?? m.reel,
@@ -408,8 +517,8 @@ async function seed() {
         { label: 'Start a conversation', appearance: 'primary', type: 'section', section: 'contact' },
         toPage(ourWork, 'See our work', undefined, 'ghost'),
       ],
-      video: m.reel,
-      poster: m.poster,
+      video: hm.reel,
+      poster: hm.poster,
       showScrollCue: true,
     },
     {
@@ -426,7 +535,7 @@ async function seed() {
       ),
       showButton: true,
       link: toPage(about, 'Learn more'),
-      image: m.intro,
+      image: hm.whoWeAre,
       imagePosition: 'right',
       fadeImageEdge: true,
     },
@@ -439,14 +548,14 @@ async function seed() {
       title: 'Ideas with purpose.',
       cardStyle: 'service',
       cards: [
-        ['Strategy & Consulting', 'Sponsorship sales, partnerships, media rights and IP commercialisation for rights holders.', 'strategy'],
-        ['Events & Activations', 'Partnerships, brand activations and events that deliver visible value to partners.', 'events'],
-        ['Media', 'Creative influencer programmes, delivered through our proprietary FUZE platform and built to deliver tangible results.', 'media'],
-        ['Creative', 'Design and creative direction for properties and their partners.', 'creative'],
-      ].map(([title, text, section]) => ({
+        ['Strategy & Consulting', 'Sponsorship sales, partnerships, media rights and IP commercialisation for rights holders.', 'strategy', hm.svcStrategy],
+        ['Events & Activations', 'Partnerships, brand activations and events that deliver visible value to partners.', 'events', hm.svcEvents],
+        ['Media', 'Creative influencer programmes, delivered through our proprietary FUZE platform and built to deliver tangible results.', 'media', hm.svcMedia],
+        ['Creative', 'Design and creative direction for properties and their partners.', 'creative', hm.svcCreative],
+      ].map(([title, text, section, image]) => ({
         title,
         text,
-        image: m.serviceCard,
+        image,
         hasLink: true,
         link: { type: 'page', page: services, section },
       })),
@@ -461,7 +570,7 @@ async function seed() {
           title: 'UAE to the world. World to the UAE.',
           gradientTitle: true,
           text: 'For rights holders, we take sponsorship to brands in the UAE and in international markets. For international brands, we provide a route into the UAE through established relationships. One consultancy, working in both directions.',
-          image: m.bridge,
+          image: hm.bridge,
           showButton: true,
           link: toPage(about, 'Learn more', 'uae'),
         },
@@ -470,7 +579,7 @@ async function seed() {
           title: 'Every programme, measured.',
           gradientTitle: true,
           text: 'Mujtamae is our sports analytics platform, bringing together sports communities and full-spectrum sports analytics. It informs how we price and structure a partnership, and measures the return once it runs.',
-          image: m.mujtamae,
+          image: hm.mujtamae,
           showButton: true,
           link: toPage(about, 'How Mujtamae Fits', 'mujtamae'),
         },
@@ -482,10 +591,10 @@ async function seed() {
       anchorId: 'stats',
       autoplaySeconds: 4.5,
       stats: [
-        { value: 13, label: 'years in market', image: m.stat1 },
-        { value: 100, suffix: '+', label: 'Programmes delivered', image: m.stat2 },
-        { value: 50, suffix: '+', label: 'Partners', image: m.stat3 },
-        { value: 20, label: 'Markets reach', image: m.stat4 },
+        { value: 13, label: 'years in market', image: hm.stat1 },
+        { value: 100, suffix: '+', label: 'Programmes delivered', image: hm.stat2 },
+        { value: 50, suffix: '+', label: 'Partners', image: hm.stat3 },
+        { value: 20, label: 'Markets reach', image: hm.stat4 },
       ],
     },
     { blockType: 'logoMarquee', blockName: 'Partner logos' },
@@ -496,12 +605,12 @@ async function seed() {
       eyebrow: 'Case Studies',
       title: 'Creative work. Meaningful results.',
       items: [
-        { caseStudy: caseStudies.uci },
-        { caseStudy: caseStudies.gotf },
+        // Home has its own photo for each tile (the case studies use Our Work's)
+        { caseStudy: caseStudies.uci, image: hm.workUci },
+        { caseStudy: caseStudies.gotf, image: hm.workGotf },
         { caseStudy: caseStudies.cod, fullWidth: true },
-        // Home shows these two with the centre crop (the case studies use Our Work crops)
-        { caseStudy: caseStudies.ea, image: m.workEa },
-        { caseStudy: caseStudies.kfc, image: m.workKfc },
+        { caseStudy: caseStudies.ea, image: hm.workEa },
+        { caseStudy: caseStudies.kfc, image: hm.workKfc },
       ],
       showButton: true,
       link: toPage(ourWork, 'See our work'),
@@ -768,6 +877,7 @@ async function seed() {
   ]
   await page('about', 'About Us', {
     layout: aboutLayout as Page['layout'],
+    footerStyle: 'aboutUs',
     meta: {
       title: 'About Us | PLG Acachet',
       description:
@@ -1122,11 +1232,16 @@ async function seed() {
 
   // ---------- Services ----------
   const sm = {
-    hero: await upsertMedia(payload, { file: 'services-hero.webp' }),
-    // the prototype crops these three differently on Services, so they get their own copies + focal points
-    uciMedia: await upsertMedia(payload, { file: 'work-uci.webp', as: 'work-uci-services.webp', alt: 'UCI Cycling Esports World Championships', focalX: 50, focalY: 35 }),
-    kfcCollage: await upsertMedia(payload, { file: 'work-kfc.webp', as: 'work-kfc-collage.webp', alt: 'KFC gaming platform', focalX: 50, focalY: 30 }),
-    cardCollage: await upsertMedia(payload, { file: 'service-card.webp', as: 'service-card-collage.webp', focalX: 50, focalY: 25 }),
+    hero: await upsertMedia(payload, { file: 'services-hero-stage.webp' }),
+    catStrategy: await upsertMedia(payload, { file: 'svc-cat-strategy.webp' }),
+    catEvents: await upsertMedia(payload, { file: 'svc-cat-events.webp' }),
+    catMedia: await upsertMedia(payload, { file: 'svc-cat-media.webp' }),
+    catCreative: await upsertMedia(payload, { file: 'svc-cat-creative.webp', focalX: 86, focalY: 50 }),
+    strategy: await upsertMedia(payload, { file: 'svc-strategy.webp', alt: 'Live interview set at Games of the Future, Abu Dhabi 2025' }),
+    events: await upsertMedia(payload, { file: 'svc-events.webp', alt: 'Games of the Future fight arena with a live crowd, Abu Dhabi 2025' }),
+    media: await upsertMedia(payload, { file: 'svc-media.webp', alt: 'Rider at the UCI Cycling Esports World Championships press conference, Abu Dhabi 2024' }),
+    creative1: await upsertMedia(payload, { file: 'svc-creative-1.webp', alt: 'PUBG Mobile x KFC campaign key visual' }),
+    creative2: await upsertMedia(payload, { file: 'svc-creative-2.webp', alt: 'Green-screen shoot for the PUBG Mobile x KFC campaign' }),
   }
   const sub = (title: string, text: string, extra: Record<string, unknown> = {}) => ({ title, text, ...extra })
   const servicesLayout = [
@@ -1159,10 +1274,10 @@ async function seed() {
       title: 'From the commercial case to the creative.',
       gradientTitle: true,
       tiles: [
-        { title: 'Strategy & Consulting', image: m.stat2, link: { type: 'section', section: 'strategy' } },
-        { title: 'Events & Activations', image: m.mujtamae, link: { type: 'section', section: 'events' } },
-        { title: 'Media', image: m.workUci, link: { type: 'section', section: 'media' } },
-        { title: 'Creative', image: m.stat3, link: { type: 'section', section: 'creative' } },
+        { title: 'Strategy & Consulting', image: sm.catStrategy, link: { type: 'section', section: 'strategy' } },
+        { title: 'Events & Activations', image: sm.catEvents, link: { type: 'section', section: 'events' } },
+        { title: 'Media', image: sm.catMedia, link: { type: 'section', section: 'media' } },
+        { title: 'Creative', image: sm.catCreative, link: { type: 'section', section: 'creative' } },
       ],
     },
     {
@@ -1190,7 +1305,7 @@ async function seed() {
       lead: 'Sponsorship sales, partnerships, media rights, technology, data and IP commercialisation — the commercial foundation of every programme.',
       links: [toPage(contact, 'Talk Strategy')],
       content: [
-        { blockType: 'svcImage', image: m.stat2, caption: 'The commercial foundation' },
+        { blockType: 'svcImage', image: sm.strategy, caption: 'The commercial foundation' },
         {
           blockType: 'svcList',
           items: [
@@ -1217,7 +1332,7 @@ async function seed() {
       lead: 'Partnership and brand activation, event and tournament delivery that gives sponsors visible, measurable value.',
       links: [toPage(contact, 'Talk Delivery')],
       content: [
-        { blockType: 'svcImage', image: m.mujtamae, caption: 'Delivering the partnership on the ground' },
+        { blockType: 'svcImage', image: sm.events, caption: 'Delivering the partnership on the ground' },
         {
           blockType: 'svcList',
           items: [
@@ -1257,7 +1372,7 @@ async function seed() {
             }),
           ],
         },
-        { blockType: 'svcImage', image: sm.uciMedia, caption: 'Built around the idea' },
+        { blockType: 'svcImage', image: sm.media, caption: 'Built around the idea' },
       ],
     },
     {
@@ -1272,7 +1387,7 @@ async function seed() {
       content: [
         {
           blockType: 'svcCollage',
-          images: [{ image: m.stat3 }, { image: sm.kfcCollage }, { image: sm.cardCollage }],
+          images: [{ image: m.stat3 }, { image: sm.creative1 }, { image: sm.creative2 }],
         },
       ],
     },
@@ -1598,7 +1713,12 @@ async function seed() {
         phone: '+971 4 876 48133',
       },
       footerLinks: [nav(about, 'About'), nav(services, 'Service'), nav(ourWork, 'Our work'), nav(contact, 'Contact')],
-      legalLinks: [nav(privacy, 'Privacy'), nav(terms, 'Terms & Conditions'), nav(cookies, 'Cookies')],
+      // inner prototype pages use the long names; Home and About Us (Footer style "As About Us") the short ones
+      legalLinks: [
+        { ...nav(privacy, 'Privacy Policy'), shortLabel: 'Privacy' },
+        { ...nav(terms, 'Terms and Conditions'), shortLabel: 'Terms & Conditions' },
+        nav(cookies, 'Cookies'),
+      ],
       social: [
         { platform: 'instagram', url: 'https://www.instagram.com/' },
         { platform: 'linkedin', url: 'https://www.linkedin.com/' },

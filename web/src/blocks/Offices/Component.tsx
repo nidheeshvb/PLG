@@ -20,7 +20,10 @@ export function OfficesBlock(props: OfficesBlockData) {
     <Section id={anchorId} className={styles.off}>
       <div className={styles.grid}>
         <figure className={styles.img} data-reveal="">
-          <Media resource={image} fill sizes="(max-width: 1100px) 100vw, 45vw" />
+          <Media resource={image} fill sizes={[
+              { media: '(max-width: 1100px)', vw: 100, box: 0.8 },
+              { vw: 45, box: 0.85 },
+            ]} />
           {tag && <span className={styles.tag}>{tag}</span>}
           <figcaption className={styles.cap}>
             <span className={styles.city}>{city}</span>

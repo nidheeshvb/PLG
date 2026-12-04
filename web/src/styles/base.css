@@ -50,7 +50,9 @@ button {
   display: none !important;
 }
 
-:focus-visible {
+/* zero weight: in the prototype this rule comes first, so any component's own radius/outline wins;
+   in production builds the global CSS can load after the modules, so order can't be relied on */
+:where(:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;

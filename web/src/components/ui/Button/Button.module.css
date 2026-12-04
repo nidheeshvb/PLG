@@ -5,9 +5,13 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  /* min-height, not height: a label too long for one line wraps and the pill grows (E2E-5-1) */
+  /* the label stays on one line and a label too long for the button is clipped, like the prototype
+     (case study "Discuss a Similar Challenge" and the Cookies button at 375); max-width keeps a very long
+     label from widening the page (E2E-5-1) */
   height: auto;
   min-height: 52px;
+  min-width: 0;
+  max-width: 100%;
   padding: 12px 24px;
   border-radius: 96px;
   background: var(--accent);
@@ -25,7 +29,7 @@
 .label {
   position: relative;
   display: inline-block;
-  min-height: 20px;
+  height: 20px;
   overflow: hidden;
   font-weight: 600;
   /* --btn-label: inner pages set 16px on phones (see PageHero.module.css); Home keeps 18px */
@@ -33,9 +37,10 @@
   line-height: 20px;
   text-transform: uppercase;
   color: var(--c5);
-  /* short labels stay on one line; long ones wrap instead of pushing the page wider */
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  white-space: nowrap;
+  min-width: 0;
+  /* backstop: a very long label never makes the button wider than the screen (it is clipped instead) */
+  max-width: calc(100vw - 120px);
   transition: color 0.35s ease;
 }
 

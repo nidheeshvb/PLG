@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: page.path || '/',
       ...(image?.url ? { images: [image.url] } : {}),
     },
+    // read by the footer's CSS (the footer sits outside the page content): About Us style footer
+    ...(page.footerStyle === 'aboutUs' ? { other: { 'footer-style': 'about-us' } } : {}),
   }
 }
 

@@ -81,7 +81,11 @@ function CollagePiece({ images }: ServiceCollagePiece) {
     <div className={styles.collage} data-reveal="">
       {images.map((im, i) => (
         <figure key={im.id ?? i}>
-          <Media resource={im.image} fill decorative sizes={i ? '(max-width: 900px) 50vw, 25vw' : '(max-width: 900px) 100vw, 30vw'} />
+          <Media resource={im.image} fill decorative sizes={
+              i
+                ? [{ media: '(max-width: 900px)', vw: 50 }, { media: '(max-width: 1100px)', vw: 40, box: 1.28 }, { vw: 25 }]
+                : [{ media: '(max-width: 900px)', vw: 100 }, { media: '(max-width: 1100px)', vw: 49, box: 0.76 }, { vw: 30, box: 0.58 }]
+            } />
         </figure>
       ))}
     </div>

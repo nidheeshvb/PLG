@@ -20,7 +20,16 @@ export function BackgroundTextBlock({
   return (
     <Section id={anchorId} className={styles.section}>
       <Parallax className={styles.bg} mode="section" range={80}>
-        <Media resource={image} fill decorative sizes="100vw" />
+        <Media
+          resource={image}
+          fill
+          decorative
+          sizes={[
+            { media: '(max-width: 480px)', vw: 100, box: 0.44 },
+            { media: '(max-width: 1100px)', vw: 100, box: 1.05 },
+            { vw: 100, box: 1.6 },
+          ]}
+        />
       </Parallax>
       <div className={styles.shade} />
       <div className={styles.inner}>

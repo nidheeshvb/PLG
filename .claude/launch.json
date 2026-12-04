@@ -4,13 +4,19 @@
     {
       "name": "plg-site",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["C:/Users/rijos/AppData/Local/Temp/claude/3919f1b6175e7d10/6ffccd12-3e14-452c-9f97-376f84cb09e0/scratchpad/serve.js", "C:/Users/rijos/OneDrive/Work/plg", "8000"],
+      "runtimeArgs": ["C:/Users/rijos/OneDrive/Work/plg/web/scripts/serve-prototype.mjs", "8000"],
       "port": 8000
     },
     {
       "name": "web",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/Users/rijos/OneDrive/Work/plg/web", "run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "web-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/Users/rijos/OneDrive/Work/plg/web", "run", "start"],
       "port": 3000
     }
   ]

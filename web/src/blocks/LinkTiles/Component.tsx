@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 
-import { Media } from '@/components/ui/Media'
+import { type CoverSize, Media } from '@/components/ui/Media'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { isExternal, newTabProps, resolveHref } from '@/lib/links'
@@ -12,6 +12,14 @@ import styles from './Component.module.css'
 /** Heading + expanding image tiles (prototype "More about us"). */
 export function LinkTilesBlock({ eyebrow, title, gradientTitle, tileStyle, tiles, anchorId }: LinkTilesBlockData) {
   const numbered = tileStyle === 'numbered'
+  // tiles share the row (fixed height): each is about 1/n of the width, and 4 tiles are about 0.5 (≤1100) / 0.7
+  // wide per unit of height, fewer tiles proportionally wider; phones stack them full width
+  const n = Math.max(1, tiles?.length ?? 1)
+  const tileSizes: CoverSize[] = [
+    { media: '(max-width: 900px)', vw: 100, box: 1.2 },
+    { media: '(max-width: 1100px)', vw: Math.ceil(100 / n), box: (0.5 * 4) / n },
+    { vw: Math.ceil(100 / n), box: (0.7 * 4) / n },
+  ]
   return (
     <Section
       id={anchorId}
@@ -26,7 +34,7 @@ export function LinkTilesBlock({ eyebrow, title, gradientTitle, tileStyle, tiles
           const style = i ? ({ '--d': `${(i * 0.08).toFixed(2)}s` } as CSSProperties) : undefined
           const inner: ReactNode = (
             <>
-              <Media resource={t.image} fill decorative sizes="(max-width: 900px) 100vw, 50vw" />
+              <Media resource={t.image} fill decorative sizes={tileSizes} />
               <span className={styles.ov}>
                 {numbered && <span className={styles.k}>{String(i + 1).padStart(2, '0')}</span>}
                 <span className={styles.t}>

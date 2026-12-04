@@ -87,6 +87,22 @@ export const Pages: CollectionConfig = {
         description: 'Visitors opening this page are sent on to the chosen page (e.g. Legal → Terms & Conditions). Its sections are not shown.',
       },
     },
+    {
+      name: 'footerStyle',
+      type: 'select',
+      label: 'Footer style',
+      defaultValue: 'standard',
+      required: true,
+      options: [
+        { label: 'Standard', value: 'standard' },
+        { label: 'As About Us', value: 'aboutUs' },
+      ],
+      admin: {
+        position: 'sidebar',
+        description:
+          'As About Us: short legal link names, wider side margins and lighter grey text, as the design shows on About Us only. Home always has its own compact footer.',
+      },
+    },
     // The page tree plugin's breadcrumbs, declared here only to hide them in the admin: they are
     // recalculated on every save, so editing them there did nothing (CMS-5). Same field, same data.
     createBreadcrumbsField('pages', { admin: { hidden: true } }),

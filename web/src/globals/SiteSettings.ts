@@ -99,8 +99,9 @@ export const SiteSettings: GlobalConfig = {
               name: 'legalLinks',
               label: 'Legal links',
               appearance: false,
+              shortLabel: true,
               maxRows: 5,
-              description: 'Small links such as Privacy, Terms and Cookies.',
+              description: 'Small links such as Privacy Policy, Terms and Conditions and Cookies.',
             }),
             {
               name: 'social',

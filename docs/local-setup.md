@@ -2,7 +2,7 @@
 
 How to get the PLG Acachet website (Next.js + Payload CMS) running on your own computer, from a fresh machine to a working site and CMS.
 
-_Last updated: 20 November 2026 (Node 22.23.5, Payload 3.94)_
+_Last updated: 3 December 2026 (Node 22.23.5, Payload 3.94)_
 
 **Time needed:** about 15–20 minutes (most of it is downloading packages).
 **Result:** the website at <http://localhost:3000> and the CMS at <http://localhost:3000/admin>, filled with the Home page content.
@@ -137,8 +137,8 @@ npm run seed
 
 This:
 - creates the admin and editor users from your `SEED_*` settings,
-- uploads the Home, About and Team images (including `assets/team/` portraits), videos and logos from the prototype's `assets/` folder (and fills in alt text added to the seed later, unless an editor already wrote one),
-- creates the partner logos, the eight case studies (with their full content), the 11 team members, the 6 open roles, the **Home**, **About**, **Our Story**, **The Team**, **Join Us**, **Services**, **Our Work** and **Contact** pages and the three **Legal** documents (Terms, Privacy Policy, Cookies) with all their sections; the **Legal** page forwards to Terms. Also the company details used by the legal pages, the header/footer links (including the About sub-links in the mobile menu) and the site-wide call to action.
+- uploads the images (including `assets/team/` portraits, `assets/clients/` logos and each case study's `assets/case-*` photos) and videos from the prototype's `assets/` folder (and fills in alt text added to the seed later, unless an editor already wrote one),
+- creates the 40 partner logos (and removes partners no longer in that list), the eight case studies (with their full content), the 11 team members, the 6 open roles, the **Home**, **About**, **Our Story**, **The Team**, **Join Us**, **Services**, **Our Work** and **Contact** pages and the three **Legal** documents (Terms, Privacy Policy, Cookies) with all their sections; the **Legal** page forwards to Terms. Also the company details used by the legal pages, the header/footer links (including the About sub-links in the mobile menu) and the site-wide call to action.
 
 It ends with `Done.` It's safe to run again: it updates existing records instead of duplicating them (it never changes an existing user's password).
 
@@ -198,6 +198,7 @@ If the new changes include new pages or content in the seed, run `npm run seed` 
 | `npm run typecheck` | Check TypeScript types |
 | `npm run build` | Production build (database must be running) |
 | `npm run start` | Run the production build on port 3000 |
+| `node scripts/serve-prototype.mjs` | Serve the HTML prototype on port 8000, to compare it with the website |
 | `npm run generate:types` | Regenerate `src/payload-types.ts` after changing any CMS collection, global or block |
 | `npm run generate:importmap` | Regenerate the admin import map after adding admin components |
 | `npm run migrate:create -- <name>` | Create a database migration after a schema change (commit it) |

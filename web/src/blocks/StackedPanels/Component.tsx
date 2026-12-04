@@ -15,7 +15,7 @@ export function StackedPanelsBlock({ panels, anchorId }: StackedPanelsBlockData)
         <div key={p.id ?? i} className={styles.panel} data-panel="">
           <div className={styles.inner}>
             <div className={styles.img}>
-              <Media resource={p.image} fill sizes="(max-width: 1100px) 100vw, 40vw" />
+              <Media resource={p.image} fill sizes={[{ media: '(max-width: 1100px)', vw: 100 }, { vw: 40, box: 1 }]} />
             </div>
             <div className={styles.copy}>
               <SectionHeader eyebrow={p.eyebrow} title={p.title} gradient={p.gradientTitle} />

@@ -1,6 +1,6 @@
 # Backlog: footer legal link wording
 
-_Status: **closed 2026-11-19**: keep "Privacy · Terms & Conditions · Cookies" (Home/About design wording). The site matches the approved design, so PLG is not asked; they can change the labels in the CMS. Last updated: 2026-11-19._
+_Status: **done 2026-12-04**: the site shows each prototype page's wording. Legal links read "Privacy Policy · Terms and Conditions · Cookies" with a **Short text** "Privacy · Terms & Conditions" shown on Home and on pages whose **Footer style** is *As About Us* (About). (Closed 2026-11-19 with the short wording everywhere; changed by the 2026-12-04 decision to match the prototype exactly.) Last updated: 2026-12-04._
 
 The footer's small legal links at the bottom of every page currently read **"Privacy · Terms & Conditions · Cookies"**. The prototype pages don't agree on the wording, so PLG Acachet needs to choose one. Found in the UI comparison as **FOOT-2** (`docs/ui-comparison-issues.md`).
 

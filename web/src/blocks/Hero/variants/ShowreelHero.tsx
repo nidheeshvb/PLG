@@ -143,7 +143,14 @@ export function ShowreelHero({
             <source src={videoUrl} type={(isMediaDoc(video) && video.mimeType) || 'video/mp4'} />
           </video>
         ) : (
-          <Media resource={poster} fill priority decorative className={styles.image} />
+          <Media
+            resource={poster}
+            fill
+            priority
+            decorative
+            className={styles.image}
+            sizes={[{ media: '(max-width: 900px)', vw: 100, box: 0.45 }, { vw: 100, box: 1.4 }]}
+          />
         )}
       </div>
       <div className={styles.fade} />

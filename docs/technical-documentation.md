@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 20 November 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 4 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -45,19 +45,20 @@ The full application and server architecture, with diagrams and hosting options,
 Each page has:
 - **Page name** and **URL name** (the web address is worked out automatically, including nested pages such as `/about/our-story` or `/legal/terms`). Pages can sit under a parent page; the breadcrumb at the top of inner pages is built from this page tree automatically.
 - **Sections** — the ordered list of content blocks.
+- **Footer style** — *Standard*, or *As About Us* (short legal link names, wider margins, lighter grey), as the design shows on the About Us page.
 - **SEO** — page title, description and share image for search engines and social media.
 - **Drafts and versions** — changes are saved as drafts automatically, can be previewed live, go live when published, and earlier versions can be restored.
 
 ### 4.2 Shared content
 | Collection | Used for |
 |---|---|
-| Case studies | Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, gallery, photo and film, search description, order. Text in [square brackets] shows highlighted as "to be confirmed" |
-| Partner logos | The scrolling logo strip; order and display size per logo |
+| Case studies | Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, banner image, gallery of up to 5 photos, photo and film, search description, order; a tile clip can play on hover or whenever the tile is on screen. Text in [square brackets] shows highlighted as "to be confirmed" |
+| Partner logos | The scrolling logo strip (40 client logos); order and display size per logo on desktop and phone |
 | Team members | The Team page: name, job title, photo, filter group, org chart position (and column head), "Senior account owner" label, bio, social links, order |
 | Open roles | Join Us job listings: title, team, location, type, description, key points, "show on the website" switch, order. Also fills the application form's role list |
 | Images & videos | Every uploaded image, logo and video, with alt text and focal point |
 | Form messages | Enquiries and job applications sent from the website's forms (read-only inbox) |
-| Header & footer | Menu links (with optional mobile sub-links), the site-wide "Start a conversation" banner, company details (for the legal documents), footer links, legal links, social media links, copyright line |
+| Header & footer | Menu links (with optional mobile sub-links), the site-wide "Start a conversation" banner, company details (for the legal documents), footer links, legal links (with an optional short name for the Home and About Us footers), social media links, copyright line |
 
 ### 4.3 Sections available today
 | Section | What it is | Options for editors |
@@ -111,7 +112,7 @@ Every account has full access: all website content, form messages and job applic
 - **Motion** from the prototype: showreel intro, scroll reveals, stacking panels, auto-advancing key numbers, word-by-word statement and lead paragraph, custom "View" cursor on case studies, banner and background parallax, drawn diagram lines, counting facts, highlighted group structure, expanding link tiles. All motion respects the visitor's **reduced-motion** setting.
 - **Navigation:** the current page is highlighted in the menu; inner pages have an automatic breadcrumb; long pages have a section menu that follows the reader (swipeable on phones).
 - **Accessibility:** skip-to-content link, keyboard-operable menu (Escape closes), labelled controls, video pause button, alt text managed in the CMS, form errors read out by screen readers, sideways-scrolling rows reachable by keyboard, a correct heading order on every page.
-- **Robust to long text:** long button labels, headings and words wrap instead of breaking the layout, so the site stays tidy when the content team writes longer text than the design, on screens down to 320 px wide.
+- **Robust to long text:** headings and long words wrap, and button labels stay on one line as in the design (a label too long for a phone is cut off at the button's edge), so longer text than the design never makes the page wider than the screen, down to 320 px wide.
 - **Performance:** static pages, optimised responsive images (WebP/AVIF at the right size for each device), self-hosted fonts, the showreel pauses when off screen, scroll effects batched to once per frame.
 - **SEO:** per-page title and description, canonical URLs, Open Graph/Twitter share images, automatic `sitemap.xml` and `robots.txt`.
 - **Forms:** validated in the browser and on the server, spam honeypot, stored in the CMS inbox; a quick double click sends only once, and if a send is refused the visitor keeps what they typed. The job application form only accepts roles that are currently open and offers keyboard-operable dropdowns.
@@ -187,6 +188,7 @@ Developers can run the full website and CMS on their own computer by following `
 | 7 | **Our Work** (video banner with pause button, filter bar, eight case study tiles, full case study view, brand logos, call to action) | ✅ Complete — in review. Extra case study sections from the design kept in the backlog |
 | 8 | **Contact** (banner, detailed enquiry form with promises and choices, office with live local time, copy and directions) | ✅ Complete — in review |
 | 9 | **Legal** (Terms & Conditions, Privacy Policy, Cookies: header, document switcher, numbered contents, sections, cookie table, questions box). `/legal` opens Terms | ✅ Complete — in review. Wording by counsel still needed; cookie preferences button waits for the consent platform |
+| — | **New photos from the design team** (3 Dec): own photos for Home (banner video, sections, key numbers, case study tiles), Services (banner, categories, service photos) and seven of the eight case studies (tile, banner, five-photo gallery, photo after the impact); 40 client logos in the logo strip. Case studies gained a banner image and a "play the clip whenever on screen" option. Also taken over: the new Home card photo shape and sliders from 1188 px, new favicons; photo crops now follow the design on every banner and call to action | ✅ Done. Compared with the design at desktop, tablet and phone widths |
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
 | 10 | Go-live on AWS (me-central-1): set up EC2, RDS, S3, CloudFront, SES, domain; analytics and cookie consent | Planned |
 

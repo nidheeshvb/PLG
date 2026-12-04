@@ -105,6 +105,8 @@
 .ctas {
   margin-top: 36px;
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px 30px;

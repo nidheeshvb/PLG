@@ -14,7 +14,7 @@ export async function CtaBannerBlock({ useDefault, custom, anchorId }: CtaBanner
   const { eyebrow, title, lede, link, image } = content
   return (
     <Section id={anchorId} tone="light" className={styles.cta}>
-      <Media resource={image} fill decorative className={styles.bg} sizes="100vw" />
+      <Media resource={image} fill decorative className={styles.bg} sizes={[{ media: '(max-width: 480px)', vw: 100, box: 0.9 }, { vw: 100, box: 1.8 }]} />
       <div className={styles.grad} />
       <div className={styles.inner}>
         <SectionHeader bare eyebrow={eyebrow} title={title} />

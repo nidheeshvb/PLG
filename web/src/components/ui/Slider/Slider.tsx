@@ -17,14 +17,19 @@ type Props = {
   label?: string
   /** Extra class for the arrow bar (e.g. to pull it closer to the track). */
   barClassName?: string
+  /** Where the slider starts: 'standard' at ≤1100px, 'wide' at ≤1188px (Home's cards and case studies). */
+  breakpoint?: 'standard' | 'wide'
+  /** Previous/next arrow bar under the slider; off where the prototype has none (Home). */
+  arrows?: boolean
 }
 
 /**
  * Horizontal slider used by card rows and galleries.
- * On desktop the track keeps the block's own layout; at ≤1100px it becomes a snap slider with
+ * On desktop the track keeps the block's own layout; at ≤1100px (≤1188px with breakpoint="wide") it becomes a snap slider with
  * mouse drag + momentum, arrow buttons and (≤900px) swipe dots.
  */
-export function Slider({ children, className, tone = 'dark', dots = false, label, barClassName }: Props) {
+export function Slider({ children, className, tone = 'dark', dots = false, label, barClassName, breakpoint = 'standard', arrows = true }: Props) {
+  const wide = breakpoint === 'wide'
   const trackRef = useRef<HTMLDivElement>(null)
   const count = Children.count(children)
   const [active, setActive] = useState(0)
@@ -160,7 +165,7 @@ export function Slider({ children, className, tone = 'dark', dots = false, label
     <>
       <div
         ref={trackRef}
-        className={[styles.slider, className].filter(Boolean).join(' ')}
+        className={[styles.slider, wide && styles.wide, className].filter(Boolean).join(' ')}
         // keyboard users can focus the row and scroll it with the arrow keys (E2E-8-4)
         tabIndex={0}
         aria-label={label || 'Slides'}
@@ -168,16 +173,18 @@ export function Slider({ children, className, tone = 'dark', dots = false, label
       >
         {children}
       </div>
-      <div className={[styles.bar, tone === 'light' && styles.barLight, barClassName].filter(Boolean).join(' ')}>
-        <div className={styles.nav}>
-          <button type="button" aria-label="Previous" disabled={edges.start} onClick={() => step(-1)}>
-            <i className="arr" />
-          </button>
-          <button type="button" aria-label="Next" disabled={edges.end} onClick={() => step(1)}>
-            <i className="arr" />
-          </button>
+      {arrows && (
+        <div className={[styles.bar, wide && styles.barWide, tone === 'light' && styles.barLight, barClassName].filter(Boolean).join(' ')}>
+          <div className={styles.nav}>
+            <button type="button" aria-label="Previous" disabled={edges.start} onClick={() => step(-1)}>
+              <i className="arr" />
+            </button>
+            <button type="button" aria-label="Next" disabled={edges.end} onClick={() => step(1)}>
+              <i className="arr" />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
       {dots && count > 1 && (
         <div className={styles.dots} aria-hidden="true">
           {Array.from({ length: count }, (_, i) => (

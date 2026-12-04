@@ -131,7 +131,7 @@ export function WeaveDiagram({ weaveItems, weaveStartLabel, weaveEndLabel, weave
         {items.map((it, i) => (
           <div key={it.id ?? i} className={styles.lane} role="listitem" data-lane="">
             <div className={styles.laneImg}>
-              <Media resource={it.image} fill decorative sizes="72px" />
+              <Media resource={it.image} fill decorative sizes="96px" />
             </div>
             <div className={styles.laneBody}>
               <div className={styles.laneTop}>

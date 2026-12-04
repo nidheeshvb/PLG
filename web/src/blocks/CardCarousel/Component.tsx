@@ -42,7 +42,7 @@ export function CardCarouselBlock({
   return (
     <Section id={anchorId} tone={tone} className={[styles.section, styles[tone]].join(' ')}>
       <SectionHeader className={styles.head} eyebrow={eyebrow} title={title} eyebrowClassName={styles.eyebrow} />
-      <Slider className={styles.cards} tone={tone} label={title ?? undefined}>
+      <Slider className={styles.cards} tone={tone} label={title ?? undefined} breakpoint="wide" arrows={false}>
         {cards?.map((card, i) => (
           <ServiceCard key={card.id ?? i} card={card} index={i} />
         ))}

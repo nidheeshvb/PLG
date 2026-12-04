@@ -64,14 +64,25 @@ export const CaseStudies: CollectionConfig = {
               name: 'image',
               label: 'Key visual',
               required: true,
-              description: 'Tile picture, case study banner and first gallery photo. Set the focal point to choose the crop.',
+              description:
+                'Tile picture. Also the case study banner when no banner image is set, and a gallery photo when the gallery has fewer than 5. Set the focal point to choose the crop.',
             }),
             mediaField({
               name: 'video',
               label: 'Short clip (optional)',
               accept: 'video',
-              description: 'Muted MP4. Plays on the Our Work tile on hover and in the case study banner.',
+              description: 'Muted MP4. Plays on the Our Work tile on hover, and in the case study banner when no banner image is set.',
             }),
+            {
+              name: 'autoplayClip',
+              type: 'checkbox',
+              label: 'Play the clip whenever the tile is on screen',
+              defaultValue: false,
+              admin: {
+                condition: (_, siblingData) => Boolean(siblingData?.video),
+                description: 'For a clip that is the tile’s picture. Off: it plays only while the mouse is over the tile (on phones, when the tile is on screen).',
+              },
+            },
             {
               type: 'row',
               fields: [
@@ -97,6 +108,11 @@ export const CaseStudies: CollectionConfig = {
           label: 'Case study',
           description: `The full case study that opens over Our Work. ${toConfirm}`,
           fields: [
+            mediaField({
+              name: 'heroImage',
+              label: 'Banner image (optional)',
+              description: 'The photo at the top of the open case study. Leave empty to use the short clip, or else the key visual. Set the focal point to choose the crop.',
+            }),
             {
               type: 'row',
               fields: [
@@ -146,11 +162,12 @@ export const CaseStudies: CollectionConfig = {
               name: 'gallery',
               type: 'array',
               label: 'Gallery photos',
-              maxRows: 4,
+              maxRows: 5,
               labels: { singular: 'Photo', plural: 'Photos' },
               admin: {
                 initCollapsed: true,
-                description: 'Up to 4, shown after the key visual: two halves, one full width, two halves.',
+                description:
+                  'Up to 5, laid out as two halves, one full width, two halves. With fewer than 5, the key visual opens the gallery.',
               },
               fields: [mediaField({ name: 'image', label: 'Photo', required: true })],
             },

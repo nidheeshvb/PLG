@@ -35,7 +35,7 @@ export function CaseStudyGalleryBlock({
   return (
     <Section id={anchorId} className={styles.work}>
       <SectionHeader className={styles.head} eyebrow={eyebrow} title={title} eyebrowClassName={styles.eyebrow} />
-      <Slider className={styles.gallery} label={title ?? undefined}>
+      <Slider className={styles.gallery} label={title ?? undefined} breakpoint="wide" arrows={false}>
         {tiles.map((it, i) => {
           const cs = it.caseStudy
           const delay = delays[i]
@@ -52,7 +52,13 @@ export function CaseStudyGalleryBlock({
                 resource={it.image || cs.image}
                 fill
                 decorative
-                sizes={it.fullWidth ? '(max-width: 900px) 90vw, 100vw' : '(max-width: 900px) 90vw, 50vw'}
+                sizes={[
+                  { media: '(max-width: 900px)', vw: 90, box: 0.6 },
+                  it.fullWidth
+                    ? { media: '(max-width: 1188px)', vw: 62, box: 1.29 }
+                    : { media: '(max-width: 1188px)', vw: 40, box: 0.83 },
+                  it.fullWidth ? { vw: 100, box: 1.5 } : { vw: 50, box: 0.72 },
+                ]}
               />
               <div className={styles.overlay}>
                 <h3 className={styles.title}>{cs.cardTitle || cs.title}</h3>

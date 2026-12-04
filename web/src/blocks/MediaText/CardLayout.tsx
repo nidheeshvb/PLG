@@ -34,7 +34,11 @@ export function CardLayout({
     <Section id={anchorId} className={styles.section}>
       <div className={[styles.grid, imagePosition === 'right' && styles.imageRight].filter(Boolean).join(' ')}>
         <div className={styles.img} data-inview="">
-          <Media resource={image} fill sizes="(max-width: 1100px) 100vw, 50vw" />
+          <Media resource={image} fill sizes={[
+            { media: '(max-width: 600px)', vw: 100, box: 0.78 },
+            { media: '(max-width: 1100px)', vw: 100, box: 1.2 },
+            { vw: 50, box: 0.9 },
+          ]} />
           {report?.title && (
             <div className={styles.report} aria-hidden="true">
               <div className={styles.top}>

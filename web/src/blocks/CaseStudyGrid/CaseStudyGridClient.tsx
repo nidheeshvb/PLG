@@ -53,7 +53,8 @@ export function CaseStudyGridClient(props: Props) {
 
   useEffect(() => () => window.clearTimeout(hideT.current), [])
 
-  // tiles with a clip play it on hover (mouse) or while on screen (touch)
+  // tiles with a clip play it on hover (mouse) or while on screen (touch); an autoplay clip (data-auto) is the
+  // tile's thumbnail, so it plays whenever a quarter of the tile is on screen
   useEffect(() => {
     const grid = gridRef.current
     if (!grid || prefersReducedMotion()) return
@@ -67,7 +68,8 @@ export function CaseStudyGridClient(props: Props) {
         v.pause()
         t.removeAttribute('data-playing')
       }
-      if (fine) {
+      const auto = v.hasAttribute('data-auto')
+      if (fine && !auto) {
         t.addEventListener('mouseenter', play)
         t.addEventListener('mouseleave', stop)
         cleanups.push(() => {
@@ -75,7 +77,7 @@ export function CaseStudyGridClient(props: Props) {
           t.removeEventListener('mouseleave', stop)
         })
       } else {
-        const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : stop())), { threshold: 0.6 })
+        const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : stop())), { threshold: auto ? 0.25 : 0.6 })
         io.observe(t)
         cleanups.push(() => io.disconnect())
       }
@@ -150,9 +152,25 @@ export function CaseStudyGridClient(props: Props) {
                 }}
               >
                 <span className={styles.media}>
-                  <Media resource={c.image} fill decorative priority={i < 2} sizes={c.wide ? '100vw' : '(max-width: 900px) 100vw, 50vw'} />
+                  <Media
+                    resource={c.image}
+                    fill
+                    decorative
+                    priority={i < 2}
+                    sizes={[
+                      { media: '(max-width: 900px)', vw: 100, box: 0.68 },
+                      c.wide ? { vw: 100, box: 1.8 } : { vw: 50, box: 0.88 },
+                    ]}
+                  />
                   {clip?.url && (
-                    <video muted loop playsInline preload="none" aria-hidden="true">
+                    <video
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      aria-hidden="true"
+                      data-auto={c.autoplayClip ? '' : undefined}
+                    >
                       <source src={clip.url} type={clip.mimeType || 'video/mp4'} />
                     </video>
                   )}

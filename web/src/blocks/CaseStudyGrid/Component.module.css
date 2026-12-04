@@ -253,8 +253,8 @@
   .more {
     grid-template-rows: 1fr;
   }
+  /* the prototype's phone 15px is overridden by its later 16px rule, so phones keep 16px */
   .d {
-    font-size: 15px;
     opacity: 1;
   }
   .cta {

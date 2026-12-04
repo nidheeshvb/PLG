@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { serviceLabel } from '@/collections/serviceOptions'
 import { Button, type ButtonAppearance } from '@/components/ui/Button/Button'
 import { Marked, paragraphsOf } from '@/components/ui/Marked'
-import { isMediaDoc, isVideo, Media } from '@/components/ui/Media'
+import { BANNER_SIZES, isMediaDoc, isVideo, Media } from '@/components/ui/Media'
 import { prefersReducedMotion } from '@/hooks/useReducedMotion'
 import type { CaseStudy } from '@/payload-types'
 
@@ -22,6 +22,11 @@ type Props = {
 
 const videoOf = (r: CaseStudy['video']) => (isVideo(r) && isMediaDoc(r) && r.url ? r : null)
 const shortTitle = (c: CaseStudy) => c.cardTitle || c.title
+/** Gallery: five photos. A full gallery stands alone; a shorter one follows the key visual (as the prototype fills the grid). */
+const galleryOf = (c: CaseStudy) => {
+  const own = (c.gallery ?? []).map((g) => g.image)
+  return own.length >= 5 ? own.slice(0, 5) : [c.image, ...own]
+}
 
 /** Closing: back to the grid without a jump, and let the view know (replaceState fires no hashchange). */
 const closeView = (anchorId: string) => {
@@ -138,12 +143,22 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
       </div>
 
       <div className={styles.hero}>
-        {clip && !reduce ? (
-          <video key={c.id} autoPlay muted loop playsInline poster={isMediaDoc(c.image) ? (c.image.url ?? undefined) : undefined} aria-hidden="true">
+        {c.heroImage ? (
+          <Media resource={c.heroImage} fill decorative sizes={BANNER_SIZES} />
+        ) : clip && !reduce ? (
+          <video
+            key={c.id}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={isMediaDoc(c.image) ? (c.image.url ?? undefined) : undefined}
+            aria-hidden="true"
+          >
             <source src={clip.url ?? ''} type={clip.mimeType || 'video/mp4'} />
           </video>
         ) : (
-          <Media resource={c.image} fill decorative sizes="100vw" />
+          <Media resource={c.image} fill decorative sizes={BANNER_SIZES} />
         )}
         <div className={styles.head}>
           <div className={styles.tags}>
@@ -222,9 +237,21 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
         </section>
 
         <div className={styles.visual}>
-          {[c.image, ...(c.gallery ?? []).map((g) => g.image)].map((img, i) => (
+          {galleryOf(c).map((img, i) => (
             <figure key={i}>
-              <Media resource={img} fill decorative sizes={i === 2 ? '100vw' : '(max-width: 900px) 100vw, 50vw'} />
+              <Media
+                resource={img}
+                fill
+                decorative
+                sizes={
+                  i === 2
+                    ? [{ vw: 100, box: 1.5 }]
+                    : [
+                        { media: '(max-width: 900px)', vw: 100, box: 0.75 },
+                        { vw: 50, box: 0.7 },
+                      ]
+                }
+              />
             </figure>
           ))}
         </div>
