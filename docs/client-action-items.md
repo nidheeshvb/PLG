@@ -40,6 +40,8 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 **Decided:** CVs are sent to your HubSpot account with each application. You open, download and delete them in HubSpot. How long they are kept depends on how HubSpot handles files.
 
+**How HubSpot handles CVs:** each CV is stored privately in your HubSpot account. It has no public link and doesn't appear in your public file library. Only people with access to your HubSpot account can open it, from the applicant's record. HubSpot keeps CVs until someone deletes them; it doesn't delete them automatically. A deleted CV is only fully erased from HubSpot when you use HubSpot's GDPR delete.
+
 **Decided:** visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 2 MB.
 
 ### 1.5 Spam protection (every form)
