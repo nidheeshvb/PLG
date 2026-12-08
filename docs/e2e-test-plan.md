@@ -1,6 +1,6 @@
 # PLG Acachet website: end-to-end test plan (before go-live)
 
-Last updated: 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
+Last updated: 2026-12-08 (forms and CVs go to HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
 
 Every kind of test the site should pass before it goes live, in one list so we can work through it and track progress. Each test has:
 - **Priority**: **Must** before launch, **Should** before launch, **Later** (nice to have, or after launch).
@@ -54,7 +54,7 @@ Results go in a report per area, like the two already done:
 | 17 | [Automated regression](#17-automated-regression) | 5 | ⬜ 5 |
 
 **Found while writing this plan (to decide or fix before launch):**
-- Forms save to **Form messages** but **send no notification email**, so nobody is told about a new enquiry or application. Who should get emails? (3.9)
+- Forms save to **Form messages** but nothing reaches PLG yet, so nobody is told about a new enquiry or application. **Decided 2026-12-08:** every submission and CV goes to PLG's HubSpot; not built yet (3.9)
 - No **security headers** are set (CSP, HSTS, frame protection…) (11.1).
 - The **GraphQL API and playground** (`/api/graphql`, `/api/graphql-playground`) are on but unused by the site (11.6).
 - Staging must not be indexed by Google (10.9).
@@ -112,10 +112,10 @@ Three forms: Home enquiry, Contact, Join Us application.
 | 3.6 | Special characters, Arabic text, emoji and very long input are saved and shown correctly in the admin | Must | Local | ✅ Arabic + emoji (fixed 18 Nov, E2E-3-1); Home and Join Us message boxes stop at the 5000-character server limit (E2E-3-4 fixed 20 Nov, fix log #3) |
 | 3.7 | Double click / double submit creates one message only | Should | Local | ✅ three quick clicks → 1 message on Home, two → 1 on Contact; Join Us uses the same guard (E2E-3-2 fixed 20 Nov, fix log #3) |
 | 3.8 | Errors when the server or database is down: the visitor sees a clear message, nothing is lost silently | Should | Local | ✅ clear message, form kept, health 503, recovers by itself |
-| 3.9 | **Notification email** to PLG for each new message, and maybe a confirmation to the sender | Must | Staging | ⏸️ not built: who receives it? |
-| 3.10 | Email delivery: SES, SPF/DKIM/DMARC pass, not in spam (Gmail, Outlook) | Must | Staging | ⏸️ after 3.9 |
+| 3.9 | Each form submission reaches **PLG's HubSpot** with every field (decided 2026-12-08; HubSpot does the notifying) | Must | Staging | ⏸️ not built: needs the HubSpot set-up (backlog 2) |
+| 3.10 | Email delivery (only if the site sends its own emails, e.g. CMS password resets): SES, SPF/DKIM/DMARC pass, not in spam (Gmail, Outlook) | Should | Staging | ⏸️ form messages go through HubSpot (3.9) |
 | 3.11 | Spam / abuse: many submissions from one address are limited (rate limit or WAF rule) | Should | Staging | ⬜ needs staging (rate limit / WAF) |
-| 3.12 | CV upload: UI only, the file is not sent (backlog `backlog-cv-upload.md`) | — | — | ⏸️ backlog |
+| 3.12 | CV upload: the CV reaches PLG's HubSpot with the application, private there; PDF/Word up to 2 MB; nothing stored on our server (backlog `backlog-cv-upload.md`) | Must | Staging | ⏸️ decided 2026-12-08, not built: UI only today |
 
 ## 4. CMS and editing
 
@@ -353,7 +353,7 @@ So the tests above can be repeated after every change, not only once.
 5. **Launch day:** 16.9, 10.10, 15.1.
 
 Decisions needed from PLG or you before some tests can run:
-- form notification emails (3.9);
+- form submissions and CVs to HubSpot (3.9, 3.12);
 - an old site to redirect (1.12);
 - an Arabic version (5.5);
 - analytics and cookie consent (12.2, 15.4);

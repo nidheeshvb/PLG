@@ -1,4 +1,5 @@
 <title>PLG Acachet Website Technical Documentation</title>
+<meta name="claude:search" content="A technical overview of a company website rebuilt on Next.js and Payload CMS, written for the client. It lists the pages and sections, the content model, features, security, hosting, project status and what is needed from the client. Reads like a project handbook with numbered sections.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -76,7 +77,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>Website Technical Documentation</h1>
-    <div class="meta"><span>Last updated 4 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
+    <div class="meta"><span>Last updated 8 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
@@ -306,19 +307,20 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
           <tr><td>10</td><td class="wrap">Go-live on AWS (me-central-1): EC2, RDS, S3, CloudFront, SES and domain; analytics and cookie consent</td><td><span class="pill plan">Planned</span></td></tr>
         </tbody>
       </table></div>
-      <h3>Deferred: CV upload on the Join Us form</h3>
-      <p class="note">The design includes a CV upload (PDF or Word, up to 10 MB). It is <b>on hold</b> until PLG Acachet confirms how CVs are handled and private S3 storage is available, because CVs are personal data and must not be stored with the public website media. The CV field is already on the form as designed, but a chosen file is <b>not sent or stored</b> yet. Everything else in the form works, and applicants can add a LinkedIn or portfolio link. The open questions and the planned implementation are in a separate backlog document.</p>
+      <h3>Decided, not built yet: forms and CVs to HubSpot</h3>
+      <p class="note">Every form submission, and every CV sent with a job application, will go to <b>PLG Acachet&rsquo;s HubSpot account</b> (decided 8 December 2026). CVs can be PDF or Word files up to 2 MB; they are never stored on the website&rsquo;s own server, and how long they are kept depends on how HubSpot handles files. This needs the HubSpot set-up (an access key from PLG&rsquo;s HubSpot account). Until it is built, messages are saved in the CMS (<b>Inbox &rarr; Form messages</b>) only, and the CV field is on the form as designed, but a chosen file is <b>not sent or stored</b> yet. Everything else in the form works, and applicants can add a LinkedIn or portfolio link. The planned implementation is in a separate backlog document.</p>
     </section>
 
     <section id="needed">
       <h2><span>10</span>Needed from PLG Acachet</h2>
       <p>The full list is in the separate document &ldquo;What we need from you&rdquo;. In short:</p>
       <ul class="checks">
-        <li><b>Forms:</b> what should happen when each form is sent (Home enquiry, Contact page, job application), for example add to HubSpot, email an address, or send to a recruiting system. Then the access or addresses that need.</li>
-        <li><b>CV box</b> on the job application form: whether CVs should be received, who may open them, how long they are kept, and the file rules.</li>
-        <li><b>Visitor statistics and cookies:</b> a Google Analytics account and a free Cookiebot account in PLG&rsquo;s name, with access for us, and any other tracking tools PLG uses.</li>
+        <li><b>HubSpot:</b> access to PLG&rsquo;s HubSpot account, to send every form submission and CV there and to keep the HubSpot chat (decided).</li>
+        <li><b>Spam protection:</b> ownership of the reCAPTCHA keys used on the current website.</li>
+        <li><b>Cookies and visitor statistics:</b> access to PLG&rsquo;s CookieYes account, the existing Google Analytics property and the Google Tag Manager container, so the tools the current website uses carry over.</li>
         <li><b>Footer social icons:</b> the links to PLG&rsquo;s real Instagram and LinkedIn pages.</li>
         <li><b>CMS:</b> the name and email for the first account.</li>
+        <li><b>Blog posts</b> on the current website (about 76): move them, or point their old addresses to new pages. Not blocking the launch.</li>
       </ul>
       <p class="note">Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG&rsquo;s counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, &ldquo;[to confirm]&rdquo; facts, legal text) is entered by PLG directly in the CMS.</p>
     </section>

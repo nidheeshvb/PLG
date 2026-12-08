@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 4 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 8 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -222,9 +222,7 @@ sequenceDiagram
 
 On Join Us, "Apply for this role" in the Open roles section sends a browser event that the application form listens for; it selects that role and its discipline and the link scrolls to the form.
 
-**CV upload is deferred** (`docs/backlog-cv-upload.md`): the form already shows the CV field, but the file is not sent. When added, CVs go to a private S3 bucket/prefix through an access-controlled Payload upload collection, never the public media bucket or CloudFront.
-
-Later: notification email and CRM/careers-system hand-off from the same server actions.
+**Decided, not built (8 Dec 2026): every submission and every CV goes to PLG's HubSpot** (`docs/backlog-cv-upload.md`, backlog item 2). The same server actions will call an env-gated `integrations/hubspot.ts` (`HUBSPOT_ACCESS_TOKEN`): the CV is uploaded to HubSpot's Files API as a private file and linked to the submission, so it is never stored on our server, in the media bucket or behind CloudFront. Today the form shows the CV field but the file is not sent, and messages are only saved as Form messages.
 
 ## A9. Rendering model
 
@@ -457,7 +455,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Section menu on About sub-pages | Copies the main menu's About sub-links (one place to edit) | Decided (step 3) |
 | Team members | A shared collection (not fields inside the page), so people are edited once and the org chart / filter are derived from each person's group and position | Decided (step 4) |
 | Open roles | A shared collection with a "show on the website" switch, read by the Open roles section and the application form | Decided (step 5) |
-| CV upload | Deferred until the client confirms retention, access, consent and ATS, and a private S3 bucket is available | **Client decision needed** (step 5) |
+| CV upload | CVs go to PLG's HubSpot with the application (PDF/Word up to 2 MB); retention follows HubSpot; no CV storage on our hosting | Decided 8 Dec 2026; waits for the HubSpot set-up |
 | Cloud & region | AWS, Middle East (UAE) `me-central-1` | **Proposed, development proceeds on it** |
 | Server | EC2 running Next.js + Payload | Proposed |
 | Database service | RDS for PostgreSQL | Proposed |
@@ -469,5 +467,5 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Email | Amazon SES (SMTP adapter built in, switched on by `SMTP_HOST`) | Client decision needed; code ready |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Client decision needed** (Option B replaced on 22 Nov 2026) |
-| Form destinations | CMS inbox now; notification email and HubSpot (enquiries) later, as an env-gated integration | Client decision needed (`docs/client-action-items.md` A1–A2) |
+| Form destinations | Every form submission goes to PLG's HubSpot (env-gated integration); whether the CMS inbox keeps a copy is to confirm | Decided 8 Dec 2026; waits for the HubSpot set-up |
 | Cookie consent & analytics | Platform to be chosen | Client decision needed |

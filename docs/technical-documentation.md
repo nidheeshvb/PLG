@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 4 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 8 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -192,17 +192,18 @@ Developers can run the full website and CMS on their own computer by following `
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
 | 10 | Go-live on AWS (me-central-1): set up EC2, RDS, S3, CloudFront, SES, domain; analytics and cookie consent | Planned |
 
-### Deferred: CV upload on the Join Us form
-The design includes a CV upload (PDF/Word, up to 10 MB). It is **on hold** until PLG Acachet confirms how CVs are handled and private S3 storage is available, because CVs are personal data and must not be stored with the public website media. The CV field is already on the form as designed, but a chosen file is **not sent or stored** yet. Everything else in the form works, and applicants can add a LinkedIn or portfolio link. Open questions and the planned implementation are in `docs/backlog-cv-upload.md`.
+### Decided, not built yet: forms and CVs to HubSpot
+Every form submission, and every CV sent with a job application, will go to **PLG Acachet's HubSpot account** (decided 8 December 2026). CVs can be PDF or Word files up to 2 MB; they are never stored on the website's own server, and how long they are kept depends on how HubSpot handles files. This needs the HubSpot set-up (an access key from PLG's HubSpot account). Until it is built, messages are saved in the CMS (**Inbox → Form messages**) only, and the CV field is on the form as designed, but a chosen file is **not sent or stored** yet. Everything else in the form works, and applicants can add a LinkedIn or portfolio link. The planned implementation is in `docs/backlog-cv-upload.md`.
 
 ## 10. Items needed from PLG Acachet
 
 The full list is in the separate document **"What we need from you"** (`docs/client-action-items.md`, also shared as a Google Doc). In short:
 
-- **Forms:** what should happen when each form is sent (Home enquiry, Contact page, job application), for example add to HubSpot, email an address, or send to a recruiting system. Then the access or addresses that need.
-- **CV box** on the job application form: whether CVs should be received, who may open them, how long they are kept, and the file rules.
-- **Visitor statistics and cookies:** a Google Analytics account and a free Cookiebot account in PLG's name, with access for us, and any other tracking tools PLG uses.
+- **HubSpot:** access to PLG's HubSpot account, to send every form submission and CV there and to keep the HubSpot chat (decided).
+- **Spam protection:** ownership of the reCAPTCHA keys used on the current website.
+- **Cookies and visitor statistics:** access to PLG's CookieYes account, the existing Google Analytics property and the Google Tag Manager container, so the tools the current website uses carry over.
 - **Footer social icons:** the links to PLG's real Instagram and LinkedIn pages.
 - **CMS:** the name and email for the first account.
+- **Blog posts** on the current website (about 76): move them, or point their old addresses to new pages. Not blocking the launch.
 
 Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG's counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, "[to confirm]" facts, legal text) is entered by PLG directly in the CMS.

@@ -1,4 +1,5 @@
 <title>PLG Acachet Client Action Items</title>
+<meta name="claude:search" content="A plain-language questionnaire for a client marketing team about a new company website. Each section shows a screenshot of a page part, what has been decided, and a box to write the answer. Covers forms, CVs, spam protection, cookies, visitor statistics, social links, CMS accounts, blog posts and the chat widget.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -93,7 +94,7 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>What we need from you</h1>
-    <div class="meta"><span>Last updated 22 November 2026</span><span>For: PLG Acachet marketing team</span><span class="pill plan">12 questions</span></div>
+    <div class="meta"><span>Last updated 8 December 2026</span><span>For: PLG Acachet marketing team</span><span class="pill plan">7 open questions</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
@@ -103,6 +104,8 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
       <li><a href="#cookies">Cookies and visitor statistics</a></li>
       <li><a href="#social">Social links in the footer</a></li>
       <li><a href="#editors">Who will edit the website?</a></li>
+      <li><a href="#blog">Blog posts</a></li>
+      <li><a href="#chat">Chat widget</a></li>
     </ol>
   </nav>
 
@@ -120,34 +123,34 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
       <div class="sub">
         <h3>1.1 Home page form (<code>/#contact</code>)</h3>
         <figure class="shot"><img src="client-action-items/1-home-form.png" alt="The enquiry form at the bottom of the Home page" width="1440" height="702" loading="lazy"><figcaption>Home page form</figcaption></figure>
-        <ol class="qs" start="1">
-          <li>Where should these messages go? For example "email to hello@…" or "add to HubSpot".<div class="ans"><b>Your answer:</b></div></li>
-        </ol>
+        <p><span class="dec">Decided:</span> these messages go to your HubSpot account.</p>
       </div>
 
       <div class="sub">
         <h3>1.2 Contact page form (<code>/contact</code>)</h3>
         <figure class="shot"><img src="client-action-items/2-contact-form.png" alt="The enquiry form on the Contact page" width="1440" height="1092" loading="lazy"><figcaption>Contact page form</figcaption></figure>
-        <ol class="qs" start="2">
-          <li>Where should these messages go? You can write "same as 1".<div class="ans"><b>Your answer:</b></div></li>
-        </ol>
+        <p><span class="dec">Decided:</span> these messages go to your HubSpot account.</p>
       </div>
 
       <div class="sub">
         <h3>1.3 Job application form, Join Us page (<code>/about/join#apply</code>)</h3>
         <figure class="shot"><img src="client-action-items/3-job-application-form.png" alt="The job application form on the Join Us page" width="1440" height="885" loading="lazy"><figcaption>Job application form</figcaption></figure>
-        <ol class="qs" start="3">
-          <li>Where should job applications go? For example "email to careers@…" or "send to our recruiting system" (tell us which one).<div class="ans"><b>Your answer:</b></div></li>
-        </ol>
+        <p><span class="dec">Decided:</span> job applications go to your HubSpot account, with the CV attached (see 1.4).</p>
       </div>
 
       <div class="sub">
         <h3>1.4 CV box on the job application form (<code>/about/join#apply</code>)</h3>
         <figure class="shot"><img src="client-action-items/4-cv-box.png" alt="The job application form with the CV box outlined in orange" width="724" height="709" loading="lazy" style="max-width:520px"><figcaption>The CV box (outlined)</figcaption></figure>
         <p>Today the CV is <b>not sent</b>: visitors can pick a file, but it doesn't reach you.</p>
-        <ol class="qs" start="4">
-          <li>How long should CVs be kept?<div class="ans"><b>Your answer:</b></div></li>
-          <li>Are PDF and Word files up to 10 MB fine?<div class="ans"><b>Your answer:</b></div></li>
+        <p><span class="dec">Decided:</span> CVs are sent to your HubSpot account with each application. You open, download and delete them in HubSpot. How long they are kept depends on how HubSpot handles files.</p>
+        <p><span class="dec">Decided:</span> visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 2 MB.</p>
+      </div>
+
+      <div class="sub">
+        <h3>1.5 Spam protection (every form)</h3>
+        <p><span class="dec">Decided:</span> every form on the new website, including the job application form, uses Google reCAPTCHA, the same as your current website. It can be turned on or off for each form in the admin area.</p>
+        <ol class="qs" start="1">
+          <li>Please add us as an owner of the reCAPTCHA keys used on powerleaguegaming.com (google.com/recaptcha/admin). We will add the new website's address to them.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
         </ol>
       </div>
     </section>
@@ -157,32 +160,32 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
 
       <div class="sub">
         <h3>2.1 Cookie banner (every page)</h3>
-        <p><span class="dec">Decided:</span> on the first visit, the site asks the visitor to accept or refuse cookies, using Cookiebot (free plan). Cookiebot also writes the list of cookies for the Cookies page.</p>
-        <ol class="qs" start="6">
-          <li>Please create a free Cookiebot account in PLG's name and add us as a user.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
+        <p><span class="dec">Decided:</span> on the first visit, the site asks the visitor to accept or refuse cookies, using CookieYes, the same tool as your current website. CookieYes also writes the list of cookies for the Cookies page. Your current website uses the CookieYes WordPress plugin, which can't run on the new website, so we will connect the new website to your CookieYes account and keep the same settings: consent under GDPR rules, the same five cookie categories, choices kept for one year, and a record of each visitor's choice.</p>
+        <ol class="qs" start="2">
+          <li>Please add us as a user on your CookieYes account (app.cookieyes.com).<div class="ans"><b>Your answer (done / not yet):</b></div></li>
         </ol>
-        <p><b>About the free plan:</b> it costs nothing and covers one website with up to 50 pages (ours has about 11). What it doesn't have (the paid plan, about €7 a month, adds them):</p>
-        <ul>
-          <li>the banner is in one language only (English is fine for this site);</li>
-          <li>Cookiebot's standard look: no PLG logo or colours;</li>
-          <li>visitors are asked again <b>every month</b>, instead of once a year;</li>
-          <li>the site isn't re-checked for new cookies every month (we re-check when the site changes);</li>
-          <li>no email support.</li>
-        </ul>
-        <p><b>Other free options:</b></p>
-        <ul>
-          <li><b>CookieYes:</b> free up to 5,000 page views a month, then paid (from about $10 a month);</li>
-          <li><b>Silktide:</b> free with no limits, but keeps no record of visitors' choices, which is useful if you're ever asked to prove consent.</li>
-        </ul>
+        <p><b>About the CookieYes plan:</b> the free plan allows 5,000 page views a month. When the limit is reached, the banner stops showing until the plan is upgraded. The Basic plan (about US$10 a month) allows 100,000 page views a month. We will check your current plan and the website's visitor numbers once we have access, and tell you if an upgrade is needed.</p>
       </div>
 
       <div class="sub">
         <h3>2.2 Visitor statistics (every page)</h3>
         <p><span class="dec">Decided:</span> when a visitor accepts cookies, visits are counted with Google Analytics. It's free and shows how many people visit, which pages they read and where they come from.</p>
-        <ol class="qs" start="7">
-          <li>Please create a Google Analytics account in PLG's name and add us as a user.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
-          <li>Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.<div class="ans"><b>Your answer:</b></div></li>
-          <li>Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.<div class="ans"><b>Your answer:</b></div></li>
+        <p><b>What we found on your current website</b> (checked 2 December 2026):</p>
+        <ul>
+          <li>Google Tag Manager (GTM-WM428M8L) loads most of the tools below. The new website will use the same container.</li>
+          <li>Google Analytics (G-7FR4DY27YH).</li>
+          <li>Google Ads conversion tracking (Google Ads account 978336854).</li>
+          <li>Meta (Facebook / Instagram) Pixel.</li>
+          <li>LinkedIn Insight Tag.</li>
+          <li>HubSpot tracking and HubSpot Chat (HubSpot account 9488376).</li>
+          <li>Microsoft Clarity and FullStory, which record visitor sessions and show heatmaps.</li>
+        </ul>
+        <p>Not carried over: an old Universal Analytics tag (Google stopped Universal Analytics in 2024), BugHerd (a website feedback tool, probably left from the last build) and a GoDaddy hosting statistics script. Tell us if you still need any of them.</p>
+        <p>On the new website, each of these tools loads only after the visitor accepts the matching cookies in the cookie banner.</p>
+        <ol class="qs" start="3">
+          <li>Please create a Google Analytics account in PLG's name and add us as a user.<div class="ans"><b>Your answer (done / not yet):</b> Not needed. The current website already has a Google Analytics property (G-7FR4DY27YH). The new website will use it, so your past visitor numbers are kept. Please add us as a user on it.</div></li>
+          <li>Do you need any other tracking or marketing tools? For example a HubSpot tracking code, LinkedIn Insight Tag, Meta (Facebook / Instagram) Pixel, Google Ads or Google Tag Manager.<div class="ans"><b>Your answer:</b> No new tools. We will keep the ones your current website uses, including HubSpot Chat (see section 6).</div></li>
+          <li>Does your current website already use any of these, or a similar tool? If yes, tell us which ones, so we can keep them and your past visitor numbers.<div class="ans"><b>Your answer:</b> Yes. Google Tag Manager (GTM-WM428M8L) loads Google Analytics (G-7FR4DY27YH), Google Ads, Meta Pixel, LinkedIn Insight Tag, HubSpot tracking, Microsoft Clarity and FullStory. The new website will use the same Tag Manager container, so all of these carry over with their past data. Please add us as a user on that Tag Manager container. HubSpot Chat is covered in section 6.</div></li>
         </ol>
       </div>
 
@@ -197,7 +200,7 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
       <h2><span>03</span>Social links in the footer (every page)</h2>
       <figure class="shot"><img src="client-action-items/6-footer-social-icons.png" alt="The site footer with the Instagram and LinkedIn icons outlined in orange" width="1440" height="118" loading="lazy"><figcaption>The social icons (outlined)</figcaption></figure>
       <p>Today the icons open the Instagram and LinkedIn home pages.</p>
-      <ol class="qs" start="10">
+      <ol class="qs" start="6">
         <li>Send us the links to your real pages.<div class="ans"><b>Instagram:</b></div><div class="ans"><b>LinkedIn:</b></div></li>
         <li>Do you want other channels too, for example X or YouTube? If yes, send those links.<div class="ans"><b>Your answer:</b></div></li>
       </ol>
@@ -205,10 +208,27 @@ ol.qs li::marker{color:var(--accent);font-weight:600}
 
     <section id="editors">
       <h2><span>04</span>Who will edit the website?</h2>
-      <p>You'll update the website yourselves in its admin area (<code>/admin</code>). We'll give you <b>one account</b>. With it you can change, add and remove anything on the website, and read the messages sent through the forms.</p>
+      <p>You'll update the website yourselves in its admin area (<code>/admin</code>). We'll give you <b>one account</b>. With it you can change, add and remove anything on the website.</p>
+      <p>Messages sent through the forms, and the CVs sent with job applications, arrive in your HubSpot account (see section 1).</p>
       <p>You can also add other people: open <b>Users</b>, add the person's name and email, set a starting password and give it to them privately (not by email). They can change it after they sign in. Everyone you add has the same full access.</p>
-      <ol class="qs" start="12">
+      <ol class="qs" start="8">
         <li>Who should get the first account?<div class="ans"><b>Name:</b></div><div class="ans"><b>Email:</b></div></li>
+      </ol>
+    </section>
+
+    <section id="blog">
+      <h2><span>05</span>Blog posts</h2>
+      <p>The current website has about 76 blog posts, for example <code>/dubai-gaming-influencer-marketing/</code>. This doesn't block the launch; we can decide it with you later.</p>
+      <ol class="qs" start="9">
+        <li>Should the blog posts move to the new website? If not, we will point their old addresses to the closest new page, so visitors and Google don't land on an error page.<div class="ans"><b>Your answer:</b></div></li>
+      </ol>
+    </section>
+
+    <section id="chat">
+      <h2><span>06</span>Chat widget (every page)</h2>
+      <p><span class="dec">Decided:</span> the new website keeps the HubSpot chat widget your current website uses (HubSpot account 9488376), so chats keep arriving in your HubSpot inbox as they do today. The chat sets cookies, so it follows each visitor's choice in the cookie banner.</p>
+      <ol class="qs" start="10">
+        <li>Please add us as a user on your HubSpot account, so we can connect the chat and the forms to the new website.<div class="ans"><b>Your answer (done / not yet):</b></div></li>
       </ol>
     </section>
   </main>
