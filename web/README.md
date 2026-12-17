@@ -10,7 +10,10 @@ More documentation:
 - [`../docs/technical-documentation.md`](../docs/technical-documentation.md) — client-shareable technical documentation.
 - [`../docs/architecture.md`](../docs/architecture.md) — application and server architecture, with diagrams.
 - [`../docs/backlog.md`](../docs/backlog.md): index of deferred features. Their UI is built and the logic is skipped while they wait for a decision.
-- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form, decided to go to HubSpot (proposed implementation).
+- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form: attached to the application email (proposed implementation).
+- [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through Resend (mail service, DNS records, implementation).
+- [`../docs/backlog-cookie-consent.md`](../docs/backlog-cookie-consent.md): free self-hosted cookie banner + Google Tag Manager.
+- [`../docs/backlog-old-domain-redirect.md`](../docs/backlog-old-domain-redirect.md): powerleaguegaming.com forwarded to the new domain at go-live.
 - [`../docs/hosting-architecture.md`](../docs/hosting-architecture.md) — proposed AWS production hosting (the target this app is built for).
 - [`../docs/local-setup.md`](../docs/local-setup.md) — detailed local installation guide.
 - [`../docs/editor-guide.md`](../docs/editor-guide.md) — plain-language CMS guide for content editors.
@@ -182,13 +185,13 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 ## Not done yet
 
 - Legal wording (placeholder outline until counsel supplies it).
-- CV upload and sending form submissions to HubSpot (decided 2026-12-08: every submission and CV goes to PLG's HubSpot; today the CV field is shown but the file is not sent): see `docs/backlog-cv-upload.md`.
+- Form emails and CV upload (decided 2026-12-17: every submission emailed to info@powerleaguegaming.com through Resend, CV attached; no HubSpot; today the CV field is shown but the file is not sent): see `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
+- Cookie banner + Google Tag Manager (decided 2026-12-17: free self-hosted banner, not CookieYes): `docs/backlog-cookie-consent.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).
 - Team bios and social profile links (seeded as placeholders: no bios, platform home pages); photos for two people.
 - The G42 case study still uses library photos (key visual and gallery); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
-- Email notifications / CRM for form messages (the SMTP adapter is ready; it needs SES/SMTP details).
+- Resend email adapter (`@payloadcms/email-resend`, `RESEND_API_KEY`) for Option B hosting; the SMTP adapter is ready for SES or any SMTP service.
 - Provisioning the AWS environment (adapters for S3, CloudFront and email are built and switched on by env vars).
 - Thumbnails for the block picker.
 - Enforcing the Content Security Policy (report-only until staging shows no reports).
 - A lighter phone version of the Home showreel, and the 404 page without JavaScript (E2E-9-1, E2E-1-1 in `docs/e2e-test-plan.md`).
-- Social links in the footer are placeholders (instagram.com / linkedin.com).

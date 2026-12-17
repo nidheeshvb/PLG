@@ -1720,8 +1720,8 @@ async function seed() {
         nav(cookies, 'Cookies'),
       ],
       social: [
-        { platform: 'instagram', url: 'https://www.instagram.com/' },
-        { platform: 'linkedin', url: 'https://www.linkedin.com/' },
+        { platform: 'instagram', url: 'https://www.instagram.com/plgbuzz/' },
+        { platform: 'linkedin', url: 'https://www.linkedin.com/company/powerleaguegaming/' },
       ],
       copyright: '© 2026 PLG Acachet. All rights reserved.',
     } as never,

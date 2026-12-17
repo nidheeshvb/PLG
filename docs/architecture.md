@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 8 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 17 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -222,7 +222,7 @@ sequenceDiagram
 
 On Join Us, "Apply for this role" in the Open roles section sends a browser event that the application form listens for; it selects that role and its discipline and the link scrolls to the form.
 
-**Decided, not built (8 Dec 2026): every submission and every CV goes to PLG's HubSpot** (`docs/backlog-cv-upload.md`, backlog item 2). The same server actions will call an env-gated `integrations/hubspot.ts` (`HUBSPOT_ACCESS_TOKEN`): the CV is uploaded to HubSpot's Files API as a private file and linked to the submission, so it is never stored on our server, in the media bucket or behind CloudFront. Today the form shows the CV field but the file is not sent, and messages are only saved as Form messages.
+**Decided, not built (17 Dec 2026): every submission is emailed to info@powerleaguegaming.com, with the CV attached to job applications; no HubSpot integration** (replaces the HubSpot decision of 8 Dec; `docs/backlog-form-emails.md`, `docs/backlog-cv-upload.md`, backlog items 1–2). After saving the Form message, the same server actions send the email through the email integration (Resend's HTTPS API on Option B), with Reply-To set to the visitor. The CV is read in memory and attached, never written to our server, the database, the media bucket or the CDN. Today the form shows the CV field but the file is not sent, and messages are only saved as Form messages.
 
 ## A9. Rendering model
 
@@ -296,7 +296,8 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
   - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
   - an App Platform spec with the health check `/next/health`;
   - check that 1 GB of memory is enough and that sharp works on the platform;
-  - the email provider (SES or Resend) through the existing SMTP switch.
+  - the email provider: **Resend through its HTTPS API** (`@payloadcms/email-resend`, `RESEND_API_KEY`), decided 17 Dec 2026, because DigitalOcean restricts outgoing SMTP; its DNS records (DKIM, `send.` MX/TXT, DMARC) go on the sending domain (we have GoDaddy DNS access; after the nameserver move they live in Cloudflare);
+  - powerleaguegaming.com added to Cloudflare too, with redirect rules forwarding it page by page to the new domain (decided 17 Dec 2026, `docs/backlog-old-domain-redirect.md`), keeping its mail records.
 - **Storage measured on 22 November 2026:**
   - media is 6.8 MB (41 files; the Home video is 4.5 MB of it);
   - the database is well under 100 MB, and page history is capped at 30 versions per page;
@@ -313,7 +314,7 @@ The application is a **long-running Node.js server** (not a static export): the 
 | Media storage | Amazon S3 bucket (application uses it when `S3_BUCKET` is set) |
 | CDN | Amazon CloudFront in front of the site and the media bucket |
 | TLS | AWS Certificate Manager certificate on the client's domain |
-| Email (optional) | Amazon SES (SMTP) or any SMTP service, for password resets and form notifications |
+| Email | An email sending service for form emails to info@powerleaguegaming.com and CMS password resets: Resend (HTTPS API) on Option B, decided 17 Dec 2026; Amazon SES or any SMTP service also works |
 
 ## B2. Environments
 
@@ -426,6 +427,7 @@ Integrations switch on when their variables are set, so the same code runs local
 | `MEDIA_PUBLIC_URL` | Media URLs point at the CDN instead of the app | `https://media.<domain>` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clear CDN cache on publish | distribution ID |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME` | Outgoing email (unset = printed to console) | SES SMTP endpoint in me-central-1 |
+| `RESEND_API_KEY`, `FORMS_NOTIFY_TO` (planned, not in the code yet) | Resend HTTPS API for outgoing email (Option B); address that receives form emails | Resend key; `info@powerleaguegaming.com` |
 
 Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (SMTP).
 
@@ -455,7 +457,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Section menu on About sub-pages | Copies the main menu's About sub-links (one place to edit) | Decided (step 3) |
 | Team members | A shared collection (not fields inside the page), so people are edited once and the org chart / filter are derived from each person's group and position | Decided (step 4) |
 | Open roles | A shared collection with a "show on the website" switch, read by the Open roles section and the application form | Decided (step 5) |
-| CV upload | CVs go to PLG's HubSpot with the application (PDF/Word up to 2 MB); retention follows HubSpot; no CV storage on our hosting | Decided 8 Dec 2026; waits for the HubSpot set-up |
+| CV upload | The CV (PDF/Word up to 2 MB) is attached to the application email to info@powerleaguegaming.com; no CV storage on our hosting | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built with the form emails |
 | Cloud & region | AWS, Middle East (UAE) `me-central-1` | **Proposed, development proceeds on it** |
 | Server | EC2 running Next.js + Payload | Proposed |
 | Database service | RDS for PostgreSQL | Proposed |
@@ -464,8 +466,9 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Video | Plain MP4 on S3/CloudFront, optional lighter mobile video; no streaming service at launch | Proposed; code ready |
 | Firewall | AWS WAF | Optional |
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
-| Email | Amazon SES (SMTP adapter built in, switched on by `SMTP_HOST`) | Client decision needed; code ready |
+| Email | Resend HTTPS API (Option B; adapter to add, `RESEND_API_KEY`); Amazon SES SMTP on AWS (adapter built in, `SMTP_HOST`) | Decided 17 Dec 2026 (Resend); not built |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
-| Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Client decision needed** (Option B replaced on 22 Nov 2026) |
-| Form destinations | Every form submission goes to PLG's HubSpot (env-gated integration); whether the CMS inbox keeps a copy is to confirm | Decided 8 Dec 2026; waits for the HubSpot set-up |
-| Cookie consent & analytics | Platform to be chosen | Client decision needed |
+| Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B most likely** (17 Dec 2026, not final; Option B replaced on 22 Nov 2026) |
+| Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); not built |
+| Old domain | powerleaguegaming.com forwards (301, page by page) to the new domain at go-live; its email keeps working | Decided 17 Dec 2026; waits for the new domain name |
+| Cookie consent & analytics | Free self-hosted banner (vanilla-cookieconsent) with Google Consent Mode v2; PLG's existing Google Tag Manager container (GA4, Ads, Meta, LinkedIn, HubSpot, Clarity, FullStory) | Decided 17 Dec 2026 (replaces CookieYes); waits for GTM access and the banner design OK |

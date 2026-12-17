@@ -1,6 +1,6 @@
 # PLG Acachet website: end-to-end test plan (before go-live)
 
-Last updated: 2026-12-08 (forms and CVs go to HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
+Last updated: 2026-12-17 (forms and CVs emailed to info@powerleaguegaming.com through Resend, no HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-08 (forms and CVs to HubSpot, since replaced); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
 
 Every kind of test the site should pass before it goes live, in one list so we can work through it and track progress. Each test has:
 - **Priority**: **Must** before launch, **Should** before launch, **Later** (nice to have, or after launch).
@@ -54,7 +54,7 @@ Results go in a report per area, like the two already done:
 | 17 | [Automated regression](#17-automated-regression) | 5 | ⬜ 5 |
 
 **Found while writing this plan (to decide or fix before launch):**
-- Forms save to **Form messages** but nothing reaches PLG yet, so nobody is told about a new enquiry or application. **Decided 2026-12-08:** every submission and CV goes to PLG's HubSpot; not built yet (3.9)
+- Forms save to **Form messages** but nothing reaches PLG yet, so nobody is told about a new enquiry or application. **Decided 2026-12-17:** every submission is emailed to info@powerleaguegaming.com, CV attached (replaces HubSpot, 2026-12-08); not built yet (3.9)
 - No **security headers** are set (CSP, HSTS, frame protection…) (11.1).
 - The **GraphQL API and playground** (`/api/graphql`, `/api/graphql-playground`) are on but unused by the site (11.6).
 - Staging must not be indexed by Google (10.9).
@@ -68,7 +68,7 @@ Results go in a report per area, like the two already done:
 |---|---|---|---|---|
 | 1.1 | Every page returns 200 and renders: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact, Terms, Privacy Policy, Cookies | Must | Local, Staging, Prod | ✅ all 11 pages 200 |
 | 1.2 | Crawl the whole site for broken links: internal links, section anchors (`#about`…), images, videos | Must | Staging | ✅ 12 page links, 83 anchors, 366 image/video files: none broken |
-| 1.3 | External links work and open as intended: social icons, Google Maps "Directions", `mailto:` and `tel:` links | Must | Staging | 🟡 all 6 work; social links are platform home pages (placeholders, 16.3) |
+| 1.3 | External links work and open as intended: social icons, Google Maps "Directions", `mailto:` and `tel:` links | Must | Staging | 🟡 all 6 work; footer social links are PLG's real pages (17 Dec 2026); team members' social links are still placeholders (16.3) |
 | 1.4 | Header menu on desktop: every link, current-page highlight, hide on scroll down / show on scroll up | Must | Local | ✅ links, current highlight, hide/show on scroll |
 | 1.5 | Phone menu: open/close, sub-links under About, Esc, body scroll lock, links close the menu | Must | Local, real phone | ✅ open, sub-links, scroll lock, Esc, link closes it (Chrome phone emulation; real phone in manual list) |
 | 1.6 | Section menus (About, Services sticky bar, Our Story/Team/Join "same as main menu"): click, scroll-spy, back link | Must | Local | ✅ About 6 links, Services sticky 4 chapters, Our Story menu |
@@ -112,10 +112,10 @@ Three forms: Home enquiry, Contact, Join Us application.
 | 3.6 | Special characters, Arabic text, emoji and very long input are saved and shown correctly in the admin | Must | Local | ✅ Arabic + emoji (fixed 18 Nov, E2E-3-1); Home and Join Us message boxes stop at the 5000-character server limit (E2E-3-4 fixed 20 Nov, fix log #3) |
 | 3.7 | Double click / double submit creates one message only | Should | Local | ✅ three quick clicks → 1 message on Home, two → 1 on Contact; Join Us uses the same guard (E2E-3-2 fixed 20 Nov, fix log #3) |
 | 3.8 | Errors when the server or database is down: the visitor sees a clear message, nothing is lost silently | Should | Local | ✅ clear message, form kept, health 503, recovers by itself |
-| 3.9 | Each form submission reaches **PLG's HubSpot** with every field (decided 2026-12-08; HubSpot does the notifying) | Must | Staging | ⏸️ not built: needs the HubSpot set-up (backlog 2) |
-| 3.10 | Email delivery (only if the site sends its own emails, e.g. CMS password resets): SES, SPF/DKIM/DMARC pass, not in spam (Gmail, Outlook) | Should | Staging | ⏸️ form messages go through HubSpot (3.9) |
+| 3.9 | Each form submission is emailed to **info@powerleaguegaming.com** with every field, once per submission, Reply-To = visitor; the Form messages copy is still saved (decided 2026-12-17) | Must | Staging | ⏸️ not built (backlog 2, `backlog-form-emails.md`) |
+| 3.10 | Email delivery (form emails and CMS password resets) through Resend: SPF/DKIM/DMARC pass, arrives in the info@ inbox and in Gmail/Outlook, not in spam | Must | Staging | ⏸️ not built: needs Resend + DNS records (backlog 2) |
 | 3.11 | Spam / abuse: many submissions from one address are limited (rate limit or WAF rule) | Should | Staging | ⬜ needs staging (rate limit / WAF) |
-| 3.12 | CV upload: the CV reaches PLG's HubSpot with the application, private there; PDF/Word up to 2 MB; nothing stored on our server (backlog `backlog-cv-upload.md`) | Must | Staging | ⏸️ decided 2026-12-08, not built: UI only today |
+| 3.12 | CV upload: the CV is attached to the application email and opens; PDF/Word up to 2 MB, wrong type/size refused in the browser and on the server; nothing stored on our server (backlog `backlog-cv-upload.md`) | Must | Staging | ⏸️ decided 2026-12-17, not built: UI only today |
 
 ## 4. CMS and editing
 
@@ -353,7 +353,7 @@ So the tests above can be repeated after every change, not only once.
 5. **Launch day:** 16.9, 10.10, 15.1.
 
 Decisions needed from PLG or you before some tests can run:
-- form submissions and CVs to HubSpot (3.9, 3.12);
+- form submissions and CVs emailed to info@powerleaguegaming.com (3.9, 3.10, 3.12);
 - an old site to redirect (1.12);
 - an Arabic version (5.5);
 - analytics and cookie consent (12.2, 15.4);
@@ -971,7 +971,7 @@ The sitemap lists exactly these 11 pages (not `/legal`, which forwards).
   - Every one exists on its target page.
   - The 5 `#case-…` links on Home match real case studies.
 - **External links**: 6.
-  - Instagram, LinkedIn and X point to the platforms' home pages: seeded placeholders, real profiles needed (16.3).
+  - Footer Instagram and LinkedIn now point to PLG's real pages (17 Dec 2026). Team members' Instagram, LinkedIn and X still point to the platforms' home pages: seeded placeholders, real profiles needed (16.3).
   - `mailto:info@powerleaguegaming.com` and `tel:+971487648133` are well formed. The office details are still the prototype's, to confirm with PLG.
   - The Google Maps "Directions" search works.
 
