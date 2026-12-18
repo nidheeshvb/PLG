@@ -1,6 +1,6 @@
 # PLG Acachet website: what we need from you
 
-_Last updated: 17 December 2026 · For: PLG Acachet marketing team · From: the website team_
+_Last updated: 18 December 2026 · For: PLG Acachet marketing team · From: the website team_
 
 All pages of the new website are built, as in the approved design. A few parts are on the site but don't do their final job yet, because we need your answer or access to one of your accounts.
 

@@ -2,6 +2,7 @@ import { CMSLink } from '@/components/ui/CMSLink'
 import { Media } from '@/components/ui/Media'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { recaptchaSiteKey } from '@/integrations/recaptcha'
 import { resolveHref } from '@/lib/links'
 import { getOpenRoles } from '@/lib/payload'
 import type { FormBlock as FormBlockData } from '@/payload-types'
@@ -12,6 +13,9 @@ import styles from './Component.module.css'
 import contactStyles from './Contact.module.css'
 import { ContactForm } from './ContactForm'
 import { EnquiryForm } from './EnquiryForm'
+
+/** The reCAPTCHA site key when the keys are set and this section's "Spam check" is on. */
+const siteKeyFor = (props: FormBlockData) => (props.spamCheck === false ? null : recaptchaSiteKey())
 
 /** Form section: "enquiry" (contact form over a photo) or "application" (Join Us profile form on a white band). */
 export async function FormBlock(props: FormBlockData) {
@@ -36,7 +40,7 @@ export async function FormBlock(props: FormBlockData) {
             {lede}
           </p>
         )}
-        <EnquiryForm submitLabel={submitLabel} successMessage={successMessage} />
+        <EnquiryForm submitLabel={submitLabel} successMessage={successMessage} recaptchaSiteKey={siteKeyFor(props)} />
       </div>
       {backgroundImage && (
         <div className={styles.photoM}>
@@ -47,7 +51,8 @@ export async function FormBlock(props: FormBlockData) {
   )
 }
 
-async function ApplicationSection({ eyebrow, title, lede, submitLabel, successMessage, note, anchorId }: FormBlockData) {
+async function ApplicationSection(props: FormBlockData) {
+  const { eyebrow, title, lede, submitLabel, successMessage, note, anchorId } = props
   const roles = (await getOpenRoles()).map((r) => ({ id: String(r.id), title: r.title }))
   return (
     <Section id={anchorId} tone="light" className={appStyles.apply}>
@@ -60,7 +65,7 @@ async function ApplicationSection({ eyebrow, title, lede, submitLabel, successMe
             </p>
           )}
         </div>
-        <ApplicationForm roles={roles} submitLabel={submitLabel} successMessage={successMessage} note={note} />
+        <ApplicationForm roles={roles} submitLabel={submitLabel} successMessage={successMessage} note={note} recaptchaSiteKey={siteKeyFor(props)} />
       </div>
     </Section>
   )
@@ -118,6 +123,7 @@ function ContactSection(props: FormBlockData) {
           messageLabel={props.messageLabel || 'Message'}
           messagePlaceholder={props.messagePlaceholder || ''}
           consentText={props.consentText || ''}
+          recaptchaSiteKey={siteKeyFor(props)}
         />
       </div>
     </Section>

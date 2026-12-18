@@ -3,9 +3,11 @@
 import { headers } from 'next/headers'
 
 import { DISCIPLINES } from '@/collections/roleOptions'
+import { recaptchaSiteKey, verifyRecaptcha } from '@/integrations/recaptcha'
 import { checkCv, CV_ERRORS, formatFileSize } from '@/lib/cvRules'
 import { oneLine, sendFormEmail } from '@/lib/formEmail'
 import { getPayloadClient } from '@/lib/payload'
+import type { Page } from '@/payload-types'
 
 export type FormState = {
   ok: boolean
@@ -28,6 +30,46 @@ const sentFrom = async () => {
 }
 
 const SEND_FAILED = 'Sorry, something went wrong. Please try again.'
+const SPAM_CHECK_FAILED = 'We couldn’t confirm this was sent by a person. Please try again.'
+
+type FormBlockOnPage = Extract<NonNullable<Page['layout']>[number], { blockType: 'form' }>
+
+/** The Form sections on the page a form was sent from (null when the page can't be found). */
+const formBlocksOn = async (path: string | undefined): Promise<FormBlockOnPage[] | null> => {
+  if (!path) return null
+  try {
+    const payload = await getPayloadClient()
+    const { docs } = await payload.find({
+      collection: 'pages',
+      where: { path: { equals: path } },
+      limit: 1,
+      depth: 0,
+      select: { layout: true },
+    })
+    if (!docs[0]) return null
+    return (docs[0].layout ?? []).filter((b): b is FormBlockOnPage => b.blockType === 'form')
+  } catch {
+    return null
+  }
+}
+
+/**
+ * reCAPTCHA (integrations/recaptcha.ts). Required when the keys are set, unless every Form section of
+ * this type on the sending page has "Spam check" switched off. Unknown page: required (a forged page
+ * address can't skip it). Google unreachable: let through, logged.
+ */
+const spamCheckPasses = async (
+  formData: FormData,
+  formType: 'enquiry' | 'application' | 'contact',
+  blocks: FormBlockOnPage[] | null,
+) => {
+  if (!recaptchaSiteKey()) return true
+  const ofType = blocks?.filter((b) => (b.formType ?? 'enquiry') === formType)
+  if (ofType?.length && ofType.every((b) => b.spamCheck === false)) return true
+  const h = await headers()
+  const ip = h.get('cf-connecting-ip') || h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
+  return (await verifyRecaptcha(str(formData.get('g-recaptcha-response'), 4000), ip)) !== 'failed'
+}
 
 /**
  * The real content of a CV must match its ending (a renamed file is refused):
@@ -61,12 +103,13 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
 
   const { name, email, errors } = nameAndEmail(formData)
   if (Object.keys(errors).length) return { ok: false, errors }
+  const page = await sentFrom()
+  if (!(await spamCheckPasses(formData, 'enquiry', await formBlocksOn(page)))) return { ok: false, error: SPAM_CHECK_FAILED }
 
   try {
     const payload = await getPayloadClient()
     const phone = str(formData.get('phone'), 50) || undefined
     const message = str(formData.get('message')) || undefined
-    const page = await sentFrom()
     await payload.create({
       collection: 'form-submissions',
       overrideAccess: true,
@@ -114,6 +157,8 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
     }
   }
   if (Object.keys(errors).length) return { ok: false, errors }
+  const page = await sentFrom()
+  if (!(await spamCheckPasses(formData, 'application', await formBlocksOn(page)))) return { ok: false, error: SPAM_CHECK_FAILED }
 
   try {
     const payload = await getPayloadClient()
@@ -127,7 +172,6 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
       if (found?.isOpen) role = found.title
     }
     const message = str(formData.get('message')) || undefined
-    const page = await sentFrom()
     const cvFile = cv ? `${cv.filename}, ${formatFileSize(cv.content.length)}` : undefined
     await payload.create({
       collection: 'form-submissions',
@@ -173,25 +217,10 @@ const WORK_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
  * The choices offered by the Contact form section(s) on the page the form was sent from, or null
  * when the page can't be found (then only the length and number of choices are limited). E2E-3-3.
  */
-const contactChoices = async (path: string | undefined): Promise<Set<string> | null> => {
-  if (!path) return null
-  try {
-    const payload = await getPayloadClient()
-    const { docs } = await payload.find({
-      collection: 'pages',
-      where: { path: { equals: path } },
-      limit: 1,
-      depth: 0,
-      select: { layout: true },
-    })
-    const forms = (docs[0]?.layout ?? []).filter(
-      (b): b is Extract<typeof b, { blockType: 'form' }> => b.blockType === 'form' && b.formType === 'contact',
-    )
-    if (!forms.length) return null
-    return new Set(forms.flatMap((b) => (b.interests ?? []).map((i) => i.label)))
-  } catch {
-    return null
-  }
+const contactChoices = (blocks: FormBlockOnPage[] | null): Set<string> | null => {
+  const forms = (blocks ?? []).filter((b) => b.formType === 'contact')
+  if (!forms.length) return null
+  return new Set(forms.flatMap((b) => (b.interests ?? []).map((i) => i.label)))
 }
 
 /**
@@ -207,7 +236,8 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
   const message = str(formData.get('message'), 1500)
   const consent = formData.get('consent') === 'on'
   const page = await sentFrom()
-  const offered = await contactChoices(page)
+  const blocks = await formBlocksOn(page)
+  const offered = contactChoices(blocks)
   const interests = formData
     .getAll('interests')
     .map((v) => str(v, 200))
@@ -220,6 +250,7 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
   if (message.length < 10) errors.message = 'Tell us a little about the ambition, even a sentence or two.'
   if (!consent) errors.consent = 'Tick to let us use your details to reply.'
   if (Object.keys(errors).length) return { ok: false, errors }
+  if (!(await spamCheckPasses(formData, 'contact', blocks))) return { ok: false, error: SPAM_CHECK_FAILED }
 
   try {
     const payload = await getPayloadClient()

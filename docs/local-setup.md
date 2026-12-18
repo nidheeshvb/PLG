@@ -2,7 +2,7 @@
 
 How to get the PLG Acachet website (Next.js + Payload CMS) running on your own computer, from a fresh machine to a working site and CMS.
 
-_Last updated: 18 December 2026 (form emails: Resend; Node 22.23.5, Payload 3.94)_
+_Last updated: 18 December 2026 (form emails: Resend; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
 
 **Time needed:** about 15–20 minutes (most of it is downloading packages).
 **Result:** the website at <http://localhost:3000> and the CMS at <http://localhost:3000/admin>, filled with the Home page content.
@@ -237,6 +237,7 @@ The production setup (see `docs/hosting-architecture.md`) uses Amazon S3, CloudF
 | Media from a CDN | `MEDIA_PUBLIC_URL` (restart `npm run dev` afterwards) |
 | Email | Resend: `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS` (an address on a domain verified in Resend), optional `FORMS_NOTIFY_TO` (who receives form emails; default info@powerleaguegaming.com: point it at your own address when testing). Or SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`. With neither, each form send prints a `[form email]` line (to, subject, attached CV) in the terminal. **`npm run start` refuses to start with an email service on and a localhost site address**, so test real sending with `npm run dev` |
 | CDN refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` plus AWS credentials in your environment |
+| Spam check (Google reCAPTCHA v2 Invisible) | `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY`. To try it without PLG's keys, use Google's public test keys (in `.env.example`): every check passes and the badge says "for testing purposes only". Google's badge appears in the bottom-right corner once you click into a form. For `npm run start`, set them **before** `npm run build` (the site key is built into the pages). Each Form section's **Spam check** switch turns it off for that form |
 
 Restart `npm run dev` after changing `.env`. Files uploaded while S3 is on live in the bucket, not in `web/media/`.
 

@@ -211,10 +211,13 @@ sequenceDiagram
   participant SA as Server action submitEnquiry / submitContact / submitApplication
   participant DB as PostgreSQL
   participant M as Email service (Resend)
+  participant G as Google reCAPTCHA
   V->>F: fill in + submit
   F->>F: check name, email (application: discipline, CV type and 10 MB)
-  F->>SA: POST form data (application: CV file)
+  F->>G: reCAPTCHA (invisible): token, rarely a picture puzzle
+  F->>SA: POST form data + token (application: CV file)
   SA->>SA: honeypot check, validate again, trim lengths
+  SA->>G: verify the token (siteverify), unless Spam check is off for that form
   SA->>SA: application: CV size, ending and real content (PDF / Word signature), read in memory
   SA->>DB: application only: look up the posted role, keep it only if open
   SA->>DB: create Form message (server-only permission; CV file name and size only)
@@ -222,6 +225,8 @@ sequenceDiagram
   SA-->>F: ok / field errors / "Sorry, something went wrong" if the email failed
   F-->>V: "Sent" + thank-you message (or the error, with the form kept)
 ```
+
+**Spam check (built 18 Dec 2026):** Google reCAPTCHA v2 **Invisible** (`integrations/recaptcha.ts`, `blocks/Form/useRecaptcha.tsx`), on when `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY` are set. No tick box, so the forms keep the prototype's look; Google's badge sits in the bottom-right corner of pages with a form and a picture puzzle appears only for suspicious visitors. Google's script loads the first time the visitor focuses a form (not on page load). Each Form section has a **Spam check** switch (default on); the server requires a valid token unless every Form section of that type on the sending page has it switched off (unknown page: required). A refused check returns "We couldn't confirm this was sent by a person. Please try again." with the form kept; if Google can't be reached from the server, the send is let through (logged) rather than refusing real visitors. Keys: type "v2 Invisible reCAPTCHA badge", created in PLG's Google account for plgacachet.com (questionnaire 1.5); a separate test key for localhost/staging.
 
 On Join Us, "Apply for this role" in the Open roles section sends a browser event that the application form listens for; it selects that role and its discipline and the link scrolls to the form.
 
@@ -254,7 +259,7 @@ On Join Us, "Apply for this role" in the Open roles section sends a browser even
 | Cross-site requests | Payload's CSRF and CORS lists hold only the site's own address (`NEXT_PUBLIC_SITE_URL`): the sign-in cookie is ignored on requests from any other site |
 | Links | Every link field (buttons, menus, rich text, social profiles) accepts only `https://`, `http://`, `mailto:`, `tel:`, site paths and `#sections`, so no `javascript:` links |
 | API | Related content is never loaded more than 3 levels deep (`maxDepth`) |
-| Forms | Server-side validation; a send lock stops double submissions; Contact choices are checked against the form's own list; honeypot field. The forms post themselves (not through React's automatic form action), so a refused send keeps what the visitor typed |
+| Forms | Server-side validation; a send lock stops double submissions; Contact choices are checked against the form's own list; honeypot field; Google reCAPTCHA v2 Invisible checked on the server (switch per form, A8). The forms post themselves (not through React's automatic form action), so a refused send keeps what the visitor typed |
 | Settings check | In production the app stops at start-up with a clear message when `DATABASE_URL`, `PAYLOAD_SECRET` or `NEXT_PUBLIC_SITE_URL` is missing, or when the site address is still localhost while S3, CloudFront or email is switched on |
 
 ## A11. Build and release pipeline
@@ -430,9 +435,10 @@ Integrations switch on when their variables are set, so the same code runs local
 | `MEDIA_PUBLIC_URL` | Media URLs point at the CDN instead of the app | `https://media.<domain>` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clear CDN cache on publish | distribution ID |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME` | Outgoing email (unset = printed to console) | SES SMTP endpoint in me-central-1 |
+| `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Spam check on the forms (Google reCAPTCHA v2 Invisible); both unset = off. Set before the build (the site key is built into the pages) | Keys from PLG's Google account, type "v2 Invisible", domain plgacachet.com |
 | `RESEND_API_KEY`, `FORMS_NOTIFY_TO` | Resend HTTPS API for outgoing email (Option B; takes priority over `SMTP_HOST`); address that receives form emails (default info@powerleaguegaming.com) | Resend key; `info@powerleaguegaming.com`. `EMAIL_FROM_ADDRESS` = `website@mail.plgacachet.com`, `EMAIL_FROM_NAME` = `PLG Acachet Website` |
 
-Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (SMTP).
+Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (Resend / SMTP), `recaptcha.ts` (Google reCAPTCHA).
 
 ## B10. Deployment on EC2 (outline)
 
@@ -472,6 +478,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Email | Resend HTTPS API (Option B, `RESEND_API_KEY`); Amazon SES SMTP on AWS (`SMTP_HOST`) | Decided 17–18 Dec 2026 (Resend); built 18 Dec 2026; waits for PLG's Resend account, key and the `mail.plgacachet.com` DNS records |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B most likely** (17 Dec 2026, not final; Option B replaced on 22 Nov 2026) |
-| Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); not built |
+| Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 |
+| Spam check | Google reCAPTCHA v2 Invisible on every form, switchable per form; keys in PLG's Google account | Decided 18 Dec 2026; built 18 Dec 2026; waits for PLG's keys |
 | Old domain | powerleaguegaming.com forwards (301, page by page) to the new domain at go-live; its email keeps working | Decided 17 Dec 2026; new domain plgacachet.com (18 Dec 2026) |
 | Cookie consent & analytics | Cookiebot free plan (account in PLG's Google account) with Google Consent Mode v2; PLG's existing Google Tag Manager container (GA4, Ads, Meta, LinkedIn, HubSpot, Clarity, FullStory) | Decided 18 Dec 2026: Cookiebot (replaces the self-hosted banner of 17 Dec and CookieYes); waits for GTM access |

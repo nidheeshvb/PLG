@@ -30,7 +30,7 @@ non-PDF and a 10 MB+ file hidden from the browser check are refused by the serve
 | File types and size | PDF or Word (`.pdf`, `.doc`, `.docx`), **up to 10 MB** (2026-12-18, was 2 MB): the prototype's drop zone text "up to 10 MB" stays as it is. Sized to the email limits, see below |
 | Who can open them | Whoever reads the info@powerleaguegaming.com mailbox |
 | How long they are kept | As long as PLG keeps the email. The website deletes nothing itself |
-| Spam protection | Google reCAPTCHA on every form, switchable per form in the CMS (separate task) |
+| Spam protection | Google reCAPTCHA v2 Invisible on every form, switchable per form in the CMS (built 2026-12-18, separate from this item) |
 
 Why 10 MB: an attachment grows by about a third when it is put in an email (base64). Resend accepts up to 40 MB per
 email after that encoding; Microsoft 365 mailboxes (info@) receive up to 35 MB by default (Gmail 25 MB). 10 MB
@@ -56,7 +56,7 @@ History: 2026-11-16 private S3 + 6-month auto-delete (never built) → 2026-12-0
      nothing is lost); never report success when the email failed.
    - `serverActions.bodySizeLimit` in `next.config` to about 11 MB (Next's default is 1 MB). Check the host's request
      size limit too (Cloudflare free: 100 MB).
-2. **Abuse protection**: honeypot (exists) + reCAPTCHA (decided).
+2. **Abuse protection**: honeypot (exists) + reCAPTCHA (built 2026-12-18; the application form sends its token like the others).
 3. **Docs**: editor guide (CVs arrive by email, not in the CMS), architecture.md, technical-documentation,
    CLAUDE.md, and remove this item from `backlog.md`.
 

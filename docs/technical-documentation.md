@@ -115,7 +115,7 @@ Every account has full access: all website content, form messages and job applic
 - **Robust to long text:** headings and long words wrap, and button labels stay on one line as in the design (a label too long for a phone is cut off at the button's edge), so longer text than the design never makes the page wider than the screen, down to 320 px wide.
 - **Performance:** static pages, optimised responsive images (WebP/AVIF at the right size for each device), self-hosted fonts, the showreel pauses when off screen, scroll effects batched to once per frame.
 - **SEO:** per-page title and description, canonical URLs, Open Graph/Twitter share images, automatic `sitemap.xml` and `robots.txt`.
-- **Forms:** validated in the browser and on the server, spam honeypot, stored in the CMS inbox; a quick double click sends only once, and if a send is refused the visitor keeps what they typed. The job application form only accepts roles that are currently open and offers keyboard-operable dropdowns.
+- **Forms:** validated in the browser and on the server, protected against spam (a hidden trap field and Google reCAPTCHA, invisible to visitors and switchable per form), stored in the CMS inbox and emailed to PLG; a quick double click sends only once, and if a send is refused the visitor keeps what they typed. The job application form only accepts roles that are currently open and offers keyboard-operable dropdowns.
 - **Case studies:** filter by service with counts; each case study has its own address (`/our-work#case-…`) that can be shared, closes with Esc, keeps keyboard focus inside while open and updates the browser tab title and page description.
 - **Careers:** open roles filter by team with counts and expand in place; "Apply for this role" jumps to the form with the role and discipline filled in.
 
@@ -129,6 +129,7 @@ Every account has full access: all website content, form messages and job applic
 - Every response carries security headers: HTTPS enforcement (HSTS), protection against being shown inside other websites (clickjacking), content-type and referrer protection, a permissions policy, and a Content Security Policy (in monitoring mode until it is checked on staging). The server no longer advertises the software it runs.
 - The CMS only accepts sign-in cookies on requests from the website's own address (protection against cross-site requests).
 - Links entered in the CMS must be web, email, phone or on-site addresses: script links are refused.
+- Every form is checked by Google reCAPTCHA on the server (no tick box for visitors; a picture puzzle only for suspicious senders), on top of a hidden trap field for automated spam. It can be switched off per form in the CMS.
 - The website checks its essential settings when it starts and stops with a clear message if one is missing.
 
 ## 8. Hosting and deployment
@@ -169,6 +170,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 | `SMTP_HOST` and related settings | Outgoing email through Amazon SES or any mail server (password resets, form emails) |
 | `RESEND_API_KEY` | Outgoing email through Resend (Option B) |
 | `FORMS_NOTIFY_TO` | Address that receives the form emails (default info@powerleaguegaming.com) |
+| `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Spam check on the forms (Google reCAPTCHA, keys from PLG's Google account) |
 
 ### Release process
 1. Database changes are versioned as **migrations** and applied with `npm run migrate` before a release.
@@ -198,8 +200,9 @@ Developers can run the full website and CMS on their own computer by following `
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
 | 10 | Go-live (Option B most likely, or AWS): hosting, database, media storage, CDN, email service (Resend), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
 
-### Decided (17–18 December 2026): form emails and CVs (built), cookie banner, old domain
+### Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain
 - **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 10 MB and are never stored on the website. **Built on 18 December 2026.** Real delivery starts once PLG's Resend account and its email DNS records are set up; until then the website prints each email in its log. If an email can't be sent, the visitor is asked to try again. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
+- **Spam check:** Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (**Spam check**). We create the keys in PLG's Google account (free, no card). **Built on 18 December 2026**; it starts working once the keys are set on the server.
 - **Cookie banner:** Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG's Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG's existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page. Planned implementation: `docs/backlog-cookie-consent.md`.
 - **Old domain:** at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working. Planned in `docs/backlog-old-domain-redirect.md`.
 

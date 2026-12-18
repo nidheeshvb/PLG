@@ -3,6 +3,7 @@ import * as migration_20261119_174010_users_admin_default_no_scheduling from './
 import * as migration_20261203_170341_case_study_banner_autoplay from './20261203_170341_case_study_banner_autoplay';
 import * as migration_20261204_045256_footer_style_short_labels from './20261204_045256_footer_style_short_labels';
 import * as migration_20261218_040212_form_submissions_cv_file from './20261218_040212_form_submissions_cv_file';
+import * as migration_20261218_043249_form_spam_check from './20261218_043249_form_spam_check';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261218_040212_form_submissions_cv_file.up,
     down: migration_20261218_040212_form_submissions_cv_file.down,
-    name: '20261218_040212_form_submissions_cv_file'
+    name: '20261218_040212_form_submissions_cv_file',
+  },
+  {
+    up: migration_20261218_043249_form_spam_check.up,
+    down: migration_20261218_043249_form_spam_check.down,
+    name: '20261218_043249_form_spam_check'
   },
 ];

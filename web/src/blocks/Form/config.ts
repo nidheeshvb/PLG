@@ -146,6 +146,16 @@ export const FormBlock: Block = {
       label: 'Small note next to the button',
       admin: { condition: isApplication, placeholder: 'We keep profiles on file and get in touch when a role fits.' },
     },
+    {
+      name: 'spamCheck',
+      type: 'checkbox',
+      label: 'Spam check (Google reCAPTCHA)',
+      defaultValue: true,
+      admin: {
+        description:
+          'Recommended. Invisible to visitors: Google checks each send in the background and only shows a picture puzzle to suspicious ones. Its small badge appears in the bottom-right corner of the page.',
+      },
+    },
     ...sectionSettings(),
   ],
 }

@@ -17,15 +17,17 @@ const mediaOrigin = mediaUrl ? mediaUrl.origin : ''
 // Content Security Policy, report-only for now (E2E-11-1): violations show in the browser
 // console without blocking anything. Enforce it (rename the header) once staging shows no
 // reports. Add the analytics / cookie banner hosts here when they are connected (backlog 3).
+// Google reCAPTCHA (forms, integrations/recaptcha.ts): www.google.com + www.gstatic.com scripts, its puzzle frame.
+const recaptchaHosts = 'https://www.google.com https://www.gstatic.com'
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${recaptchaHosts}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${mediaOrigin}`.trim(),
+  `img-src 'self' data: blob: ${mediaOrigin} https://www.gstatic.com`.trim(),
   `media-src 'self' blob: ${mediaOrigin}`.trim(),
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
-  "frame-src 'self'",
+  `connect-src 'self'${isDev ? ' ws: wss:' : ''} https://www.google.com`,
+  `frame-src 'self' https://www.google.com https://recaptcha.google.com`,
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",

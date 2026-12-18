@@ -125,6 +125,7 @@ After signing in you see the **Dashboard**. The menu on the left (click ☰ if i
 | Read contact form messages and job applications | **Inbox → Form messages** |
 | Change the office email, phone, address or hours | **Pages → Contact → Office** → **Contact details** |
 | Change the "What are you looking to unlock?" choices | **Pages → Contact → Form** → **Detailed enquiry** → **Choices** |
+| Turn the spam check (Google reCAPTCHA) on or off for a form | That page's **Form** section → **Spam check (Google reCAPTCHA)**, then publish |
 | Change the promises beside the Contact form | **Pages → Contact → Form** → **Detailed enquiry** → **Promises under the intro** |
 | Add a colleague | **Users → Create New** *(admins only)* |
 
@@ -610,6 +611,7 @@ A website form: the contact form ("Your next move starts here" on Home), the det
 | **Button text** | The send button's words. |
 | **Message after sending** | Shown once the message is sent. For a job application it follows "Thanks, *first name*." |
 | **Small note next to the button** | *Job application* only, e.g. "We keep profiles on file and get in touch when a role fits." |
+| **Spam check (Google reCAPTCHA)** | On by default; leave it on. Google checks each message in the background, so visitors see no tick box; only a suspicious sender gets a picture puzzle. A small Google badge shows in the bottom-right corner of pages with a form. Untick it only if a form must work without Google's check (more spam may get through). |
 | **Detailed enquiry** | *Detailed enquiry* only. **Promises under the intro** (up to 4, numbered 01, 02… automatically: a bold line and a text under it); **Line at the bottom** + **Its link** (e.g. "Looking for a role? See open roles"); **Choices: question / hint** and the **Choices** (tick **Shows the note below** on a choice such as "Careers" to show the **Note** and **Note link** when it is ticked); **Message: label / hint inside the box**; **Consent tick box** wording; **Heading after sending**. The **Message after sending** follows the visitor's first name ("Sam, your enquiry is with the team."), and the thank-you lists the choices they ticked. |
 
 > Every message from these forms is also **emailed to info@powerleaguegaming.com**; press Reply in the email to answer the person who sent it. On a job application, the **CV** (PDF or Word, up to 10 MB) is attached to that email only: the website does not keep the file, so save it from the email if you need it.
@@ -789,6 +791,7 @@ Messages can't be edited. Admins can delete them.
 | **Unpublish** a page (**Publish changes ▾ → Unpublish**) | It disappears from the website and the sitemap at once; links to it on other pages refresh. Your content is kept as a draft: **Publish changes** brings it back. |
 | Set **Forward visitors to** on a page | Visitors to that page land on the chosen page instead. |
 | Change a page's **Footer style** | Only that page's footer changes (short legal link names, side margins, grey shade). |
+| Untick **Spam check (Google reCAPTCHA)** on a form and publish | That form sends without Google's check and its Google badge goes away; more spam may get through. Tick it again to turn the check back on. |
 | Change a legal link's **Short text** | The Home footer and every page with Footer style *As About Us* show the new name. |
 | Change **Header & footer → Company details** | The contact card and "Questions?" box on every legal document update. |
 | **Hide** a section | It disappears from the website; everything is kept. Untick to restore. |

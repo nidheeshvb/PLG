@@ -10,6 +10,7 @@ import { checkCv } from '@/lib/cvRules'
 import styles from './Application.module.css'
 import { APPLY_ROLE_EVENT, type ApplyRoleDetail } from './applyEvent'
 import { ErrorSummary, fieldA11y, useLockedActionState } from './formHelpers'
+import { useRecaptcha } from './useRecaptcha'
 import { Select } from './Select'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -20,6 +21,8 @@ type Props = {
   submitLabel: string
   successMessage: string
   note?: string | null
+  /** Set when the spam check is on (integrations/recaptcha.ts). */
+  recaptchaSiteKey?: string | null
 }
 
 const disciplineOptions = [
@@ -37,8 +40,9 @@ export function ApplicationForm(props: Props) {
   return <ApplicationFormInner key={round} {...props} onRestart={() => setRound(round + 1)} />
 }
 
-function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRestart }: Props & { onRestart: () => void }) {
-  const [state, action, pending, lock] = useLockedActionState(submitApplication)
+function ApplicationFormInner({ roles, submitLabel, successMessage, note, recaptchaSiteKey, onRestart }: Props & { onRestart: () => void }) {
+  const captcha = useRecaptcha(recaptchaSiteKey)
+  const [state, action, pending, lock] = useLockedActionState(submitApplication, captcha.getToken)
   const [clientErrors, setClientErrors] = useState<Errors>({})
   const [role, setRole] = useState('')
   const [discipline, setDiscipline] = useState('')
@@ -113,6 +117,7 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
       className={styles.form}
       action={action}
       onSubmit={validate}
+      onFocus={captcha.warm}
       noValidate
       aria-label="Send us your profile"
     >
@@ -194,6 +199,7 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
         <textarea id="f-msg" name="message" rows={3} maxLength={5000} />
       </div>
       <ErrorSummary errors={errors} />
+      {captcha.slot}
       <input className={styles.hp} name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className={styles.foot}>
         <p role={state.error ? 'alert' : undefined} className={state.error ? styles.failed : undefined}>

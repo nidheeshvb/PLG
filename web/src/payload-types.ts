@@ -1605,6 +1605,10 @@ export interface FormBlock {
   successTitle?: string | null;
   note?: string | null;
   /**
+   * Recommended. Invisible to visitors: Google checks each send in the background and only shows a picture puzzle to suspicious ones. Its small badge appears in the bottom-right corner of the page.
+   */
+  spamCheck?: boolean | null;
+  /**
    * Optional. Lets buttons jump to this section (e.g. "contact"). Lowercase letters, numbers and dashes.
    */
   anchorId?: string | null;
@@ -2725,6 +2729,7 @@ export interface FormBlockSelect<T extends boolean = true> {
   consentText?: T;
   successTitle?: T;
   note?: T;
+  spamCheck?: T;
   anchorId?: T;
   navLabel?: T;
   hideSection?: T;

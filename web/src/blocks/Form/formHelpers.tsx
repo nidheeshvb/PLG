@@ -16,9 +16,16 @@ type Errors = NonNullable<FormState['errors']>
  * every field after a form action, so a visitor whose send was refused by the server (a bad link,
  * "something went wrong") lost everything they had typed. The `action` prop stays on the form so
  * it still works without JavaScript.
+ *
+ * `getToken` (from useRecaptcha, when the spam check is on) runs before the send; its token goes in the
+ * `g-recaptcha-response` field. A click while it is still running doesn't send twice.
  */
-export function useLockedActionState(action: (state: FormState, data: FormData) => Promise<FormState>) {
+export function useLockedActionState(
+  action: (state: FormState, data: FormData) => Promise<FormState>,
+  getToken?: () => Promise<string | null>,
+) {
   const busy = useRef(false)
+  const checking = useRef(false)
   const [state, dispatch, pending] = useActionState<FormState, FormData>(
     async (prev, data) => {
       try {
@@ -33,9 +40,26 @@ export function useLockedActionState(action: (state: FormState, data: FormData) 
     isBusy: () => busy.current,
     send: (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault()
-      busy.current = true
-      const data = new FormData(e.currentTarget)
-      startTransition(() => dispatch(data))
+      const form = e.currentTarget
+      if (!getToken) {
+        busy.current = true
+        const data = new FormData(form)
+        startTransition(() => dispatch(data))
+        return
+      }
+      if (checking.current) {
+        void getToken() // reopens the puzzle if the visitor closed it; the first call sends
+        return
+      }
+      checking.current = true
+      void getToken().then((token) => {
+        checking.current = false
+        if (busy.current) return
+        busy.current = true
+        const data = new FormData(form)
+        data.set('g-recaptcha-response', token ?? '')
+        startTransition(() => dispatch(data))
+      })
     },
   }
   return [state, dispatch, pending, lock] as const

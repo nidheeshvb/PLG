@@ -9,6 +9,7 @@ import { newTabProps } from '@/lib/links'
 
 import styles from './Contact.module.css'
 import { ErrorSummary, fieldA11y, useLockedActionState } from './formHelpers'
+import { useRecaptcha } from './useRecaptcha'
 
 const WORK_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MAX = 1500
@@ -26,6 +27,8 @@ type Props = {
   messagePlaceholder: string
   consentText: string
   sectionId?: string | null
+  /** Set when the spam check is on (integrations/recaptcha.ts). */
+  recaptchaSiteKey?: string | null
 }
 
 /** Contact page enquiry: "Send another enquiry" remounts the inner form for a clean state. */
@@ -36,8 +39,9 @@ export function ContactForm(props: Props) {
 
 function ContactFormInner(props: Props & { onRestart: () => void }) {
   const { submitLabel, successTitle, successMessage, interestsLabel, interestsHint, interests, note } = props
-  const { messageLabel, messagePlaceholder, consentText, sectionId, onRestart } = props
-  const [state, action, pending, lock] = useLockedActionState(submitContact)
+  const { messageLabel, messagePlaceholder, consentText, sectionId, onRestart, recaptchaSiteKey } = props
+  const captcha = useRecaptcha(recaptchaSiteKey)
+  const [state, action, pending, lock] = useLockedActionState(submitContact, captcha.getToken)
   const [clientErrors, setClientErrors] = useState<Errors>({})
   const [count, setCount] = useState(0)
   const [noteOn, setNoteOn] = useState(false)
@@ -123,7 +127,7 @@ function ContactFormInner(props: Props & { onRestart: () => void }) {
     </span>
   )
   return (
-    <form className={styles.form} action={action} onSubmit={onSubmit} noValidate aria-label="Enquiry form">
+    <form className={styles.form} action={action} onSubmit={onSubmit} onFocus={captcha.warm} noValidate aria-label="Enquiry form">
       <div className={fieldClass('name')}>
         <label htmlFor="c-name">Name{req}</label>
         <input id="c-name" name="name" autoComplete="name" required {...fieldA11y(errors, 'name', 'c-name-err')} onInput={recheck('name')} />
@@ -227,6 +231,7 @@ function ContactFormInner(props: Props & { onRestart: () => void }) {
         <span id="c-consent-err" className={styles.err}>{errors.consent}</span>
       </label>
       <ErrorSummary errors={errors} />
+      {captcha.slot}
       <input className={styles.hp} name="company_website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className={styles.foot}>
