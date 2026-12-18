@@ -18,15 +18,15 @@ type Errors = NonNullable<FormState['errors']>
 export function EnquiryForm({
   submitLabel,
   successMessage,
-  recaptchaSiteKey,
+  spamCheck,
 }: {
   submitLabel: string
   successMessage: string
-  /** Set when the spam check is on (integrations/recaptcha.ts). */
-  recaptchaSiteKey?: string | null
+  /** The section's Spam check switch (keys and Google load on first focus: useRecaptcha). */
+  spamCheck?: boolean
 }) {
   const formRef = useRef<HTMLFormElement>(null)
-  const captcha = useRecaptcha(recaptchaSiteKey)
+  const captcha = useRecaptcha(spamCheck)
   const [state, action, pending, lock] = useLockedActionState(async (prev, data) => {
     const result = await submitEnquiry(prev, data)
     if (result.ok) formRef.current?.reset()

@@ -21,8 +21,8 @@ type Props = {
   submitLabel: string
   successMessage: string
   note?: string | null
-  /** Set when the spam check is on (integrations/recaptcha.ts). */
-  recaptchaSiteKey?: string | null
+  /** The section's Spam check switch (keys and Google load on first focus: useRecaptcha). */
+  spamCheck?: boolean
 }
 
 const disciplineOptions = [
@@ -40,8 +40,8 @@ export function ApplicationForm(props: Props) {
   return <ApplicationFormInner key={round} {...props} onRestart={() => setRound(round + 1)} />
 }
 
-function ApplicationFormInner({ roles, submitLabel, successMessage, note, recaptchaSiteKey, onRestart }: Props & { onRestart: () => void }) {
-  const captcha = useRecaptcha(recaptchaSiteKey)
+function ApplicationFormInner({ roles, submitLabel, successMessage, note, spamCheck, onRestart }: Props & { onRestart: () => void }) {
+  const captcha = useRecaptcha(spamCheck)
   const [state, action, pending, lock] = useLockedActionState(submitApplication, captcha.getToken)
   const [clientErrors, setClientErrors] = useState<Errors>({})
   const [role, setRole] = useState('')

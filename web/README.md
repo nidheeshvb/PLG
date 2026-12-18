@@ -30,7 +30,7 @@ The production target is AWS me-central-1 (EC2, RDS PostgreSQL, S3, CloudFront).
 | Media from CDN | `MEDIA_PUBLIC_URL` | served by the app |
 | CloudFront refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` | off |
 | Email (Resend, or SMTP / Amazon SES) | `RESEND_API_KEY`, else `SMTP_HOST` (+ credentials); `EMAIL_FROM_ADDRESS`, `FORMS_NOTIFY_TO` | printed to the console (`[form email]` line per form send) |
-| Spam check on forms (Google reCAPTCHA v2 Invisible) | Keys in the CMS: **Header & footer → Spam check** (fallback: `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY`); per form: the Form section's **Spam check** switch | off (Google's test keys in `.env.example` for trying it) |
+| Spam check on forms (Google reCAPTCHA v2 Invisible) | Keys in the CMS: **Header & footer → Spam check** (fallback: `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY`); per form: the Form section's **Spam check** switch; the browser gets the site key from `GET /next/recaptcha` (never cached) | off (Google's test keys in `.env.example` for trying it) |
 
 Health check for monitoring: `GET /next/health`.
 

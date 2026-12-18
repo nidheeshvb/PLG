@@ -4,7 +4,7 @@
  *
  * Keys (type "v2 Invisible reCAPTCHA badge", created in PLG's Google account) come from the CMS:
  * Header & footer → Spam check (`site-settings.recaptcha`), read by `getRecaptchaKeys()` in lib/payload.ts.
- * Saving them refreshes every page (no rebuild). If both CMS fields are empty, RECAPTCHA_SITE_KEY +
+ * The browser asks for the site key when a form is first focused (/next/recaptcha), so a saved key applies at once. If both CMS fields are empty, RECAPTCHA_SITE_KEY +
  * RECAPTCHA_SECRET_KEY on the server are used (developer fallback); none set = forms work without the check.
  * Local testing: Google's public test keys always pass (see web/.env.example).
  * Each Form section can switch it off in the CMS ("Spam check"); see app/(frontend)/actions.ts.

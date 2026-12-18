@@ -7,7 +7,9 @@ import { useCallback, useRef } from 'react'
  * visitor focuses the form (not on page load), then shows its badge in the bottom-right corner. On send,
  * `getToken()` runs the check: usually instant, sometimes a picture puzzle. It resolves with the token, or
  * null when Google can't be used (the server then decides; a missing token is refused while keys are set).
- * With no site key (reCAPTCHA off) the hook does nothing.
+ * The site key is asked from the server on first focus (`/next/recaptcha`, never cached), not built into the
+ * page: a key saved in the CMS applies at once even where an older copy of the page is cached. No key (spam
+ * check off on the server) → Google is never loaded and the form sends without a token.
  */
 
 type Grecaptcha = {
@@ -38,7 +40,19 @@ const loadScript = () =>
     document.head.appendChild(script)
   }))
 
+/** The current site key from the server, asked once per page load (asked again if the request failed). */
+let keyRequest: Promise<string | null> | null = null
+const loadSiteKey = () =>
+  (keyRequest ??= fetch('/next/recaptcha', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((d: { siteKey?: string | null }) => d.siteKey || null)
+    .catch(() => {
+      keyRequest = null
+      return null
+    }))
+
 const GIVE_UP_MS = 15000
+const SLOT_STYLE = { position: 'absolute', width: 0, height: 0 } as const
 
 /** True while Google's picture puzzle is on screen (its frame's holder is made visible). */
 const challengeShown = () =>
@@ -49,7 +63,8 @@ const challengeShown = () =>
     return true
   })
 
-export function useRecaptcha(siteKey: string | null | undefined) {
+/** `enabled`: the Form section's Spam check switch. */
+export function useRecaptcha(enabled: boolean | null | undefined) {
   const slotRef = useRef<HTMLDivElement>(null)
   const widget = useRef<{ g: Grecaptcha; id: number } | null>(null)
   const resolver = useRef<((token: string | null) => void) | null>(null)
@@ -64,6 +79,8 @@ export function useRecaptcha(siteKey: string | null | undefined) {
 
   /** Loads Google's script and sets up the invisible widget (once). */
   const prepare = useCallback(async () => {
+    if (!enabled) return null
+    const siteKey = await loadSiteKey()
     if (!siteKey) return null
     const g = await loadScript()
     if (!widget.current && slotRef.current) {
@@ -77,7 +94,7 @@ export function useRecaptcha(siteKey: string | null | undefined) {
       widget.current = { g, id }
     }
     return widget.current
-  }, [siteKey])
+  }, [enabled])
 
   const warm = useCallback(() => {
     prepare().catch(() => {})
@@ -117,10 +134,13 @@ export function useRecaptcha(siteKey: string | null | undefined) {
   }, [prepare])
 
   return {
-    /** Place inside the form; Google draws its (fixed-position) badge from here. */
-    slot: siteKey ? <div ref={slotRef} /> : null,
-    /** Put on the form's onFocus so the script loads before the visitor presses Send. */
-    warm: siteKey ? warm : undefined,
-    getToken: siteKey ? getToken : undefined,
+    /**
+     * Place inside the form; Google draws its (fixed-position) badge from here. Out of the layout (absolute,
+     * no size): as a normal child it became an extra row of the form grid and made every form 28-30 px taller.
+     */
+    slot: enabled ? <div ref={slotRef} style={SLOT_STYLE} /> : null,
+    /** Put on the form's onFocus so the key and Google's script load before the visitor presses Send. */
+    warm: enabled ? warm : undefined,
+    getToken: enabled ? getToken : undefined,
   }
 }

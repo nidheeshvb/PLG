@@ -65,7 +65,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSetting> => {
 
 /**
  * reCAPTCHA keys (server only): Header & footer → Spam check, else the server's env, else null (off).
- * Pages pass only `siteKey` to the browser; the secret is used by the form server actions.
+ * The browser gets only `siteKey`, from /next/recaptcha; the secret is used by the form server actions.
  */
 export const getRecaptchaKeys = cache(async (): Promise<RecaptchaKeys | null> => {
   try {

@@ -27,8 +27,8 @@ type Props = {
   messagePlaceholder: string
   consentText: string
   sectionId?: string | null
-  /** Set when the spam check is on (integrations/recaptcha.ts). */
-  recaptchaSiteKey?: string | null
+  /** The section's Spam check switch (keys and Google load on first focus: useRecaptcha). */
+  spamCheck?: boolean
 }
 
 /** Contact page enquiry: "Send another enquiry" remounts the inner form for a clean state. */
@@ -39,8 +39,8 @@ export function ContactForm(props: Props) {
 
 function ContactFormInner(props: Props & { onRestart: () => void }) {
   const { submitLabel, successTitle, successMessage, interestsLabel, interestsHint, interests, note } = props
-  const { messageLabel, messagePlaceholder, consentText, sectionId, onRestart, recaptchaSiteKey } = props
-  const captcha = useRecaptcha(recaptchaSiteKey)
+  const { messageLabel, messagePlaceholder, consentText, sectionId, onRestart, spamCheck } = props
+  const captcha = useRecaptcha(spamCheck)
   const [state, action, pending, lock] = useLockedActionState(submitContact, captcha.getToken)
   const [clientErrors, setClientErrors] = useState<Errors>({})
   const [count, setCount] = useState(0)
