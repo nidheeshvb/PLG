@@ -5,6 +5,7 @@ import { draftMode } from 'next/headers'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { pickRecaptchaKeys, type RecaptchaKeys } from '@/integrations/recaptcha'
 import type { Page, SiteSetting } from '@/payload-types'
 
 export const getPayloadClient = () => getPayload({ config })
@@ -58,7 +59,22 @@ export const getAllPagePaths = async (): Promise<string[]> => {
 
 export const getSiteSettings = cache(async (): Promise<SiteSetting> => {
   const payload = await getPayloadClient()
-  return payload.findGlobal({ slug: 'site-settings', depth: 1 })
+  // the reCAPTCHA keys are left out: this goes to page components, and the secret key must stay on the server
+  return payload.findGlobal({ slug: 'site-settings', depth: 1, select: { recaptcha: false } })
+})
+
+/**
+ * reCAPTCHA keys (server only): Header & footer → Spam check, else the server's env, else null (off).
+ * Pages pass only `siteKey` to the browser; the secret is used by the form server actions.
+ */
+export const getRecaptchaKeys = cache(async (): Promise<RecaptchaKeys | null> => {
+  try {
+    const payload = await getPayloadClient()
+    const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0, select: { recaptcha: true } })
+    return pickRecaptchaKeys(settings.recaptcha)
+  } catch {
+    return pickRecaptchaKeys(null)
+  }
 })
 
 /** Partner logos: the chosen ones in their chosen order, or all of them. */

@@ -2,9 +2,8 @@ import { CMSLink } from '@/components/ui/CMSLink'
 import { Media } from '@/components/ui/Media'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { recaptchaSiteKey } from '@/integrations/recaptcha'
 import { resolveHref } from '@/lib/links'
-import { getOpenRoles } from '@/lib/payload'
+import { getOpenRoles, getRecaptchaKeys } from '@/lib/payload'
 import type { FormBlock as FormBlockData } from '@/payload-types'
 
 import { ApplicationForm } from './ApplicationForm'
@@ -15,7 +14,7 @@ import { ContactForm } from './ContactForm'
 import { EnquiryForm } from './EnquiryForm'
 
 /** The reCAPTCHA site key when the keys are set and this section's "Spam check" is on. */
-const siteKeyFor = (props: FormBlockData) => (props.spamCheck === false ? null : recaptchaSiteKey())
+const siteKeyFor = async (props: FormBlockData) => (props.spamCheck === false ? null : ((await getRecaptchaKeys())?.siteKey ?? null))
 
 /** Form section: "enquiry" (contact form over a photo) or "application" (Join Us profile form on a white band). */
 export async function FormBlock(props: FormBlockData) {
@@ -40,7 +39,7 @@ export async function FormBlock(props: FormBlockData) {
             {lede}
           </p>
         )}
-        <EnquiryForm submitLabel={submitLabel} successMessage={successMessage} recaptchaSiteKey={siteKeyFor(props)} />
+        <EnquiryForm submitLabel={submitLabel} successMessage={successMessage} recaptchaSiteKey={await siteKeyFor(props)} />
       </div>
       {backgroundImage && (
         <div className={styles.photoM}>
@@ -65,14 +64,14 @@ async function ApplicationSection(props: FormBlockData) {
             </p>
           )}
         </div>
-        <ApplicationForm roles={roles} submitLabel={submitLabel} successMessage={successMessage} note={note} recaptchaSiteKey={siteKeyFor(props)} />
+        <ApplicationForm roles={roles} submitLabel={submitLabel} successMessage={successMessage} note={note} recaptchaSiteKey={await siteKeyFor(props)} />
       </div>
     </Section>
   )
 }
 
 /** Contact page: intro, numbered promises and a link beside the detailed enquiry form, on a white band. */
-function ContactSection(props: FormBlockData) {
+async function ContactSection(props: FormBlockData) {
   const { eyebrow, title, lede, promises, asideText, asideLink, interests, interestNote, interestNoteLink, anchorId } = props
   const s = contactStyles
   const noteHref = resolveHref(interestNoteLink)
@@ -123,7 +122,7 @@ function ContactSection(props: FormBlockData) {
           messageLabel={props.messageLabel || 'Message'}
           messagePlaceholder={props.messagePlaceholder || ''}
           consentText={props.consentText || ''}
-          recaptchaSiteKey={siteKeyFor(props)}
+          recaptchaSiteKey={await siteKeyFor(props)}
         />
       </div>
     </Section>

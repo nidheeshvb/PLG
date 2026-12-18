@@ -3,10 +3,10 @@
 import { headers } from 'next/headers'
 
 import { DISCIPLINES } from '@/collections/roleOptions'
-import { recaptchaSiteKey, verifyRecaptcha } from '@/integrations/recaptcha'
+import { verifyRecaptcha } from '@/integrations/recaptcha'
 import { checkCv, CV_ERRORS, formatFileSize } from '@/lib/cvRules'
 import { oneLine, sendFormEmail } from '@/lib/formEmail'
-import { getPayloadClient } from '@/lib/payload'
+import { getPayloadClient, getRecaptchaKeys } from '@/lib/payload'
 import type { Page } from '@/payload-types'
 
 export type FormState = {
@@ -63,12 +63,16 @@ const spamCheckPasses = async (
   formType: 'enquiry' | 'application' | 'contact',
   blocks: FormBlockOnPage[] | null,
 ) => {
-  if (!recaptchaSiteKey()) return true
+  const keys = await getRecaptchaKeys()
+  if (!keys) return true
   const ofType = blocks?.filter((b) => (b.formType ?? 'enquiry') === formType)
   if (ofType?.length && ofType.every((b) => b.spamCheck === false)) return true
   const h = await headers()
   const ip = h.get('cf-connecting-ip') || h.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined
-  return (await verifyRecaptcha(str(formData.get('g-recaptcha-response'), 4000), ip)) !== 'failed'
+  const token = str(formData.get('g-recaptcha-response'), 4000)
+  if (!token && formData.get('g-recaptcha-missing'))
+    console.error('[recaptcha] a visitor\'s browser got no answer from Google (blocked, offline, or a wrong site key / missing domain in Header & footer → Spam check); send refused')
+  return (await verifyRecaptcha(keys.secretKey, token, ip)) !== 'failed'
 }
 
 /**

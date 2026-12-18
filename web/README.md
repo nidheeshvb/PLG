@@ -30,7 +30,7 @@ The production target is AWS me-central-1 (EC2, RDS PostgreSQL, S3, CloudFront).
 | Media from CDN | `MEDIA_PUBLIC_URL` | served by the app |
 | CloudFront refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` | off |
 | Email (Resend, or SMTP / Amazon SES) | `RESEND_API_KEY`, else `SMTP_HOST` (+ credentials); `EMAIL_FROM_ADDRESS`, `FORMS_NOTIFY_TO` | printed to the console (`[form email]` line per form send) |
-| Spam check on forms (Google reCAPTCHA v2 Invisible) | `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY` (set before the build); per form: the Form section's **Spam check** switch | off (Google's test keys in `.env.example` for trying it) |
+| Spam check on forms (Google reCAPTCHA v2 Invisible) | Keys in the CMS: **Header & footer → Spam check** (fallback: `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY`); per form: the Form section's **Spam check** switch | off (Google's test keys in `.env.example` for trying it) |
 
 Health check for monitoring: `GET /next/health`.
 
@@ -186,7 +186,7 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 ## Not done yet
 
 - Legal wording (placeholder outline until counsel supplies it).
-- reCAPTCHA keys: built 2026-12-18 (`integrations/recaptcha.ts`); needs PLG's v2 Invisible keys for plgacachet.com.
+- reCAPTCHA: built 2026-12-18 (`integrations/recaptcha.ts`); PLG's v2 Invisible keys for plgacachet.com go in Header & footer → Spam check.
 - Form emails and CV upload: built 2026-12-18 (`lib/formEmail.ts`, `lib/cvRules.ts`, Resend adapter); real delivery waits for PLG's Resend account, `RESEND_API_KEY` and the `mail.plgacachet.com` DNS records (`docs/backlog-form-emails.md`).
 - Cookie banner + Google Tag Manager (decided 2026-12-18: Cookiebot free plan, not CookieYes): `docs/backlog-cookie-consent.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).

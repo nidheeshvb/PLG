@@ -8,6 +8,9 @@ export const isAdmin: Access = ({ req }) => (req.user as UserWithRole)?.role ===
 
 export const isAdminField: FieldAccess = ({ req }) => (req.user as UserWithRole)?.role === 'admin'
 
+/** Field visible/editable only for signed-in users (never in the public API), e.g. a secret key. */
+export const isLoggedInField: FieldAccess = ({ req }) => Boolean(req.user)
+
 export const anyone: Access = () => true
 
 /** Public sees published documents only; signed-in users also see drafts. */

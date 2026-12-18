@@ -1,10 +1,13 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone, isLoggedIn } from '@/access'
+import { anyone, isLoggedIn, isLoggedInField } from '@/access'
 import { ctaFields } from '@/fields/ctaFields'
 import { linkArray } from '@/fields/link'
 import { revalidateEverything } from '@/lib/revalidate'
 import { validateSafeUrl } from '@/fields/safeUrl'
+import { KEY_PATTERN } from '@/integrations/recaptcha'
+
+const KEY_FORMAT = 'This doesn’t look like a reCAPTCHA key: it should be 40 letters, numbers, - or _ (copy it again from Google).'
 
 /** Header, footer and other site-wide content. */
 export const SiteSettings: GlobalConfig = {
@@ -144,6 +147,45 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               label: 'Copyright line',
               defaultValue: '© 2026 PLG Acachet. All rights reserved.',
+            },
+          ],
+        },
+        {
+          label: 'Spam check',
+          description:
+            'Google reCAPTCHA keys for the website’s forms. Get them at google.com/recaptcha/admin with PLG’s Google account: type “Challenge (v2)” → “Invisible reCAPTCHA badge”, and add the website’s domain (e.g. plgacachet.com). Paste both keys, save, then send one test message from a form. Leave both empty to switch the check off (unless the developers have set keys on the server). Each Form section can also switch it off on its own.',
+          fields: [
+            {
+              name: 'recaptcha',
+              type: 'group',
+              label: false,
+              fields: [
+                {
+                  name: 'siteKey',
+                  type: 'text',
+                  label: 'Site key',
+                  admin: { description: 'The public key Google shows first. Used in the visitor’s browser.' },
+                  validate: (value: string | null | undefined, { siblingData }: { siblingData: { secretKey?: string | null } }) => {
+                    const v = value?.trim()
+                    if (!v) return siblingData?.secretKey?.trim() ? 'Add the site key too (or empty both).' : true
+                    return KEY_PATTERN.test(v) || KEY_FORMAT
+                  },
+                },
+                {
+                  name: 'secretKey',
+                  type: 'text',
+                  label: 'Secret key',
+                  // never in the public API; only signed-in users see and change it
+                  access: { read: isLoggedInField, create: isLoggedInField, update: isLoggedInField },
+                  admin: { description: 'The private key. Kept on the server only: it is never sent to the website’s pages. After saving, send a test message: a wrong key only shows up then.' },
+                  validate: (value: string | null | undefined, { siblingData }: { siblingData: { siteKey?: string | null } }) => {
+                    const v = value?.trim()
+                    if (!v) return siblingData?.siteKey?.trim() ? 'Add the secret key too (or empty both).' : true
+                    if (!KEY_PATTERN.test(v)) return KEY_FORMAT
+                    return v === siblingData?.siteKey?.trim() ? 'This is the site key. Paste the secret key here.' : true
+                  },
+                },
+              ],
             },
           ],
         },

@@ -125,6 +125,7 @@ After signing in you see the **Dashboard**. The menu on the left (click ☰ if i
 | Read contact form messages and job applications | **Inbox → Form messages** |
 | Change the office email, phone, address or hours | **Pages → Contact → Office** → **Contact details** |
 | Change the "What are you looking to unlock?" choices | **Pages → Contact → Form** → **Detailed enquiry** → **Choices** |
+| Add or replace the Google reCAPTCHA keys | **Settings → Header & footer → Spam check**, paste **Site key** and **Secret key**, **Save**, then send a test message |
 | Turn the spam check (Google reCAPTCHA) on or off for a form | That page's **Form** section → **Spam check (Google reCAPTCHA)**, then publish |
 | Change the promises beside the Contact form | **Pages → Contact → Form** → **Detailed enquiry** → **Promises under the intro** |
 | Add a colleague | **Users → Create New** *(admins only)* |
@@ -756,6 +757,7 @@ To show a case study on Home: **Pages → Home → Case study showcase → Case 
 | | **Legal links** | Small links such as Privacy Policy, Terms and Conditions and Cookies. **Text** is the name most pages show. **Short text** (optional) is shown instead in the Home footer and on pages whose **Footer style** is *As About Us* (e.g. "Privacy" for "Privacy Policy"), as in the design. |
 | | **Social media** | Pick a platform (Instagram, LinkedIn, X, YouTube, Facebook, TikTok) and paste the profile address. The icon appears automatically. |
 | | **Copyright line** | The small copyright text |
+| **Spam check** | **Site key**, **Secret key** | The Google reCAPTCHA keys that protect every form from spam. To add or replace them: sign in at google.com/recaptcha/admin with PLG's Google account, create a key of type **Challenge (v2) → Invisible reCAPTCHA badge**, add the website's domain (e.g. plgacachet.com), then paste both keys here and **Save**. The website uses them at once. Then send one test message from a form: if the keys don't match the website, the message won't send ("We couldn't confirm this was sent by a person"). Empty both fields to switch the check off. The secret key is never shown on the website. |
 
 ## 15. Messages from the website
 
@@ -791,6 +793,7 @@ Messages can't be edited. Admins can delete them.
 | **Unpublish** a page (**Publish changes ▾ → Unpublish**) | It disappears from the website and the sitemap at once; links to it on other pages refresh. Your content is kept as a draft: **Publish changes** brings it back. |
 | Set **Forward visitors to** on a page | Visitors to that page land on the chosen page instead. |
 | Change a page's **Footer style** | Only that page's footer changes (short legal link names, side margins, grey shade). |
+| Change the keys in **Header & footer → Spam check** and save | Every form uses the new keys at once. If they're wrong (or the website's domain isn't added to them at Google), visitors see "We couldn't confirm this was sent by a person" and can't send: always send one test message after a change. |
 | Untick **Spam check (Google reCAPTCHA)** on a form and publish | That form sends without Google's check and its Google badge goes away; more spam may get through. Tick it again to turn the check back on. |
 | Change a legal link's **Short text** | The Home footer and every page with Footer style *As About Us* show the new name. |
 | Change **Header & footer → Company details** | The contact card and "Questions?" box on every legal document update. |

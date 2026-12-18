@@ -38,6 +38,17 @@ const loadScript = () =>
     document.head.appendChild(script)
   }))
 
+const GIVE_UP_MS = 15000
+
+/** True while Google's picture puzzle is on screen (its frame's holder is made visible). */
+const challengeShown = () =>
+  [...document.querySelectorAll<HTMLIFrameElement>('iframe[src*="recaptcha/api2/bframe"]')].some((f) => {
+    for (let el: HTMLElement | null = f; el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).visibility === 'hidden') return false
+    }
+    return true
+  })
+
 export function useRecaptcha(siteKey: string | null | undefined) {
   const slotRef = useRef<HTMLDivElement>(null)
   const widget = useRef<{ g: Grecaptcha; id: number } | null>(null)
@@ -82,7 +93,18 @@ export function useRecaptcha(siteKey: string | null | undefined) {
       const w = await prepare()
       if (!w) return null
       return new Promise<string | null>((resolve) => {
-        resolver.current = resolve
+        // Time limit: with a wrong site key, or a domain missing from the key's list (Header & footer →
+        // Spam check), Google never answers and the send would hang. After 15 s without an answer, not
+        // counting time the picture puzzle is on screen, give up: the server then refuses with a message.
+        let waited = 0
+        const timer = setInterval(() => {
+          if (!challengeShown()) waited += 1000
+          if (waited >= GIVE_UP_MS) finish(null)
+        }, 1000)
+        resolver.current = (token) => {
+          clearInterval(timer)
+          resolve(token)
+        }
         w.g.execute(w.id)
       })
     })()

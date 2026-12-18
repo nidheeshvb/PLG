@@ -3154,6 +3154,16 @@ export interface SiteSetting {
       }[]
     | null;
   copyright?: string | null;
+  recaptcha?: {
+    /**
+     * The public key Google shows first. Used in the visitor’s browser.
+     */
+    siteKey?: string | null;
+    /**
+     * The private key. Kept on the server only: it is never sent to the website’s pages. Checked with Google when you save.
+     */
+    secretKey?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3243,6 +3253,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   copyright?: T;
+  recaptcha?:
+    | T
+    | {
+        siteKey?: T;
+        secretKey?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

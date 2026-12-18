@@ -58,6 +58,7 @@ export function useLockedActionState(
         busy.current = true
         const data = new FormData(form)
         data.set('g-recaptcha-response', token ?? '')
+        if (!token) data.set('g-recaptcha-missing', '1') // Google gave no answer: the server logs a hint
         startTransition(() => dispatch(data))
       })
     },

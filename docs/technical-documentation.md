@@ -170,7 +170,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 | `SMTP_HOST` and related settings | Outgoing email through Amazon SES or any mail server (password resets, form emails) |
 | `RESEND_API_KEY` | Outgoing email through Resend (Option B) |
 | `FORMS_NOTIFY_TO` | Address that receives the form emails (default info@powerleaguegaming.com) |
-| `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Spam check on the forms (Google reCAPTCHA, keys from PLG's Google account) |
+| `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Fallback for the forms' Google reCAPTCHA keys; normally the keys are entered in the CMS (Header & footer → Spam check) |
 
 ### Release process
 1. Database changes are versioned as **migrations** and applied with `npm run migrate` before a release.
@@ -202,7 +202,7 @@ Developers can run the full website and CMS on their own computer by following `
 
 ### Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain
 - **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 10 MB and are never stored on the website. **Built on 18 December 2026.** Real delivery starts once PLG's Resend account and its email DNS records are set up; until then the website prints each email in its log. If an email can't be sent, the visitor is asked to try again. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
-- **Spam check:** Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (**Spam check**). We create the keys in PLG's Google account (free, no card). **Built on 18 December 2026**; it starts working once the keys are set on the server.
+- **Spam check:** Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (**Spam check**). We create the keys in PLG's Google account (free, no card). The keys are entered in the CMS (**Header & footer → Spam check**), so PLG can replace them at any time without a developer: the website uses new keys as soon as they are saved. The secret key is never shown on the website. **Built on 18 December 2026**; it starts working once the keys are entered.
 - **Cookie banner:** Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG's Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG's existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page. Planned implementation: `docs/backlog-cookie-consent.md`.
 - **Old domain:** at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working. Planned in `docs/backlog-old-domain-redirect.md`.
 
