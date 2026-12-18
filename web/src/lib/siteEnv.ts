@@ -35,7 +35,11 @@ export function checkProductionEnv() {
   }
   // A deployed site (any hosting integration switched on) must not point at localhost.
   // Local production builds (npm run build + start on this machine) are still allowed.
-  const deployed = Boolean(process.env.S3_BUCKET || process.env.CLOUDFRONT_DISTRIBUTION_ID || process.env.SMTP_HOST)
+  const emailOn = Boolean(process.env.RESEND_API_KEY || process.env.SMTP_HOST)
+  const deployed = Boolean(process.env.S3_BUCKET || process.env.CLOUDFRONT_DISTRIBUTION_ID || emailOn)
+  if (emailOn && !process.env.EMAIL_FROM_ADDRESS) {
+    console.warn('[settings] EMAIL_FROM_ADDRESS is not set: emails go out from no-reply@example.com and will be refused.')
+  }
   if (isLocalHost(siteUrl)) {
     const message = `NEXT_PUBLIC_SITE_URL is ${siteUrl}: canonical links, sitemap, robots.txt and share images will point at this machine.`
     if (deployed) throw new Error(`${message} Set it to the public address of the site.`)

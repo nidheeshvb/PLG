@@ -2,7 +2,7 @@
 
 How to update the website yourself using the content management system (CMS). No technical knowledge needed.
 
-_Last updated: 4 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
+_Last updated: 18 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
 
 ---
 
@@ -612,7 +612,7 @@ A website form: the contact form ("Your next move starts here" on Home), the det
 | **Small note next to the button** | *Job application* only, e.g. "We keep profiles on file and get in touch when a role fits." |
 | **Detailed enquiry** | *Detailed enquiry* only. **Promises under the intro** (up to 4, numbered 01, 02… automatically: a bold line and a text under it); **Line at the bottom** + **Its link** (e.g. "Looking for a role? See open roles"); **Choices: question / hint** and the **Choices** (tick **Shows the note below** on a choice such as "Careers" to show the **Note** and **Note link** when it is ticked); **Message: label / hint inside the box**; **Consent tick box** wording; **Heading after sending**. The **Message after sending** follows the visitor's first name ("Sam, your enquiry is with the team."), and the thank-you lists the choices they ticked. |
 
-> The **CV** field is shown on the form, but a chosen file is **not sent or saved yet**: applications in Form messages have no CV attached. Sending CVs is waiting for a decision on how they are stored and who can see them. Until then, rely on the LinkedIn or portfolio link.
+> Every message from these forms is also **emailed to info@powerleaguegaming.com**; press Reply in the email to answer the person who sent it. On a job application, the **CV** (PDF or Word, up to 10 MB) is attached to that email only: the website does not keep the file, so save it from the email if you need it.
 
 Messages arrive in **Inbox → Form messages** ([section 15](#15-messages-from-the-website)).
 
@@ -757,7 +757,9 @@ To show a case study on Home: **Pages → Home → Case study showcase → Case 
 
 ## 15. Messages from the website
 
-**Inbox → Form messages** lists every message sent through the website's forms, newest first. The **Form** column says whether it is an *Enquiry* (name, email, phone, message; from the Contact page also **Company**, **Looking to unlock** and the consent tick) or a *Job application* (name, email, **Applying for**, **Discipline**, **LinkedIn or portfolio link**, message). Each also shows which page it was sent from. Click one to read it.
+**Inbox → Form messages** lists every message sent through the website's forms, newest first. The **Form** column says whether it is an *Enquiry* (name, email, phone, message; from the Contact page also **Company**, **Looking to unlock** and the consent tick) or a *Job application* (name, email, **Applying for**, **Discipline**, **LinkedIn or portfolio link**, **CV file**, message). Each also shows which page it was sent from. Click one to read it.
+
+Each message is also **emailed to info@powerleaguegaming.com** at the moment it is sent, so you don't need to check this list every day: it is the backup copy. **CV file** only shows the name and size of the CV; the CV itself is attached to the email, and the website does not keep it.
 
 Messages can't be edited. Admins can delete them.
 

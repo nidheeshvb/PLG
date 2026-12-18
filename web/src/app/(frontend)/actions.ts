@@ -3,11 +3,13 @@
 import { headers } from 'next/headers'
 
 import { DISCIPLINES } from '@/collections/roleOptions'
+import { checkCv, CV_ERRORS, formatFileSize } from '@/lib/cvRules'
+import { oneLine, sendFormEmail } from '@/lib/formEmail'
 import { getPayloadClient } from '@/lib/payload'
 
 export type FormState = {
   ok: boolean
-  errors?: Partial<Record<'name' | 'email' | 'discipline' | 'link' | 'company' | 'message' | 'consent', string>>
+  errors?: Partial<Record<'name' | 'email' | 'discipline' | 'link' | 'company' | 'message' | 'consent' | 'cv', string>>
   error?: string
   /** First name, for the application form's thank-you message. */
   firstName?: string
@@ -25,6 +27,24 @@ const sentFrom = async () => {
   }
 }
 
+const SEND_FAILED = 'Sorry, something went wrong. Please try again.'
+
+/**
+ * The real content of a CV must match its ending (a renamed file is refused):
+ * PDF "%PDF", old Word (OLE) D0 CF 11 E0, new Word (ZIP) "PK".
+ */
+const cvContentMatches = (name: string, bytes: Buffer) => {
+  const ext = name.slice(name.lastIndexOf('.')).toLowerCase()
+  if (ext === '.pdf') return bytes.subarray(0, 4).toString('latin1') === '%PDF'
+  if (ext === '.doc') return bytes.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0]))
+  if (ext === '.docx') return bytes.subarray(0, 2).toString('latin1') === 'PK'
+  return false
+}
+
+/** A safe attachment name: no folders, no line breaks or odd characters. */
+const safeFileName = (name: string) =>
+  oneLine(name.split(/[\\/]/).pop() || 'cv').replace(/[^\p{L}\p{N} ._()-]/gu, '_').slice(-120) || 'cv'
+
 const nameAndEmail = (formData: FormData) => {
   const name = str(formData.get('name'), 200)
   const email = str(formData.get('email'), 320)
@@ -34,7 +54,7 @@ const nameAndEmail = (formData: FormData) => {
   return { name, email, errors }
 }
 
-/** Saves an enquiry from any "Form" block into Form messages. */
+/** Saves an enquiry from any "Form" block into Form messages and emails it to PLG. */
 export async function submitEnquiry(_prev: FormState, formData: FormData): Promise<FormState> {
   // honeypot: real people never fill this hidden field
   if (str(formData.get('company_website'))) return { ok: true }
@@ -44,26 +64,34 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
 
   try {
     const payload = await getPayloadClient()
+    const phone = str(formData.get('phone'), 50) || undefined
+    const message = str(formData.get('message')) || undefined
+    const page = await sentFrom()
     await payload.create({
       collection: 'form-submissions',
       overrideAccess: true,
-      data: {
-        form: 'enquiry',
-        name,
-        email,
-        phone: str(formData.get('phone'), 50) || undefined,
-        message: str(formData.get('message')) || undefined,
-        page: await sentFrom(),
-      },
+      data: { form: 'enquiry', name, email, phone, message, page },
+    })
+    await sendFormEmail({
+      subject: `Website enquiry from ${name}`,
+      replyTo: email,
+      intro: 'New enquiry from the website',
+      rows: [
+        ['Name', name],
+        ['Email', email],
+        ['Phone', phone],
+        ['Message', message],
+      ],
+      page,
     })
     return { ok: true }
   } catch (err) {
-    console.error('Enquiry could not be saved', err)
-    return { ok: false, error: 'Sorry, something went wrong. Please try again.' }
+    console.error('Enquiry could not be saved or emailed', err)
+    return { ok: false, error: SEND_FAILED }
   }
 }
 
-/** Saves a job application ("Send us your profile") into Form messages. CV upload: see docs/backlog-cv-upload.md. */
+/** Saves a job application ("Send us your profile") into Form messages and emails it with the CV attached. */
 export async function submitApplication(_prev: FormState, formData: FormData): Promise<FormState> {
   if (str(formData.get('company_website'))) return { ok: true }
 
@@ -72,6 +100,19 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   if (!(DISCIPLINES as readonly string[]).includes(discipline)) errors.discipline = 'Choose the discipline closest to yours.'
   const link = str(formData.get('link'), 500)
   if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) errors.link = 'Enter a full link, starting with https://'
+
+  // CV (optional): checked here again, attached to the email, never stored (docs/backlog-cv-upload.md)
+  const file = formData.get('cv')
+  let cv: { filename: string; content: Buffer } | undefined
+  if (file instanceof File && file.size > 0) {
+    const problem = checkCv(file.name, file.size)
+    if (problem) errors.cv = problem
+    else {
+      const content = Buffer.from(await file.arrayBuffer())
+      if (cvContentMatches(file.name, content)) cv = { filename: safeFileName(file.name), content }
+      else errors.cv = CV_ERRORS.type
+    }
+  }
   if (Object.keys(errors).length) return { ok: false, errors }
 
   try {
@@ -85,6 +126,9 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
         .catch(() => null)
       if (found?.isOpen) role = found.title
     }
+    const message = str(formData.get('message')) || undefined
+    const page = await sentFrom()
+    const cvFile = cv ? `${cv.filename}, ${formatFileSize(cv.content.length)}` : undefined
     await payload.create({
       collection: 'form-submissions',
       overrideAccess: true,
@@ -95,14 +139,31 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
         role,
         discipline,
         profileLink: link || undefined,
-        message: str(formData.get('message')) || undefined,
-        page: await sentFrom(),
+        cvFile,
+        message,
+        page,
       },
+    })
+    await sendFormEmail({
+      subject: `Job application: ${role} – ${name}`,
+      replyTo: email,
+      intro: 'New job application from the website',
+      rows: [
+        ['Name', name],
+        ['Email', email],
+        ['Applying for', role],
+        ['Discipline', discipline],
+        ['LinkedIn or portfolio', link || undefined],
+        ['CV', cvFile ? `${cvFile} (attached)` : 'No CV attached'],
+        ['Message', message],
+      ],
+      page,
+      attachments: cv ? [cv] : undefined,
     })
     return { ok: true, firstName: name.split(/\s+/)[0] }
   } catch (err) {
-    console.error('Application could not be saved', err)
-    return { ok: false, error: 'Sorry, something went wrong. Please try again.' }
+    console.error('Application could not be saved or emailed', err)
+    return { ok: false, error: SEND_FAILED }
   }
 }
 
@@ -135,7 +196,7 @@ const contactChoices = async (path: string | undefined): Promise<Set<string> | n
 
 /**
  * Saves a detailed enquiry (Contact page) into Form messages: name, company, work email, phone,
- * what they want to unlock, message (10–1500 characters) and consent.
+ * what they want to unlock, message (10–1500 characters) and consent; then emails it to PLG.
  */
 export async function submitContact(_prev: FormState, formData: FormData): Promise<FormState> {
   if (str(formData.get('company_website'))) return { ok: true }
@@ -162,6 +223,7 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
 
   try {
     const payload = await getPayloadClient()
+    const phone = str(formData.get('phone'), 50) || undefined
     await payload.create({
       collection: 'form-submissions',
       overrideAccess: true,
@@ -170,16 +232,31 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
         name,
         email,
         company,
-        phone: str(formData.get('phone'), 50) || undefined,
+        phone,
         interests: interests.join('\n') || undefined,
         message,
         consent,
         page,
       },
     })
+    await sendFormEmail({
+      subject: `Contact enquiry from ${name}, ${company}`,
+      replyTo: email,
+      intro: 'New enquiry from the Contact page',
+      rows: [
+        ['Name', name],
+        ['Company', company],
+        ['Work email', email],
+        ['Phone', phone],
+        ['Looking to unlock', interests.join('\n') || undefined],
+        ['Message', message],
+        ['Consent', 'Agreed to be contacted about this enquiry'],
+      ],
+      page,
+    })
     return { ok: true, firstName: name.split(/\s+/)[0] }
   } catch (err) {
-    console.error('Contact enquiry could not be saved', err)
-    return { ok: false, error: 'Sorry, something went wrong. Please try again.' }
+    console.error('Contact enquiry could not be saved or emailed', err)
+    return { ok: false, error: SEND_FAILED }
   }
 }

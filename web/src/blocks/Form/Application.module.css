@@ -71,14 +71,15 @@
   border-color: var(--accent);
 }
 .bad input,
-.bad .selBtn {
+.bad .selBtn,
+.bad .file {
   border-color: #c4321a;
 }
 .err {
   font-size: 13px;
   color: #c4321a;
 }
-/* CV drop zone (UI only for now: see docs/backlog-cv-upload.md) */
+/* CV drop zone (file checked in ApplicationForm + submitApplication, attached to the email) */
 .file {
   position: relative;
   display: flex;

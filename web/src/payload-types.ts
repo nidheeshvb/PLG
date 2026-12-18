@@ -1799,6 +1799,10 @@ export interface FormSubmission {
   role?: string | null;
   discipline?: string | null;
   profileLink?: string | null;
+  /**
+   * The CV itself is only in the email sent to the team; the website does not keep the file.
+   */
+  cvFile?: string | null;
   message?: string | null;
   page?: string | null;
   updatedAt: string;
@@ -2955,6 +2959,7 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
   role?: T;
   discipline?: T;
   profileLink?: T;
+  cvFile?: T;
   message?: T;
   page?: T;
   updatedAt?: T;

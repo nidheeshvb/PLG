@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 17 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 18 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -210,19 +210,22 @@ sequenceDiagram
   participant F as Form (browser)
   participant SA as Server action submitEnquiry / submitContact / submitApplication
   participant DB as PostgreSQL
+  participant M as Email service (Resend)
   V->>F: fill in + submit
-  F->>F: check name, email (application: discipline)
-  F->>SA: POST form data
+  F->>F: check name, email (application: discipline, CV type and 10 MB)
+  F->>SA: POST form data (application: CV file)
   SA->>SA: honeypot check, validate again, trim lengths
+  SA->>SA: application: CV size, ending and real content (PDF / Word signature), read in memory
   SA->>DB: application only: look up the posted role, keep it only if open
-  SA->>DB: create Form message (server-only permission)
-  SA-->>F: ok / field errors
-  F-->>V: "Sent" + thank-you message
+  SA->>DB: create Form message (server-only permission; CV file name and size only)
+  SA->>M: email to FORMS_NOTIFY_TO (info@), Reply-To = visitor, CV attached
+  SA-->>F: ok / field errors / "Sorry, something went wrong" if the email failed
+  F-->>V: "Sent" + thank-you message (or the error, with the form kept)
 ```
 
 On Join Us, "Apply for this role" in the Open roles section sends a browser event that the application form listens for; it selects that role and its discipline and the link scrolls to the form.
 
-**Decided, not built (17 Dec 2026): every submission is emailed to info@powerleaguegaming.com, with the CV attached to job applications; no HubSpot integration** (replaces the HubSpot decision of 8 Dec; `docs/backlog-form-emails.md`, `docs/backlog-cv-upload.md`, backlog items 1–2). After saving the Form message, the same server actions send the email through the email integration (Resend's HTTPS API on Option B), with Reply-To set to the visitor. The CV is read in memory and attached, never written to our server, the database, the media bucket or the CDN. Today the form shows the CV field but the file is not sent, and messages are only saved as Form messages.
+**Every submission is emailed to info@powerleaguegaming.com, with the CV attached to job applications; no HubSpot integration** (decided 17 Dec 2026, replacing the HubSpot decision of 8 Dec; built 18 Dec 2026: `lib/formEmail.ts`, `lib/cvRules.ts`; backlog items 1–2 until a real email arrives). After saving the Form message, the same server actions send the email through the email integration (Resend's HTTPS API on Option B), with Reply-To set to the visitor. The CV (PDF/Word, up to 10 MB, checked in the browser and again on the server, including its real content) is read in memory and attached, never written to our server, the database, the media bucket or the CDN; the Form message keeps only its name and size (**CV file**). If the email fails, the visitor sees an error and can send again (the Form message is already saved, so a retry may leave a second copy); the site never thanks the visitor for a message that wasn't emailed. Server action uploads are allowed up to 11 MB (`serverActions.bodySizeLimit`). Without an email service (local) each send prints a `[form email]` line.
 
 ## A9. Rendering model
 
@@ -427,7 +430,7 @@ Integrations switch on when their variables are set, so the same code runs local
 | `MEDIA_PUBLIC_URL` | Media URLs point at the CDN instead of the app | `https://media.<domain>` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clear CDN cache on publish | distribution ID |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME` | Outgoing email (unset = printed to console) | SES SMTP endpoint in me-central-1 |
-| `RESEND_API_KEY`, `FORMS_NOTIFY_TO` (planned, not in the code yet) | Resend HTTPS API for outgoing email (Option B); address that receives form emails | Resend key; `info@powerleaguegaming.com` |
+| `RESEND_API_KEY`, `FORMS_NOTIFY_TO` | Resend HTTPS API for outgoing email (Option B; takes priority over `SMTP_HOST`); address that receives form emails (default info@powerleaguegaming.com) | Resend key; `info@powerleaguegaming.com`. `EMAIL_FROM_ADDRESS` = `website@mail.plgacachet.com`, `EMAIL_FROM_NAME` = `PLG Acachet Website` |
 
 Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (SMTP).
 
@@ -457,7 +460,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Section menu on About sub-pages | Copies the main menu's About sub-links (one place to edit) | Decided (step 3) |
 | Team members | A shared collection (not fields inside the page), so people are edited once and the org chart / filter are derived from each person's group and position | Decided (step 4) |
 | Open roles | A shared collection with a "show on the website" switch, read by the Open roles section and the application form | Decided (step 5) |
-| CV upload | The CV (PDF/Word up to 2 MB) is attached to the application email to info@powerleaguegaming.com; no CV storage on our hosting | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built with the form emails |
+| CV upload | The CV (PDF/Word up to 10 MB, sized to fit email limits) is attached to the application email to info@powerleaguegaming.com; no CV storage on our hosting | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 with the form emails |
 | Cloud & region | AWS, Middle East (UAE) `me-central-1` | **Proposed, development proceeds on it** |
 | Server | EC2 running Next.js + Payload | Proposed |
 | Database service | RDS for PostgreSQL | Proposed |
@@ -466,9 +469,9 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Video | Plain MP4 on S3/CloudFront, optional lighter mobile video; no streaming service at launch | Proposed; code ready |
 | Firewall | AWS WAF | Optional |
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
-| Email | Resend HTTPS API (Option B; adapter to add, `RESEND_API_KEY`); Amazon SES SMTP on AWS (adapter built in, `SMTP_HOST`) | Decided 17 Dec 2026 (Resend); not built |
+| Email | Resend HTTPS API (Option B, `RESEND_API_KEY`); Amazon SES SMTP on AWS (`SMTP_HOST`) | Decided 17–18 Dec 2026 (Resend); built 18 Dec 2026; waits for PLG's Resend account, key and the `mail.plgacachet.com` DNS records |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B most likely** (17 Dec 2026, not final; Option B replaced on 22 Nov 2026) |
 | Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); not built |
-| Old domain | powerleaguegaming.com forwards (301, page by page) to the new domain at go-live; its email keeps working | Decided 17 Dec 2026; waits for the new domain name |
-| Cookie consent & analytics | Free self-hosted banner (vanilla-cookieconsent) with Google Consent Mode v2; PLG's existing Google Tag Manager container (GA4, Ads, Meta, LinkedIn, HubSpot, Clarity, FullStory) | Decided 17 Dec 2026 (replaces CookieYes); waits for GTM access and the banner design OK |
+| Old domain | powerleaguegaming.com forwards (301, page by page) to the new domain at go-live; its email keeps working | Decided 17 Dec 2026; new domain plgacachet.com (18 Dec 2026) |
+| Cookie consent & analytics | Cookiebot free plan (account in PLG's Google account) with Google Consent Mode v2; PLG's existing Google Tag Manager container (GA4, Ads, Meta, LinkedIn, HubSpot, Clarity, FullStory) | Decided 18 Dec 2026: Cookiebot (replaces the self-hosted banner of 17 Dec and CookieYes); waits for GTM access |

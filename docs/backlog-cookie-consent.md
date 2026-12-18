@@ -1,6 +1,6 @@
 # Backlog: cookie consent banner and tracking
 
-_Status: **decided, not built**. Free, self-hosted consent banner instead of CookieYes (client, 2026-12-17; replaces CookieYes 2026-12-02 and Cookiebot 2026-11-19). Last updated: 2026-12-17._
+_Status: **decided, not built**. **Cookiebot free plan** (2026-12-18), account created with PLG's Google account (powerleaguegaming@gmail.com). Replaces the free self-hosted banner (2026-12-17), CookieYes (2026-12-02) and the first Cookiebot plan (2026-11-19). Last updated: 2026-12-18._
 
 ## What is built
 
@@ -18,7 +18,29 @@ _Status: **decided, not built**. Free, self-hosted consent banner instead of Coo
 - Keep the current site's settings: GDPR opt-in, the same five categories (CookieYes's: necessary, functional,
   analytics, performance, advertisement), choice kept for one year.
 
-## Chosen tool: vanilla-cookieconsent v3
+## Chosen tool: Cookiebot free plan (decided 2026-12-18)
+
+We create the Cookiebot account with **PLG's Google account (powerleaguegaming@gmail.com)**, so PLG owns it; add
+our own login as a user. Free for one domain (plgacachet.com) with up to 50 subpages: if the ~76 blog posts move
+to the new site (questionnaire §5) it needs a paid plan, so decide the blog before go-live. Check the current
+free-plan terms on cookiebot.com when setting it up.
+
+Implementation:
+
+1. Load Cookiebot's script (`uc.js` with `data-cbid`, `data-blockingmode="auto"` off if GTM handles blocking)
+   and its Google Consent Mode default **before** GTM, in `(frontend)/layout.tsx`, behind an env var
+   (`COOKIEBOT_ID`, integration in `integrations/`, off locally).
+2. GTM container GTM-WM428M8L as below (Consent Mode v2; consent checks for tags without built-in support).
+3. "Manage Cookie Preferences" button on the Cookies page → `Cookiebot.renew()`; remove the "not connected" note.
+4. Cookie list: Cookiebot's monthly scan. Either embed its cookie declaration on the Cookies page or keep the CMS
+   cookie table filled from the scan (decide when building; the prototype shows the table).
+5. Banner look: Cookiebot's settings (colours, position, texts) matched to the site's tokens as far as it allows.
+6. CSP: add `consent.cookiebot.com` / `consentcdn.cookiebot.com` (and the GTM hosts) to the report-only CSP.
+7. Settings to copy from the current site: GDPR opt-in, consent kept 12 months.
+
+## Fallback: vanilla-cookieconsent v3 (decided 2026-12-17, replaced 2026-12-18)
+
+Kept in case Cookiebot's free plan stops fitting (more than 50 pages, terms change).
 
 [orestbida/cookieconsent](https://github.com/orestbida/cookieconsent) (`vanilla-cookieconsent` on npm): MIT,
 no account, no page-view limit, no external requests (bundled with the site, so no CSP change for it), categories
@@ -31,14 +53,13 @@ Differences from CookieYes, told to the client (questionnaire §2.1):
 - **No central consent log**: the choice is a first-party cookie in the visitor's browser. If PLG's counsel needs
   proof of consent, add a small endpoint that stores an anonymous consent id + choices + time (a follow-up).
 
-**Second free option offered to the client (questionnaire §2.1, 2026-12-17): Cookiebot free plan**, used only if
-PLG approves it. Free for one domain with up to 50 subpages (a moved blog would push the site over: paid plan);
+**Cookiebot free plan was offered as a second option on 2026-12-17 and chosen on 2026-12-18** (see above). Free for one domain with up to 50 subpages (a moved blog would push the site over: paid plan);
 monthly cookie scan fills the cookie list; consent log; Google Consent Mode v2; limited styling. PLG creates the
 account and adds us. If chosen: load Cookiebot's script (with its Consent Mode default) before GTM instead of the
 built-in banner, wire the preferences button to `Cookiebot.renew()`, use Cookiebot's cookie declaration or keep
 the CMS table, and add its hosts to the CSP. Check the current free-plan terms on cookiebot.com before setting it up.
 
-## Proposed implementation
+## Fallback implementation (vanilla-cookieconsent, only if Cookiebot is dropped)
 
 1. **Component** `components/CookieConsent` (client, in `(frontend)/layout.tsx`): `CookieConsent.run()` with the
    five categories (necessary read-only), `cookie.expiresAfterDays: 365`, revision number (bump to ask again when

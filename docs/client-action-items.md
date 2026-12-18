@@ -42,35 +42,19 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 **Decided:** the CV is attached to the application email sent to info@powerleaguegaming.com. The website doesn't keep a copy, so the CV is kept only in that mailbox, for as long as you keep the email.
 
-**Decided:** visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 2 MB.
+**Decided:** visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 10 MB, as the form already shows. That size goes through email without problems.
 
 ### 1.5 Spam protection (every form)
 
 **Decided:** every form on the new website, including the job application form, uses Google reCAPTCHA, the same as your current website. It can be turned on or off for each form in the admin area.
 
-Please add us as an owner of the reCAPTCHA keys used on powerleaguegaming.com (google.com/recaptcha/admin). We will add the new website's address to them.
-
-**Your answer (done / not yet):**
+**Decided:** we create new reCAPTCHA keys for the new website in your Google account (powerleaguegaming@gmail.com), which we already have access to. They are free (no card needed), and you keep ownership. Nothing is needed from you.
 
 ### 1.6 Sending the emails (every form)
 
-Your email (info@powerleaguegaming.com) seems to run on Microsoft 365, probably bought through GoDaddy. If so, the website can send the form emails through it too: no extra cost, no new account, and the emails stay inside your own email system.
+**Decided:** the website sends the form emails through Resend, a free email sending service (up to 100 emails a day, far more than the forms need). We create the Resend account with your Google account (powerleaguegaming@gmail.com), so the account is yours.
 
-For this, someone with admin access to your Microsoft 365 approves the website once (about 15 minutes), or gives us admin access for that day. The website can then only send emails from one address. It can't read anyone's emails.
-
-If this isn't possible, we use a free email sending service instead. It works the same for you.
-
-Is your email Microsoft 365 bought through GoDaddy, or do you get it another way?
-
-**Your answer:**
-
-Who has admin access to it: you, GoDaddy or an IT company?
-
-**Your answer:**
-
-Should the emails come from info@powerleaguegaming.com itself, or from a separate address such as website@powerleaguegaming.com?
-
-**Your answer:**
+The emails are sent from website@mail.plgacachet.com (shown as "PLG Acachet Website"), an address used only for sending, and arrive in info@powerleaguegaming.com as today. We add a few settings to the domain (we already have access to your domains at GoDaddy) so they don't land in spam. Your own email is not changed. Nothing is needed from you.
 
 ---
 
@@ -78,23 +62,16 @@ Should the emails come from info@powerleaguegaming.com itself, or from a separat
 
 ### 2.1 Cookie banner (every page)
 
-**Decided:** on the first visit, the site asks the visitor to accept or refuse cookies. It uses a free cookie banner built into the website, not CookieYes, so there is no monthly fee and no page-view limit. It keeps the settings of your current website: consent under GDPR rules, the same five cookie categories and choices kept for one year. The banner follows the website's design.
+**Decided:** on the first visit, the site asks the visitor to accept or refuse cookies. It uses Cookiebot (free plan), a ready-made cookie banner, not CookieYes, so there is no monthly fee. We create the Cookiebot account with your Google account (powerleaguegaming@gmail.com), so the account is yours. It keeps the main settings of your current website: consent under GDPR rules and choices kept for one year.
 
-Two things work differently from CookieYes:
-
-- The list of cookies on the Cookies page is not written automatically. We fill it in before launch, and you update it in the admin area if you add a new tool.
-- A visitor's choice is saved in their own browser, not in an online record.
-
-**Second free option, if you prefer it: Cookiebot (free plan).** A ready-made banner run by Cookiebot, added to the website instead of the built-in one. Compared with the built-in banner:
+How it works:
 
 - It checks the website every month and fills in the list of cookies on the Cookies page by itself.
 - It keeps an online record of each visitor's choice.
-- It's free only for one website address with fewer than 50 pages. If the blog posts move to the new website (section 5), the site would go over that and need a paid plan.
+- It's free for one website address with fewer than 50 pages. If the blog posts move to the new website (section 5), the site would go over that and need a paid plan.
 - Its look can only partly be matched to the website's design.
 
-Would you rather use Cookiebot instead of the built-in banner? If yes, please create a free Cookiebot account in PLG's name and add us as a user.
-
-**Your answer:**
+Nothing is needed from you.
 
 ### 2.2 Visitor statistics (every page)
 
@@ -182,6 +159,4 @@ Should the blog posts move to the new website? If not, we will point their old a
 
 **Decided:** when the new website goes live, every address on powerleaguegaming.com forwards to the new PLG Acachet website. Each old page goes to its matching new page (or the closest one), so visitors, bookmarks and Google links keep working. Your email addresses on powerleaguegaming.com, such as info@powerleaguegaming.com, keep working as they do today.
 
-What is the PLG Acachet website's address (domain)?
-
-**Your answer:**
+**Decided:** the new website's address is plgacachet.com, which is already registered in your GoDaddy account. Nothing is needed from you.

@@ -77,7 +77,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>Website Technical Documentation</h1>
-    <div class="meta"><span>Last updated 17 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
+    <div class="meta"><span>Last updated 18 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
@@ -260,7 +260,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
         </tbody>
       </table></div>
       <p class="note"><b>Most likely choice: Option B</b> (17 December 2026, not final): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.</p>
-      <p class="note"><b>Email:</b> form emails and CMS password resets are sent through <b>Resend</b>, an email sending service used through its secure web connection (DigitalOcean limits ordinary mail sending). Its free plan covers 3,000 emails a month (100 a day), far more than the forms need. Emails are signed for PLG&rsquo;s domain with a few DNS records, so they don&rsquo;t land in spam; PLG&rsquo;s own mailboxes are not affected.</p>
+      <p class="note"><b>Email:</b> form emails and CMS password resets are sent through <b>Resend</b>, an email sending service used through its secure web connection (DigitalOcean limits ordinary mail sending). Its free plan covers 3,000 emails a month (100 a day), far more than the forms need. The Resend account is created with PLG&rsquo;s Google account (powerleaguegaming@gmail.com), so PLG owns it. Emails are signed for PLG&rsquo;s domain with a few DNS records, so they don&rsquo;t land in spam; PLG&rsquo;s own mailboxes are not affected.</p>
       <p class="note"><b>Ready in the application:</b> uploads go to S3 once the bucket is configured, media can be served from the CDN, publishing clears the changed page from the CDN automatically, email works with Amazon SES, and <code>/next/health</code> is available for monitoring. Each is switched on by configuration at deployment, with no code changes, so hosting choices can still change.</p>
       <p><b>Images and videos:</b> images are delivered in several sizes in modern formats (AVIF/WebP), so each device downloads only what it needs. Background videos are optimised MP4 files on S3 delivered through CloudFront; the banner can take a lighter video for phones, and a preview image shows instantly while the video loads.</p>
       <h3>Configuration</h3>
@@ -276,7 +276,8 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
           <tr><td><code>MEDIA_PUBLIC_URL</code></td><td class="wrap">CDN address for media files</td></tr>
           <tr><td><code>CLOUDFRONT_DISTRIBUTION_ID</code></td><td class="wrap">Clears the CDN cache when content is published</td></tr>
           <tr><td><code>SMTP_HOST</code> and related</td><td class="wrap">Outgoing email through Amazon SES or any mail server</td></tr>
-          <tr><td><code>RESEND_API_KEY</code> (planned)</td><td class="wrap">Outgoing email through Resend (Option B)</td></tr>
+          <tr><td><code>RESEND_API_KEY</code></td><td class="wrap">Outgoing email through Resend (Option B)</td></tr>
+          <tr><td><code>FORMS_NOTIFY_TO</code></td><td class="wrap">Address that receives the form emails (default info@powerleaguegaming.com)</td></tr>
         </tbody>
       </table></div>
       <h3>Release process</h3>
@@ -310,10 +311,10 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
           <tr><td>10</td><td class="wrap">Go-live (Option B most likely, or AWS): hosting, database, media storage, CDN, email service (Resend), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain</td><td><span class="pill plan">Planned</span></td></tr>
         </tbody>
       </table></div>
-      <h3>Decided, not built yet: form emails, CVs, cookie banner, old domain (17 December 2026)</h3>
+      <h3>Decided (17–18 December 2026): form emails and CVs (built), cookie banner, old domain</h3>
       <ul>
-        <li><b>Forms:</b> every form submission (Home, Contact, job applications) is emailed to <b>info@powerleaguegaming.com</b>, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (<b>Inbox &rarr; Form messages</b>). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 2 MB and are never stored on the website. Until this is built, messages are saved in the CMS only, and the CV field is on the form as designed, but a chosen file is <b>not sent</b> yet.</li>
-        <li><b>Cookie banner:</b> a free banner built into the website instead of CookieYes (no monthly fee or page-view limit), with the current website&rsquo;s settings (GDPR opt-in, five categories, choice kept one year) and Google Consent Mode. PLG&rsquo;s existing Google Tag Manager container loads the same tools as today, each only after consent. The cookie list on the Cookies page is kept in the CMS.</li>
+        <li><b>Forms:</b> every form submission (Home, Contact, job applications) is emailed to <b>info@powerleaguegaming.com</b>, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (<b>Inbox &rarr; Form messages</b>). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 10 MB and are never stored on the website. <b>Built on 18 December 2026.</b> Real delivery starts once PLG&rsquo;s Resend account and its email DNS records are set up; until then the website prints each email in its log. If an email can&rsquo;t be sent, the visitor is asked to try again.</li>
+        <li><b>Cookie banner:</b> Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG&rsquo;s Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG&rsquo;s existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page.</li>
         <li><b>Old domain:</b> at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working.</li>
       </ul>
     </section>
@@ -322,8 +323,6 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
       <h2><span>10</span>Needed from PLG Acachet</h2>
       <p>The full list is in the separate document &ldquo;What we need from you&rdquo;. In short:</p>
       <ul class="checks">
-        <li><b>Website address:</b> the new website&rsquo;s domain (powerleaguegaming.com will forward to it).</li>
-        <li><b>Spam protection:</b> ownership of the reCAPTCHA keys used on the current website.</li>
         <li><b>Cookies and visitor statistics:</b> access to the existing Google Analytics property and the Google Tag Manager container (the cookie banner needs no account), so the tools the current website uses carry over.</li>
         <li><b>CMS:</b> the name and email for the first account.</li>
         <li><b>Blog posts</b> on the current website (about 76): move them, or point their old addresses to new pages. Not blocking the launch.</li>

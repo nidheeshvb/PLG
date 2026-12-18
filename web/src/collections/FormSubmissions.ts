@@ -60,6 +60,15 @@ export const FormSubmissions: CollectionConfig = {
       label: 'LinkedIn or portfolio link',
       admin: { condition: (data) => data?.form === 'application' },
     },
+    {
+      name: 'cvFile',
+      type: 'text',
+      label: 'CV file',
+      admin: {
+        condition: (data) => data?.form === 'application',
+        description: 'The CV itself is only in the email sent to the team; the website does not keep the file.',
+      },
+    },
     { name: 'message', type: 'textarea' },
     { name: 'page', type: 'text', label: 'Sent from page' },
   ],

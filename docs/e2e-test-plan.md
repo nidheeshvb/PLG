@@ -1,6 +1,6 @@
 # PLG Acachet website: end-to-end test plan (before go-live)
 
-Last updated: 2026-12-17 (forms and CVs emailed to info@powerleaguegaming.com through Resend, no HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-08 (forms and CVs to HubSpot, since replaced); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
+Last updated: 2026-12-18 (form emails and CV upload built and tested locally: 3.9, 3.12); 2026-12-17 (forms and CVs emailed to info@powerleaguegaming.com through Resend, no HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-08 (forms and CVs to HubSpot, since replaced); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
 
 Every kind of test the site should pass before it goes live, in one list so we can work through it and track progress. Each test has:
 - **Priority**: **Must** before launch, **Should** before launch, **Later** (nice to have, or after launch).
@@ -112,10 +112,10 @@ Three forms: Home enquiry, Contact, Join Us application.
 | 3.6 | Special characters, Arabic text, emoji and very long input are saved and shown correctly in the admin | Must | Local | ✅ Arabic + emoji (fixed 18 Nov, E2E-3-1); Home and Join Us message boxes stop at the 5000-character server limit (E2E-3-4 fixed 20 Nov, fix log #3) |
 | 3.7 | Double click / double submit creates one message only | Should | Local | ✅ three quick clicks → 1 message on Home, two → 1 on Contact; Join Us uses the same guard (E2E-3-2 fixed 20 Nov, fix log #3) |
 | 3.8 | Errors when the server or database is down: the visitor sees a clear message, nothing is lost silently | Should | Local | ✅ clear message, form kept, health 503, recovers by itself |
-| 3.9 | Each form submission is emailed to **info@powerleaguegaming.com** with every field, once per submission, Reply-To = visitor; the Form messages copy is still saved (decided 2026-12-17) | Must | Staging | ⏸️ not built (backlog 2, `backlog-form-emails.md`) |
+| 3.9 | Each form submission is emailed to **info@powerleaguegaming.com** with every field, once per submission, Reply-To = visitor; the Form messages copy is still saved (decided 2026-12-17) | Must | Staging | 🟡 built 2026-12-18; locally each form sends one email (console log, double click included) and a refused send shows the error with the form kept; real delivery to info@ waits for the Resend account (backlog 2) |
 | 3.10 | Email delivery (form emails and CMS password resets) through Resend: SPF/DKIM/DMARC pass, arrives in the info@ inbox and in Gmail/Outlook, not in spam | Must | Staging | ⏸️ not built: needs Resend + DNS records (backlog 2) |
 | 3.11 | Spam / abuse: many submissions from one address are limited (rate limit or WAF rule) | Should | Staging | ⬜ needs staging (rate limit / WAF) |
-| 3.12 | CV upload: the CV is attached to the application email and opens; PDF/Word up to 2 MB, wrong type/size refused in the browser and on the server; nothing stored on our server (backlog `backlog-cv-upload.md`) | Must | Staging | ⏸️ decided 2026-12-17, not built: UI only today |
+| 3.12 | CV upload: the CV is attached to the application email and opens; PDF/Word up to 10 MB, wrong type/size refused in the browser and on the server; nothing stored on our server (backlog `backlog-cv-upload.md`) | Must | Staging | 🟡 built 2026-12-18; locally PDF/.doc/.docx attached, 10 MB+ and .txt refused in the browser, renamed non-PDF and 10 MB+ refused by the server, nothing stored (Form messages keep name + size); a real email with the CV opening waits for the Resend account |
 
 ## 4. CMS and editing
 

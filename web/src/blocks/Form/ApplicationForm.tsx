@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { submitApplication, type FormState } from '@/app/(frontend)/actions'
 import { DISCIPLINES } from '@/collections/roleOptions'
 import { Button } from '@/components/ui/Button/Button'
+import { checkCv } from '@/lib/cvRules'
 
 import styles from './Application.module.css'
 import { APPLY_ROLE_EVENT, type ApplyRoleDetail } from './applyEvent'
@@ -28,7 +29,8 @@ const disciplineOptions = [
 
 /**
  * Join Us "Send us your profile" form. "Start a new profile" remounts the inner form for a clean state.
- * The CV upload is on the backlog (docs/backlog-cv-upload.md).
+ * The CV (PDF/Word, up to 10 MB: lib/cvRules.ts) is checked here and again on the server, then attached to
+ * the application email; the website never stores it (docs/backlog-cv-upload.md).
  */
 export function ApplicationForm(props: Props) {
   const [round, setRound] = useState(0)
@@ -69,8 +71,11 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
     if (name.length < 2) next.name = 'Add your name.'
     if (!EMAIL.test(email)) next.email = 'Add an email we can reply to, like name@company.com.'
     if (!discipline) next.discipline = 'Choose the discipline closest to yours.'
+    const file = (f.elements.namedItem('cv') as HTMLInputElement).files?.[0]
+    const cvProblem = file ? checkCv(file.name, file.size) : null
+    if (cvProblem) next.cv = cvProblem
     setClientErrors(next)
-    const first = (['name', 'email', 'discipline'] as const).find((k) => next[k])
+    const first = (['name', 'email', 'discipline', 'cv'] as const).find((k) => next[k])
     if (first) {
       e.preventDefault()
       ;(f.querySelector(`#f-${first}`) as HTMLElement | null)?.focus()
@@ -151,9 +156,8 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
         <input id="f-link" name="link" type="url" placeholder="https://" onInput={clear('link')} {...fieldA11y(errors, 'link', 'f-link-err')} />
         {errors.link && <span id="f-link-err" className={styles.err}>{errors.link}</span>}
       </div>
-      <div className={fieldClass(undefined, true)}>
+      <div className={fieldClass('cv', true)}>
         <label htmlFor="f-cv">CV</label>
-        {/* UI only: the input has no `name`, so the file is not sent yet (upload on hold: docs/backlog-cv-upload.md) */}
         <div
           className={[styles.file, drag && styles.drag].filter(Boolean).join(' ')}
           onDragEnter={() => setDrag(true)}
@@ -163,11 +167,14 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
         >
           <input
             id="f-cv"
+            name="cv"
             type="file"
             accept=".pdf,.doc,.docx"
+            {...fieldA11y(errors, 'cv', 'f-cv-err')}
             onChange={(e) => {
               const f = e.currentTarget.files?.[0]
               setCv(f ? { name: f.name, size: f.size } : null)
+              setClientErrors({ ...clientErrors, cv: f ? (checkCv(f.name, f.size) ?? undefined) : undefined })
             }}
           />
           <span className={styles.fileIc} aria-hidden="true">
@@ -180,6 +187,7 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, onRest
             <small>{cv ? `${(cv.size / 1048576).toFixed(1)} MB · choose again to replace` : 'PDF or Word, up to 10 MB'}</small>
           </span>
         </div>
+        {errors.cv && <span id="f-cv-err" className={styles.err}>{errors.cv}</span>}
       </div>
       <div className={fieldClass(undefined, true)}>
         <label htmlFor="f-msg">What should we know?</label>

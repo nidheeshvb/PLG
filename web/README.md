@@ -10,9 +10,9 @@ More documentation:
 - [`../docs/technical-documentation.md`](../docs/technical-documentation.md) — client-shareable technical documentation.
 - [`../docs/architecture.md`](../docs/architecture.md) — application and server architecture, with diagrams.
 - [`../docs/backlog.md`](../docs/backlog.md): index of deferred features. Their UI is built and the logic is skipped while they wait for a decision.
-- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form: attached to the application email (proposed implementation).
-- [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through Resend (mail service, DNS records, implementation).
-- [`../docs/backlog-cookie-consent.md`](../docs/backlog-cookie-consent.md): free self-hosted cookie banner + Google Tag Manager.
+- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form: attached to the application email (built 2026-12-18; waits for the Resend account).
+- [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through Resend (built 2026-12-18; waits for the Resend account, key and DNS records).
+- [`../docs/backlog-cookie-consent.md`](../docs/backlog-cookie-consent.md): Cookiebot cookie banner + Google Tag Manager.
 - [`../docs/backlog-old-domain-redirect.md`](../docs/backlog-old-domain-redirect.md): powerleaguegaming.com forwarded to the new domain at go-live.
 - [`../docs/hosting-architecture.md`](../docs/hosting-architecture.md) — proposed AWS production hosting (the target this app is built for).
 - [`../docs/local-setup.md`](../docs/local-setup.md) — detailed local installation guide.
@@ -29,7 +29,7 @@ The production target is AWS me-central-1 (EC2, RDS PostgreSQL, S3, CloudFront).
 | S3 media storage | `S3_BUCKET` (+ region, prefix, optional keys) | files in `media/` |
 | Media from CDN | `MEDIA_PUBLIC_URL` | served by the app |
 | CloudFront refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` | off |
-| Email (SMTP / Amazon SES) | `SMTP_HOST` (+ credentials) | printed to the console |
+| Email (Resend, or SMTP / Amazon SES) | `RESEND_API_KEY`, else `SMTP_HOST` (+ credentials); `EMAIL_FROM_ADDRESS`, `FORMS_NOTIFY_TO` | printed to the console (`[form email]` line per form send) |
 
 Health check for monitoring: `GET /next/health`.
 
@@ -185,12 +185,11 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 ## Not done yet
 
 - Legal wording (placeholder outline until counsel supplies it).
-- Form emails and CV upload (decided 2026-12-17: every submission emailed to info@powerleaguegaming.com through Resend, CV attached; no HubSpot; today the CV field is shown but the file is not sent): see `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
-- Cookie banner + Google Tag Manager (decided 2026-12-17: free self-hosted banner, not CookieYes): `docs/backlog-cookie-consent.md`.
+- Form emails and CV upload: built 2026-12-18 (`lib/formEmail.ts`, `lib/cvRules.ts`, Resend adapter); real delivery waits for PLG's Resend account, `RESEND_API_KEY` and the `mail.plgacachet.com` DNS records (`docs/backlog-form-emails.md`).
+- Cookie banner + Google Tag Manager (decided 2026-12-18: Cookiebot free plan, not CookieYes): `docs/backlog-cookie-consent.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).
 - Team bios and social profile links (seeded as placeholders: no bios, platform home pages); photos for two people.
 - The G42 case study still uses library photos (key visual and gallery); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
-- Resend email adapter (`@payloadcms/email-resend`, `RESEND_API_KEY`) for Option B hosting; the SMTP adapter is ready for SES or any SMTP service.
 - Provisioning the AWS environment (adapters for S3, CloudFront and email are built and switched on by env vars).
 - Thumbnails for the block picker.
 - Enforcing the Content Security Policy (report-only until staging shows no reports).
