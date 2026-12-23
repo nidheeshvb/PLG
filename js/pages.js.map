@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../src/js/pages/pages.js"],
-  "sourcesContent": ["document.getElementById('count').textContent=document.querySelectorAll('.page').length;\nconst io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});\ndocument.querySelectorAll('.rv').forEach(el=>io.observe(el));\n"],
-  "mappings": "MAAA,SAAS,eAAe,OAAO,EAAE,YAAY,SAAS,iBAAiB,OAAO,EAAE,OAChF,IAAMA,EAAG,IAAI,qBAAqBC,GAAIA,EAAG,QAAQC,GAAG,CAAIA,EAAE,iBAAgBA,EAAE,OAAO,UAAU,IAAI,IAAI,EAAEF,EAAG,UAAUE,EAAE,MAAM,EAAE,CAAC,EAAE,CAAC,UAAU,GAAG,CAAC,EAChJ,SAAS,iBAAiB,KAAK,EAAE,QAAQC,GAAIH,EAAG,QAAQG,CAAE,CAAC",
-  "names": ["io", "es", "e", "el"]
-}
