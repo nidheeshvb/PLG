@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 18 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 24 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -150,9 +150,9 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 
 **Most likely choice: Option B** (17 December 2026, not final): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.
 
-**Email:** form emails and CMS password resets are sent through **Resend**, an email sending service used through its secure web connection (DigitalOcean limits ordinary mail sending). Its free plan covers 3,000 emails a month (100 a day), far more than the forms need. The Resend account is created with PLG's Google account (powerleaguegaming@gmail.com), so PLG owns it. Emails are signed for PLG's domain with a few DNS records, so they don't land in spam; PLG's own mailboxes are not affected.
+**Email:** form emails and CMS password resets are sent from PLG's own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft's secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG's Microsoft 365 administrator approves the website's app ("PLG Website Mailer") for that one mailbox.
 
-**Ready in the application:** uploads go to S3 once the bucket is configured; media can be served from the CDN; publishing a change clears it from the CDN automatically; email works with Amazon SES; a health-check address (`/next/health`) is available for monitoring. Each of these is switched on by configuration at deployment, with no code changes, so the hosting choices can still change.
+**Ready in the application:** uploads go to S3 once the bucket is configured; media can be served from the CDN; publishing a change clears it from the CDN automatically; email works with PLG's Microsoft 365; a health-check address (`/next/health`) is available for monitoring. Each of these is switched on by configuration at deployment, with no code changes, so the hosting choices can still change.
 
 **Images and videos:** images are delivered in several sizes in modern formats (AVIF/WebP), so each device downloads only what it needs. Background videos are optimised MP4 files on S3 delivered through CloudFront; the banner can also take a lighter video for phones, and a preview image shows instantly while the video loads.
 
@@ -167,8 +167,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 | `S3_BUCKET`, `S3_REGION` | Media storage on Amazon S3 |
 | `MEDIA_PUBLIC_URL` | CDN address for media files |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clears the CDN cache when content is published |
-| `SMTP_HOST` and related settings | Outgoing email through Amazon SES or any mail server (password resets, form emails) |
-| `RESEND_API_KEY` | Outgoing email through Resend (Option B) |
+| `GRAPH_*` (four settings) | Outgoing email through PLG's Microsoft 365 (form emails, password resets) |
 | `FORMS_NOTIFY_TO` | Address that receives the form emails (default info@powerleaguegaming.com) |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Fallback for the forms' Google reCAPTCHA keys; normally the keys are entered in the CMS (Header & footer → Spam check) |
 
@@ -198,10 +197,10 @@ Developers can run the full website and CMS on their own computer by following `
 | 9 | **Legal** (Terms & Conditions, Privacy Policy, Cookies: header, document switcher, numbered contents, sections, cookie table, questions box). `/legal` opens Terms | ✅ Complete — in review. Wording by counsel still needed; cookie preferences button waits for the consent platform |
 | — | **New photos from the design team** (3 Dec): own photos for Home (banner video, sections, key numbers, case study tiles), Services (banner, categories, service photos) and seven of the eight case studies (tile, banner, five-photo gallery, photo after the impact); 40 client logos in the logo strip. Case studies gained a banner image and a "play the clip whenever on screen" option. Also taken over: the new Home card photo shape and sliders from 1188 px, new favicons; photo crops now follow the design on every banner and call to action | ✅ Done. Compared with the design at desktop, tablet and phone widths |
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
-| 10 | Go-live (Option B most likely, or AWS): hosting, database, media storage, CDN, email service (Resend), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
+| 10 | Go-live (Option B most likely, or AWS): hosting, database, media storage, CDN, email (Microsoft 365), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
 
 ### Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain
-- **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 10 MB and are never stored on the website. **Built on 18 December 2026.** Real delivery starts once PLG's Resend account and its email DNS records are set up; until then the website prints each email in its log. If an email can't be sent, the visitor is asked to try again. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
+- **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. **Built on 18 December 2026.** Live sending starts once PLG's Microsoft 365 administrator approves the website's app. If an email with a CV can't be sent, the applicant is asked to try again; other messages are always kept in the CMS. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
 - **Spam check:** Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (**Spam check**). We create the keys in PLG's Google account (free, no card). The keys are entered in the CMS (**Header & footer → Spam check**), so PLG can replace them at any time without a developer: the website uses new keys as soon as they are saved. The secret key is never shown on the website. **Built on 18 December 2026**; it starts working once the keys are entered.
 - **Cookie banner:** Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG's Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG's existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page. Planned implementation: `docs/backlog-cookie-consent.md`.
 - **Old domain:** at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working. Planned in `docs/backlog-old-domain-redirect.md`.

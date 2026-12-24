@@ -5,7 +5,7 @@ import { headers } from 'next/headers'
 import { DISCIPLINES } from '@/collections/roleOptions'
 import { verifyRecaptcha } from '@/integrations/recaptcha'
 import { checkCv, CV_ERRORS, formatFileSize } from '@/lib/cvRules'
-import { oneLine, sendFormEmail } from '@/lib/formEmail'
+import { oneLine, sendFormEmail, sendFormEmailOrLog } from '@/lib/formEmail'
 import { getPayloadClient, getRecaptchaKeys } from '@/lib/payload'
 import type { Page } from '@/payload-types'
 
@@ -119,7 +119,7 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
       overrideAccess: true,
       data: { form: 'enquiry', name, email, phone, message, page },
     })
-    await sendFormEmail({
+    await sendFormEmailOrLog({
       subject: `Website enquiry from ${name}`,
       replyTo: email,
       intro: 'New enquiry from the website',
@@ -133,7 +133,7 @@ export async function submitEnquiry(_prev: FormState, formData: FormData): Promi
     })
     return { ok: true }
   } catch (err) {
-    console.error('Enquiry could not be saved or emailed', err)
+    console.error('Enquiry could not be saved', err)
     return { ok: false, error: SEND_FAILED }
   }
 }
@@ -192,7 +192,8 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
         page,
       },
     })
-    await sendFormEmail({
+    // without a CV everything is already saved; with one, the applicant must know if it didn't go out
+    await (cv ? sendFormEmail : sendFormEmailOrLog)({
       subject: `Job application: ${role} – ${name}`,
       replyTo: email,
       intro: 'New job application from the website',
@@ -274,7 +275,7 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
         page,
       },
     })
-    await sendFormEmail({
+    await sendFormEmailOrLog({
       subject: `Contact enquiry from ${name}, ${company}`,
       replyTo: email,
       intro: 'New enquiry from the Contact page',
@@ -291,7 +292,7 @@ export async function submitContact(_prev: FormState, formData: FormData): Promi
     })
     return { ok: true, firstName: name.split(/\s+/)[0] }
   } catch (err) {
-    console.error('Contact enquiry could not be saved or emailed', err)
+    console.error('Contact enquiry could not be saved', err)
     return { ok: false, error: SEND_FAILED }
   }
 }

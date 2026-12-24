@@ -10,8 +10,8 @@ More documentation:
 - [`../docs/technical-documentation.md`](../docs/technical-documentation.md) — client-shareable technical documentation.
 - [`../docs/architecture.md`](../docs/architecture.md) — application and server architecture, with diagrams.
 - [`../docs/backlog.md`](../docs/backlog.md): index of deferred features. Their UI is built and the logic is skipped while they wait for a decision.
-- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form: attached to the application email (built 2026-12-18; waits for the Resend account).
-- [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through Resend (built 2026-12-18; waits for the Resend account, key and DNS records).
+- [`../docs/backlog-cv-upload.md`](../docs/backlog-cv-upload.md): CV upload for the Join Us form: attached to the application email (built 2026-12-18).
+- [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through PLG's Microsoft 365 (Microsoft Graph; waits for PLG's admin approval and a client secret).
 - [`../docs/backlog-cookie-consent.md`](../docs/backlog-cookie-consent.md): Cookiebot cookie banner + Google Tag Manager.
 - [`../docs/backlog-old-domain-redirect.md`](../docs/backlog-old-domain-redirect.md): powerleaguegaming.com forwarded to the new domain at go-live.
 - [`../docs/hosting-architecture.md`](../docs/hosting-architecture.md) — proposed AWS production hosting (the target this app is built for).
@@ -29,7 +29,7 @@ The production target is AWS me-central-1 (EC2, RDS PostgreSQL, S3, CloudFront).
 | S3 media storage | `S3_BUCKET` (+ region, prefix, optional keys) | files in `media/` |
 | Media from CDN | `MEDIA_PUBLIC_URL` | served by the app |
 | CloudFront refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` | off |
-| Email (Resend, or SMTP / Amazon SES) | `RESEND_API_KEY`, else `SMTP_HOST` (+ credentials); `EMAIL_FROM_ADDRESS`, `FORMS_NOTIFY_TO` | printed to the console (`[form email]` line per form send) |
+| Email (Microsoft Graph, PLG's Microsoft 365) | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_MAILBOX`; `FORMS_NOTIFY_TO` | printed to the console (`[form email]` line per form send) |
 | Spam check on forms (Google reCAPTCHA v2 Invisible) | Keys in the CMS: **Header & footer → Spam check** (fallback: `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY`); per form: the Form section's **Spam check** switch; the browser gets the site key from `GET /next/recaptcha` (never cached) | off (Google's test keys in `.env.example` for trying it) |
 
 Health check for monitoring: `GET /next/health`.
@@ -38,7 +38,7 @@ Site settings that are not integrations (`src/lib/siteEnv.ts`, both fixed into t
 
 | Setting | What it does |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Public address: canonical links, sitemap, robots.txt, share images, and the CMS CSRF/CORS list. In production the app stops at start-up if it is missing, or if it is localhost while S3/CloudFront/SMTP is on |
+| `NEXT_PUBLIC_SITE_URL` | Public address: canonical links, sitemap, robots.txt, share images, and the CMS CSRF/CORS list. In production the app stops at start-up if it is missing, or if it is localhost while S3/CloudFront/email is on |
 | `SITE_INDEXING=off` | Staging/test sites: robots.txt `Disallow: /`, noindex on every page, `X-Robots-Tag` header, empty sitemap |
 
 ## Security
@@ -187,7 +187,7 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 
 - Legal wording (placeholder outline until counsel supplies it).
 - reCAPTCHA: built 2026-12-18 (`integrations/recaptcha.ts`); PLG's v2 Invisible keys for plgacachet.com go in Header & footer → Spam check.
-- Form emails and CV upload: built 2026-12-18 (`lib/formEmail.ts`, `lib/cvRules.ts`, Resend adapter); real delivery waits for PLG's Resend account, `RESEND_API_KEY` and the `mail.plgacachet.com` DNS records (`docs/backlog-form-emails.md`).
+- Form emails and CV upload: built 2026-12-18 (`lib/formEmail.ts`, `lib/cvRules.ts`; sent through Microsoft Graph since 2026-12-24); live sending waits for PLG's Microsoft 365 admin approval and `GRAPH_CLIENT_SECRET` (`docs/backlog-form-emails.md`).
 - Cookie banner + Google Tag Manager (decided 2026-12-18: Cookiebot free plan, not CookieYes): `docs/backlog-cookie-consent.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).
 - Team bios and social profile links (seeded as placeholders: no bios, platform home pages); photos for two people.

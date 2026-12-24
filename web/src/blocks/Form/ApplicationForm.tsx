@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { submitApplication, type FormState } from '@/app/(frontend)/actions'
 import { DISCIPLINES } from '@/collections/roleOptions'
 import { Button } from '@/components/ui/Button/Button'
-import { checkCv } from '@/lib/cvRules'
+import { checkCv, formatFileSize } from '@/lib/cvRules'
 
 import styles from './Application.module.css'
 import { APPLY_ROLE_EVENT, type ApplyRoleDetail } from './applyEvent'
@@ -32,7 +32,7 @@ const disciplineOptions = [
 
 /**
  * Join Us "Send us your profile" form. "Start a new profile" remounts the inner form for a clean state.
- * The CV (PDF/Word, up to 10 MB: lib/cvRules.ts) is checked here and again on the server, then attached to
+ * The CV (PDF/Word, up to 3 MB: lib/cvRules.ts) is checked here and again on the server, then attached to
  * the application email; the website never stores it (docs/backlog-cv-upload.md).
  */
 export function ApplicationForm(props: Props) {
@@ -189,7 +189,7 @@ function ApplicationFormInner({ roles, submitLabel, successMessage, note, spamCh
           </span>
           <span className={styles.fileT}>
             {cv ? cv.name : 'Upload your CV'}
-            <small>{cv ? `${(cv.size / 1048576).toFixed(1)} MB · choose again to replace` : 'PDF or Word, up to 10 MB'}</small>
+            <small>{cv ? `${formatFileSize(cv.size)} · choose again to replace` : 'PDF or Word, up to 3 MB'}</small>
           </span>
         </div>
         {errors.cv && <span id="f-cv-err" className={styles.err}>{errors.cv}</span>}

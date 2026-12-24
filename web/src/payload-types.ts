@@ -3160,7 +3160,7 @@ export interface SiteSetting {
      */
     siteKey?: string | null;
     /**
-     * The private key. Kept on the server only: it is never sent to the website’s pages. Checked with Google when you save.
+     * The private key. Kept on the server only: it is never sent to the website’s pages. After saving, send a test message: a wrong key only shows up then.
      */
     secretKey?: string | null;
   };

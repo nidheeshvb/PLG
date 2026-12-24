@@ -50,8 +50,8 @@ const nextConfig: NextConfig = {
   // don't advertise the stack (withPayload also skips its own X-Powered-By when this is false)
   poweredByHeader: false,
   experimental: {
-    // Form posts may carry a CV of up to 10 MB (lib/cvRules.ts); Next's default limit is 1 MB
-    serverActions: { bodySizeLimit: '11mb' },
+    // Form posts may carry a CV of up to 3 MB (lib/cvRules.ts); Next's default limit is 1 MB
+    serverActions: { bodySizeLimit: '5mb' },
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]

@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { emailServiceOn } from '@/integrations/email'
-import { siteUrl } from '@/lib/siteEnv'
+import { isLiveSite, siteUrl } from '@/lib/siteEnv'
 
 import { getPayloadClient } from './payload'
 
@@ -66,18 +66,20 @@ ${from ? `<p style="color:#666;margin:16px 0 0;">Sent from: <a href="${escapeHtm
   return { subject: oneLine(email.subject), text, html }
 }
 
-/** Sends the email. Throws if the email service refuses it. */
+/** Sends the email. Throws if the email service refuses it, or if the live site has none. */
 export async function sendFormEmail(email: FormEmail) {
   const { subject, text, html } = buildFormEmail(email)
   const to = formsNotifyTo()
   const attachments = email.attachments?.map((a) => ({
     filename: a.filename,
-    // base64 string: Resend's API takes it as is; nodemailer needs the encoding named
+    // Microsoft Graph takes base64
     content: a.content.toString('base64'),
     encoding: 'base64' as const,
   }))
 
   if (!emailServiceOn()) {
+    // Printing the email isn't sending it: on the live site that would lose a CV without anyone knowing
+    if (isLiveSite) throw new Error('Email is off: a GRAPH_* setting is missing')
     // Local development: Payload prints the email itself; this line shows what would be attached.
     const files = email.attachments?.map((a) => `${a.filename} (${a.content.length} bytes)`).join(', ')
     console.info(`[form email] to ${to} · reply-to ${email.replyTo} · "${subject}"${files ? ` · attached: ${files}` : ''}`)
@@ -85,4 +87,16 @@ export async function sendFormEmail(email: FormEmail) {
 
   const payload = await getPayloadClient()
   await payload.sendEmail({ to, replyTo: email.replyTo, subject, text, html, attachments })
+}
+
+/**
+ * For a submission that is already complete in Form messages: a failed email is only logged. An error
+ * would make the visitor send again and leave a second message. Not for a CV, which exists only in the email.
+ */
+export async function sendFormEmailOrLog(email: FormEmail) {
+  try {
+    await sendFormEmail(email)
+  } catch (err) {
+    console.error(`[form email] not sent, but the message is in Form messages: "${oneLine(email.subject)}"`, err)
+  }
 }

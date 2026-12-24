@@ -2,7 +2,7 @@
 
 How to get the PLG Acachet website (Next.js + Payload CMS) running on your own computer, from a fresh machine to a working site and CMS.
 
-_Last updated: 18 December 2026 (form emails: Resend; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
+_Last updated: 24 December 2026 (form emails: Microsoft Graph; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
 
 **Time needed:** about 15–20 minutes (most of it is downloading packages).
 **Result:** the website at <http://localhost:3000> and the CMS at <http://localhost:3000/admin>, filled with the Home page content.
@@ -229,13 +229,13 @@ npm run dev
 
 ## 11. Optional: test the production integrations locally
 
-The production setup (see `docs/hosting-architecture.md`) uses Amazon S3, CloudFront and SES. Each switches on when its settings are filled in `.env`:
+The production setup (see `docs/hosting-architecture.md`) uses Amazon S3, CloudFront and Microsoft Graph for email. Each switches on when its settings are filled in `.env`:
 
 | To test | Set |
 |---|---|
 | S3 media storage | `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (a test bucket and an IAM user with access to it). For an S3-compatible local server such as MinIO also set `S3_ENDPOINT` |
 | Media from a CDN | `MEDIA_PUBLIC_URL` (restart `npm run dev` afterwards) |
-| Email | Resend: `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS` (an address on a domain verified in Resend), optional `FORMS_NOTIFY_TO` (who receives form emails; default info@powerleaguegaming.com: point it at your own address when testing). Or SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`. With neither, each form send prints a `[form email]` line (to, subject, attached CV) in the terminal. **`npm run start` refuses to start with an email service on and a localhost site address**, so test real sending with `npm run dev` |
+| Email | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_MAILBOX` (all four), optional `FORMS_NOTIFY_TO` (who receives form emails; default info@powerleaguegaming.com: point it at your own address when testing). Without them, each form send prints a `[form email]` line (to, subject, attached CV) in the terminal. **`npm run start` refuses to start with email on and a localhost site address**, so test real sending with `npm run dev` |
 | CDN refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` plus AWS credentials in your environment |
 | Spam check (Google reCAPTCHA v2 Invisible) | Nothing in `.env`: paste the keys in the CMS, **Header & footer → Spam check**, and save (pages refresh at once, no rebuild). To try it without PLG's keys, use Google's public test keys (in `.env.example`): every check passes and the badge says "for testing purposes only". Google's badge appears in the bottom-right corner once you click into a form. Empty both fields to switch it off again. `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` in `.env` are only a fallback for empty CMS fields. Each Form section's **Spam check** switch turns it off for that form |
 
@@ -258,6 +258,6 @@ Restart `npm run dev` after changing `.env`. Files uploaded while S3 is on live 
 | Images fail with "hostname is not configured" | `MEDIA_PUBLIC_URL` is set to a domain that isn't serving the files; leave it empty locally |
 | Everything is very slow on Windows | Move the project out of OneDrive/Dropbox and exclude it from antivirus real-time scanning |
 | `npm run build` fails with `EPERM: operation not permitted, unlink '…\.next\static\…'` | The project is inside OneDrive and it turned a build folder into a read-only cloud placeholder. Stop `npm run start`, then delete `web/.next` (PowerShell: `Remove-Item -Recurse -Force .next`; if that is refused, `attrib -R .next /S /D` first) and build again |
-| `npm run start` stops with "Missing required setting(s)" or "NEXT_PUBLIC_SITE_URL is http://localhost…" | Fill in the named setting in `.env`. The localhost error only appears when S3, CloudFront or email (Resend or SMTP) is switched on: set the real site address, or empty those settings locally |
+| `npm run start` stops with "Missing required setting(s)" or "NEXT_PUBLIC_SITE_URL is http://localhost…" | Fill in the named setting in `.env`. The localhost error only appears when S3, CloudFront or email is switched on: set the real site address, or empty those settings locally |
 | "Pulling schema" asks to confirm data loss | A field was removed or renamed in the code. For local data you don't need, answer yes; otherwise answer no and ask the team |
 | `npm run dev` hangs on the first request after pulling (no error) | The schema sync is waiting for an answer to a "created or renamed?" question in the `npm run dev` terminal. Look at that terminal and pick the first option (create) unless you know a field was renamed. Usually caused by a field renamed in the code after your local database already had the old name |

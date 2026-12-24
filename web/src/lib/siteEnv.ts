@@ -22,6 +22,9 @@ const isLocalHost = (url: string) => {
   }
 }
 
+/** The public website: a production build on a real address (not a local test of one). */
+export const isLiveSite = process.env.NODE_ENV === 'production' && !isLocalHost(siteUrl)
+
 /**
  * Stops a production server, build or script early with a clear message when a
  * required setting is missing, instead of failing later (or silently using localhost
@@ -35,10 +38,12 @@ export function checkProductionEnv() {
   }
   // A deployed site (any hosting integration switched on) must not point at localhost.
   // Local production builds (npm run build + start on this machine) are still allowed.
-  const emailOn = Boolean(process.env.RESEND_API_KEY || process.env.SMTP_HOST)
+  const emailOn = Boolean(
+    process.env.GRAPH_TENANT_ID && process.env.GRAPH_CLIENT_ID && process.env.GRAPH_CLIENT_SECRET && process.env.GRAPH_MAILBOX,
+  )
   const deployed = Boolean(process.env.S3_BUCKET || process.env.CLOUDFRONT_DISTRIBUTION_ID || emailOn)
-  if (emailOn && !process.env.EMAIL_FROM_ADDRESS) {
-    console.warn('[settings] EMAIL_FROM_ADDRESS is not set: emails go out from no-reply@example.com and will be refused.')
+  if (isLiveSite && !emailOn) {
+    console.error('[settings] Email is off (a GRAPH_* setting is missing): form messages are only kept in the CMS, and applications with a CV are refused.')
   }
   if (isLocalHost(siteUrl)) {
     const message = `NEXT_PUBLIC_SITE_URL is ${siteUrl}: canonical links, sitemap, robots.txt and share images will point at this machine.`

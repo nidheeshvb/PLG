@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 18 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 24 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -43,7 +43,7 @@ The website and the CMS are **one application** (Next.js with Payload CMS embedd
 | Live preview | `@payloadcms/live-preview-react` + Next.js draft mode | |
 | Media storage | `@payloadcms/storage-s3` (Amazon S3), local disk when not configured | 3.94 |
 | CDN refresh | `@aws-sdk/client-cloudfront` (invalidation on publish) | |
-| Email | `@payloadcms/email-nodemailer` (SMTP, e.g. Amazon SES) | 3.94 |
+| Email | Microsoft Graph `sendMail` (own adapter, no package) | v1.0 |
 
 ## A3. Layered structure
 
@@ -210,10 +210,10 @@ sequenceDiagram
   participant F as Form (browser)
   participant SA as Server action submitEnquiry / submitContact / submitApplication
   participant DB as PostgreSQL
-  participant M as Email service (Resend)
+  participant M as Microsoft Graph (PLG's Microsoft 365)
   participant G as Google reCAPTCHA
   V->>F: fill in + submit
-  F->>F: check name, email (application: discipline, CV type and 10 MB)
+  F->>F: check name, email (application: discipline, CV type and 3 MB)
   F->>G: reCAPTCHA (invisible): token, rarely a picture puzzle
   F->>SA: POST form data + token (application: CV file)
   SA->>SA: honeypot check, validate again, trim lengths
@@ -222,7 +222,7 @@ sequenceDiagram
   SA->>DB: application only: look up the posted role, keep it only if open
   SA->>DB: create Form message (server-only permission; CV file name and size only)
   SA->>M: email to FORMS_NOTIFY_TO (info@), Reply-To = visitor, CV attached
-  SA-->>F: ok / field errors / "Sorry, something went wrong" if the email failed
+  SA-->>F: ok / field errors / "Sorry, something went wrong" if an email with a CV failed
   F-->>V: "Sent" + thank-you message (or the error, with the form kept)
 ```
 
@@ -230,7 +230,7 @@ sequenceDiagram
 
 On Join Us, "Apply for this role" in the Open roles section sends a browser event that the application form listens for; it selects that role and its discipline and the link scrolls to the form.
 
-**Every submission is emailed to info@powerleaguegaming.com, with the CV attached to job applications; no HubSpot integration** (decided 17 Dec 2026, replacing the HubSpot decision of 8 Dec; built 18 Dec 2026: `lib/formEmail.ts`, `lib/cvRules.ts`; backlog items 1–2 until a real email arrives). After saving the Form message, the same server actions send the email through the email integration (Resend's HTTPS API on Option B), with Reply-To set to the visitor. The CV (PDF/Word, up to 10 MB, checked in the browser and again on the server, including its real content) is read in memory and attached, never written to our server, the database, the media bucket or the CDN; the Form message keeps only its name and size (**CV file**). If the email fails, the visitor sees an error and can send again (the Form message is already saved, so a retry may leave a second copy); the site never thanks the visitor for a message that wasn't emailed. Server action uploads are allowed up to 11 MB (`serverActions.bodySizeLimit`). Without an email service (local) each send prints a `[form email]` line.
+**Every submission is emailed to info@powerleaguegaming.com, with the CV attached to job applications; no HubSpot integration** (decided 17 Dec 2026, replacing the HubSpot decision of 8 Dec; built 18 Dec 2026: `lib/formEmail.ts`, `lib/cvRules.ts`; backlog items 1–2 until a real email arrives). After saving the Form message, the same server actions send the email through the email integration (Microsoft Graph, from PLG's own mailbox), with Reply-To set to the visitor. The CV (PDF/Word, up to 3 MB, checked in the browser and again on the server, including its real content) is read in memory and attached, never written to our server, the database, the media bucket or the CDN; the Form message keeps only its name and size (**CV file**). If the email fails and a CV was attached, the applicant sees an error and can send again (a retry may leave a second Form message), because the CV exists only in the email. Without a CV the visitor sees success: the message is in Form messages, and the failure is logged. A live site with no email service counts as a failed email. Server action uploads are allowed up to 5 MB (`serverActions.bodySizeLimit`). Without an email service (local) each send prints a `[form email]` line.
 
 ## A9. Rendering model
 
@@ -304,7 +304,7 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
   - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
   - an App Platform spec with the health check `/next/health`;
   - check that 1 GB of memory is enough and that sharp works on the platform;
-  - the email provider: **Resend through its HTTPS API** (`@payloadcms/email-resend`, `RESEND_API_KEY`), decided 17 Dec 2026, because DigitalOcean restricts outgoing SMTP; its DNS records (DKIM, `send.` MX/TXT, DMARC) go on the sending domain (we have GoDaddy DNS access; after the nameserver move they live in Cloudflare);
+  - email: Microsoft Graph over HTTPS from PLG's Microsoft 365 mailbox (`GRAPH_*` settings), decided 24 Dec 2026; no DNS records needed;
   - powerleaguegaming.com added to Cloudflare too, with redirect rules forwarding it page by page to the new domain (decided 17 Dec 2026, `docs/backlog-old-domain-redirect.md`), keeping its mail records.
 - **Storage measured on 22 November 2026:**
   - media is 6.8 MB (41 files; the Home video is 4.5 MB of it);
@@ -322,7 +322,7 @@ The application is a **long-running Node.js server** (not a static export): the 
 | Media storage | Amazon S3 bucket (application uses it when `S3_BUCKET` is set) |
 | CDN | Amazon CloudFront in front of the site and the media bucket |
 | TLS | AWS Certificate Manager certificate on the client's domain |
-| Email | An email sending service for form emails to info@powerleaguegaming.com and CMS password resets: Resend (HTTPS API) on Option B, decided 17 Dec 2026; Amazon SES or any SMTP service also works |
+| Email | Form emails to info@powerleaguegaming.com and CMS password resets, sent from PLG's Microsoft 365 through Microsoft Graph (HTTPS), decided 24 Dec 2026 |
 
 ## B2. Environments
 
@@ -345,7 +345,7 @@ flowchart LR
   EC2 --> RDS[(RDS for PostgreSQL)]
   EC2 -->|uploads| S3
   EC2 -->|"invalidate on publish"| CF
-  EC2 -. optional .-> SES[Amazon SES]
+  EC2 -. email .-> GRAPH[Microsoft Graph]
   EC2 -. logs & metrics .-> CW[CloudWatch]
 ```
 
@@ -405,7 +405,7 @@ When an editor publishes, the application clears the changed page from both Next
 - EC2 accepts web traffic only from CloudFront (CloudFront managed prefix list in the security group); SSH via AWS Systems Manager Session Manager instead of an open port.
 - RDS private, TLS; S3 private with Origin Access Control.
 - EC2 IAM role with least privilege: `s3:GetObject/PutObject/DeleteObject/ListBucket` on the media bucket, `cloudfront:CreateInvalidation` on the distribution, CloudWatch logs.
-- Secrets (`PAYLOAD_SECRET`, `DATABASE_URL`, `PREVIEW_SECRET`, SMTP) in AWS Secrets Manager or SSM Parameter Store, loaded into the process environment.
+- Secrets (`PAYLOAD_SECRET`, `DATABASE_URL`, `PREVIEW_SECRET`, `GRAPH_CLIENT_SECRET`) in AWS Secrets Manager or SSM Parameter Store, loaded into the process environment.
 - Optional AWS WAF managed rules (bot control, common attacks, rate limiting on `/admin` and `/api`).
 - Staging: build with `SITE_INDEXING=off` so it stays out of search engines (or put it behind a password / IP allow-list).
 
@@ -434,11 +434,11 @@ Integrations switch on when their variables are set, so the same code runs local
 | `S3_ENDPOINT` | Only for S3-compatible services other than AWS | — |
 | `MEDIA_PUBLIC_URL` | Media URLs point at the CDN instead of the app | `https://media.<domain>` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clear CDN cache on publish | distribution ID |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM_ADDRESS`, `EMAIL_FROM_NAME` | Outgoing email (unset = printed to console) | SES SMTP endpoint in me-central-1 |
+| `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_MAILBOX` | Outgoing email through PLG's Microsoft 365 (any one unset = printed to console) | Entra app "PLG Website Mailer"; mailbox `info@powerleaguegaming.com` |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Fallback for the forms' Google reCAPTCHA keys, used only when both CMS fields (Header & footer → Spam check) are empty | Usually unset: PLG's keys go in the CMS |
-| `RESEND_API_KEY`, `FORMS_NOTIFY_TO` | Resend HTTPS API for outgoing email (Option B; takes priority over `SMTP_HOST`); address that receives form emails (default info@powerleaguegaming.com) | Resend key; `info@powerleaguegaming.com`. `EMAIL_FROM_ADDRESS` = `website@mail.plgacachet.com`, `EMAIL_FROM_NAME` = `PLG Acachet Website` |
+| `FORMS_NOTIFY_TO` | Address that receives form emails (default info@powerleaguegaming.com) | `info@powerleaguegaming.com` |
 
-Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (Resend / SMTP), `recaptcha.ts` (Google reCAPTCHA).
+Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (Microsoft Graph), `recaptcha.ts` (Google reCAPTCHA).
 
 ## B10. Deployment on EC2 (outline)
 
@@ -466,7 +466,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Section menu on About sub-pages | Copies the main menu's About sub-links (one place to edit) | Decided (step 3) |
 | Team members | A shared collection (not fields inside the page), so people are edited once and the org chart / filter are derived from each person's group and position | Decided (step 4) |
 | Open roles | A shared collection with a "show on the website" switch, read by the Open roles section and the application form | Decided (step 5) |
-| CV upload | The CV (PDF/Word up to 10 MB, sized to fit email limits) is attached to the application email to info@powerleaguegaming.com; no CV storage on our hosting | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 with the form emails |
+| CV upload | The CV (PDF/Word up to 3 MB, the limit for emails sent through Microsoft Graph) is attached to the application email to info@powerleaguegaming.com; no CV storage on our hosting | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 with the form emails |
 | Cloud & region | AWS, Middle East (UAE) `me-central-1` | **Proposed, development proceeds on it** |
 | Server | EC2 running Next.js + Payload | Proposed |
 | Database service | RDS for PostgreSQL | Proposed |
@@ -475,7 +475,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Video | Plain MP4 on S3/CloudFront, optional lighter mobile video; no streaming service at launch | Proposed; code ready |
 | Firewall | AWS WAF | Optional |
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
-| Email | Resend HTTPS API (Option B, `RESEND_API_KEY`); Amazon SES SMTP on AWS (`SMTP_HOST`) | Decided 17–18 Dec 2026 (Resend); built 18 Dec 2026; waits for PLG's Resend account, key and the `mail.plgacachet.com` DNS records |
+| Email | Microsoft Graph from PLG's Microsoft 365 mailbox (Entra app "PLG Website Mailer") | Decided and built 24 Dec 2026; waits for PLG's admin approval and a client secret |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B most likely** (17 Dec 2026, not final; Option B replaced on 22 Nov 2026) |
 | Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 |

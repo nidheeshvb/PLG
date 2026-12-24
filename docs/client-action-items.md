@@ -1,6 +1,6 @@
 # PLG Acachet website: what we need from you
 
-_Last updated: 18 December 2026 · For: PLG Acachet marketing team · From: the website team_
+_Last updated: 24 December 2026 · For: PLG Acachet marketing team · From: the website team_
 
 All pages of the new website are built, as in the approved design. A few parts are on the site but don't do their final job yet, because we need your answer or access to one of your accounts.
 
@@ -42,7 +42,7 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 **Decided:** the CV is attached to the application email sent to info@powerleaguegaming.com. The website doesn't keep a copy, so the CV is kept only in that mailbox, for as long as you keep the email.
 
-**Decided:** visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 10 MB, as the form already shows. That size goes through email without problems.
+**Decided:** visitors can upload a CV as a PDF or Word file (.pdf, .doc, .docx), up to 3 MB.
 
 ### 1.5 Spam protection (every form)
 
@@ -52,9 +52,11 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 ### 1.6 Sending the emails (every form)
 
-**Decided:** the website sends the form emails through Resend, a free email sending service (up to 100 emails a day, far more than the forms need). We create the Resend account with your Google account (powerleaguegaming@gmail.com), so the account is yours.
+**Decided:** the website sends the form emails from your own Microsoft 365 account, using the mailbox info@powerleaguegaming.com. No other email service is used.
 
-The emails are sent from website@mail.plgacachet.com (shown as "PLG Acachet Website"), an address used only for sending, and arrive in info@powerleaguegaming.com as today. We add a few settings to the domain (we already have access to your domains at GoDaddy) so they don't land in spam. Your own email is not changed. Nothing is needed from you.
+The website is registered in your Microsoft 365 account as an app called "PLG Website Mailer". Before it can send emails, your Microsoft 365 administrator needs to approve it. Please ask them to allow this app (ID: a98475f2-a124-466e-9a57-d2eb9834da95) to send email from info@powerleaguegaming.com only, so the website can't send as anyone else in your company. We are happy to join a short call with them.
+
+**Your answer (done / not yet):**
 
 ---
 
