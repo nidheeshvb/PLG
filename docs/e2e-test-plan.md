@@ -377,6 +377,7 @@ Decisions needed from PLG or you before some tests can run:
 |---|---|---|---|---|
 | [E2E-13-1](#e2e-13-1) | 13.1 | ✅ Fixed 18 Nov | **Blocker** | The migrations can't build a new database: migration 3 of 10 fails, so a fresh staging/production database can't be created |
 | [E2E-1-1](#e2e-1-1) | 1.8 | Open | Low | The 404 page is empty until JavaScript runs (the server sends a blank body) |
+| [E2E-3-6](#e2e-3-6) | 3.13 | Deferred (18 Dec) | Low | Without JavaScript the forms can't be sent and say nothing; on Home the form section (and every fade-in section) stays invisible |
 | [E2E-3-1](#e2e-3-1) | 3.6 | ✅ Fixed 18 Nov | **High** | The local database uses the Windows text encoding (WIN1252): Arabic text and emoji can't be saved (forms fail; CMS content would too) |
 | [E2E-3-2](#e2e-3-2) | 3.7 | ✅ Fixed 20 Nov | Medium | Clicking Send several times quickly saves the message several times (Home, Contact) |
 | [E2E-3-3](#e2e-3-3) | 3.2 | ✅ Fixed 20 Nov | Low | Contact accepts made-up "What do you want to unlock" choices when the form is posted directly |
@@ -403,6 +404,20 @@ Decisions needed from PLG or you before some tests can run:
 | [E2E-11-3](#e2e-11-3) | 11.4 | ✅ Fixed 20 Nov | Medium | The CMS has no CORS/CSRF allow-list: Payload warns "Request origin … is not in the CORS/CSRF allowlist" |
 | [E2E-11-4](#e2e-11-4) | 11.8 | ✅ Fixed 20 Nov | Low | Button links and rich-text links accept `javascript:` addresses (React neutralises them on the page) |
 | [E2E-11-5](#e2e-11-5) | 11.11 | ✅ Fixed 20 Nov | Low | `/api/pages?depth=999` answers 500 instead of a clear 400 |
+
+<a id="e2e-3-6"></a>
+### E2E-3-6: forms without JavaScript
+
+- **Status**: Deferred (user, 18 Dec 2026: an extra, not needed now). Found 18 Dec while checking the forms; there before the spam check.
+- **Steps**: turn JavaScript off, open Home, Contact or Join Us, fill in a form and press Send.
+- **Actual**:
+  - Nothing happens and no message shows: the form's `action` is React's `javascript:throw new Error('React form unexpectedly submitted.')`, because the send goes through the client wrapper `useLockedActionState` (`blocks/Form/formHelpers.tsx`: double-click lock + spam check token), and React only gives a form a real address when it gets the server action itself.
+  - On Home, every `[data-reveal]` stays hidden until JavaScript adds `.in` (`base.css`, Home only), so the form section and the other fade-in sections never appear. Inner pages are fine (their hiding class `.pre` is added by JavaScript).
+- **Proposed fix (previewed to the user 18 Dec, not built)**:
+  1. A `<noscript>` notice in each form, full width above the Send row, a thin rounded box in the form's own grey 14px text (darker on Home's photo): "JavaScript is turned off in your browser, so this form can't be sent. Please turn it on and reload the page, or email us at info@powerleaguegaming.com." (email as a link).
+  2. Home: `@media (scripting: none)` shows `[data-reveal]` content at once; visitors with JavaScript keep the prototype's animation.
+  - Making the forms really send without JavaScript isn't worth it: the spam check needs JavaScript, so with keys set the server would refuse those sends anyway.
+- **Retest**: JavaScript off on Home, Contact, Join Us → notice visible, Home sections visible; JavaScript on → layout identical to the prototype (sections and form sizes at 1440/1000/375).
 
 <a id="e2e-1-1"></a>
 ### E2E-1-1: 404 page is blank without JavaScript
