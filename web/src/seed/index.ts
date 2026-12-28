@@ -14,8 +14,9 @@ import type { Page } from '../payload-types'
 import { docBody, paragraphs, richParagraph } from './lexical'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-/** The prototype's asset folder (repo root /assets). */
+/** The prototype's asset folder (repo root /assets): photos and logos in images/, films in video/. */
 const ASSETS = path.resolve(dirname, '../../../assets')
+const assetPath = (file: string) => path.join(ASSETS, file.endsWith('.mp4') ? 'video' : 'images', file)
 const context = { disableRevalidate: true }
 
 /** `as`: store a copy under another file name (e.g. the same photo with its own focal point for one page). */
@@ -40,13 +41,13 @@ async function upsertMedia(payload: Payload, { file, alt = '', focalX, focalY, a
     ...(as
       ? {
           file: {
-            data: fs.readFileSync(path.join(ASSETS, file)),
+            data: fs.readFileSync(assetPath(file)),
             mimetype: file.endsWith('.webp') ? 'image/webp' : 'image/jpeg',
             name: as,
-            size: fs.statSync(path.join(ASSETS, file)).size,
+            size: fs.statSync(assetPath(file)).size,
           },
         }
-      : { filePath: path.join(ASSETS, file) }),
+      : { filePath: assetPath(file) }),
     context,
   })
   payload.logger.info(`  media: ${as ?? file}`)
@@ -176,7 +177,36 @@ async function seed() {
   // [square brackets] = still to be confirmed by PLG (shown highlighted)
   const cm = {
     servicesHero: await upsertMedia(payload, { file: 'services-hero.webp' }),
-    g42: await upsertMedia(payload, { file: 'bridge.webp', as: 'bridge-g42.webp', alt: 'Phygital sports programme', focalX: 50, focalY: 35 }),
+  }
+  // About's own photos, and the "More about us" tile photos shared by About, Our Story, The Team and Join Us
+  const ap = {
+    hero: await upsertMedia(payload, { file: 'about-hero-court.webp' }),
+    relationships: await upsertMedia(payload, {
+      file: 'about-relationships-handshake.webp',
+      alt: 'Two people shaking hands, one in a suit and one in a kandura',
+    }),
+    delivery: await upsertMedia(payload, {
+      file: 'about-proof-arena.webp',
+      alt: 'Packed crowd watching a phygital drone race in a neon-lit arena',
+    }),
+    proof: await upsertMedia(payload, {
+      file: 'about-delivery-desk.webp',
+      alt: 'Editor at a production desk with live event footage and analytics on screen',
+    }),
+    // the Home photo with its own crop
+    mujtamae: await upsertMedia(payload, {
+      file: 'home-mujtamae.webp',
+      as: 'home-mujtamae-about.webp',
+      alt: 'Esports cyclist racing on a smart trainer',
+      focalX: 70,
+      focalY: 30,
+    }),
+    uae: await upsertMedia(payload, { file: 'about-uae.webp' }),
+  }
+  const tile = {
+    story: await upsertMedia(payload, { file: 'about-our-story.webp' }),
+    team: await upsertMedia(payload, { file: 'about-the-team.webp' }),
+    join: await upsertMedia(payload, { file: 'about-join-us.webp' }),
   }
   // each case study's own photos (assets/case-*): banner, five gallery shots (in the prototype's order) and the still.
   // [x, y] = the prototype's object-position, kept as the photo's focal point (Payload treats 0 as unset: use 0.1)
@@ -187,6 +217,11 @@ async function seed() {
     for (const shot of order) ids.push(await photo(`case-${prefix}-${shot}.webp`, alt, focal[shot]))
     return ids
   }
+  // a case study's own film (it also plays on the tile) and the film's cover picture
+  const filmOf = async (prefix: string, alt: string) => ({
+    video: await upsertMedia(payload, { file: `case-${prefix}-film.mp4`, alt }),
+    filmPoster: await photo(`case-${prefix}-film-poster.webp`, alt),
+  })
   const own = {
     uci: {
       image: await photo('uci-thumb-poster.webp', 'UCI Cycling Esports World Championships'),
@@ -195,10 +230,12 @@ async function seed() {
       gallery: await galleryOf('uci', ['g1', 'g2', 'wide', 'g3', 'g4'], 'UCI Cycling Esports World Championships'),
     },
     cod: {
+      ...(await filmOf('cod', 'Call of Duty')),
       heroImage: await photo('case-cod-hero.webp', 'Call of Duty', [50, 60]),
       gallery: await galleryOf('cod', ['g2', 'g3', 'wide', 'g1', 'g4'], 'Call of Duty'),
     },
     ea: {
+      ...(await filmOf('ea', 'EA Sports FIFA World Cup launch')),
       image: await photo('case-ea-card.webp', 'EA Sports FIFA World Cup launch', [50, 30]),
       heroImage: await photo('case-ea-hero.webp', 'EA Sports FIFA World Cup launch', [50, 40]),
       gallery: await galleryOf('ea', ['g4', 'g2', 'wide', 'g1', 'g3'], 'EA Sports FIFA World Cup launch', { g3: [38, 50] }),
@@ -211,13 +248,23 @@ async function seed() {
       gallery: await galleryOf('gotf', ['g1', 'g2', 'wide', 'g3', 'g4'], 'Games of the Future 2025'),
       still: await photo('case-gotf-still.webp', 'Games of the Future 2025'),
     },
+    // rendered placeholders until PLG supplies real photos (docs/backlog-g42-visuals.md)
+    g42: {
+      image: await photo('case-g42-card.webp', 'G42 phygital sports programme', [50, 40]),
+      heroImage: await photo('case-g42-hero.webp', 'G42 phygital sports programme', [50, 45]),
+      gallery: await galleryOf('g42', ['g1', 'g2', 'wide', 'g3', 'g4'], 'G42 phygital sports programme'),
+      still: await photo('case-g42-still.webp', 'G42 phygital sports programme'),
+      filmPoster: await photo('case-g42-poster.webp', 'G42 phygital sports programme'),
+    },
     kfc: {
+      ...(await filmOf('kfc', 'KFC gaming platform')),
       image: await photo('case-kfc-card.webp', 'KFC gaming platform'),
       heroImage: await photo('case-kfc-hero.webp', 'KFC gaming platform', [62, 50]),
       gallery: await galleryOf('kfc', ['g2', 'g1', 'wide', 'g3', 'g4'], 'KFC gaming platform', { wide: [0.1, 50] }),
       still: await photo('case-kfc-still.webp', 'KFC gaming platform'),
     },
     pizzaHut: {
+      ...(await filmOf('pizzahut', 'Pizza Hut Gaming')),
       image: await photo('case-pizzahut-card.webp', 'Pizza Hut Gaming'),
       heroImage: await photo('case-pizzahut-hero.webp', 'Pizza Hut Gaming', [78, 50]),
       gallery: await galleryOf('pizzahut', ['g1', 'g2', 'wide', 'g3', 'g4'], 'Pizza Hut Gaming'),
@@ -243,6 +290,8 @@ async function seed() {
     services: string[]
     image: number
     video?: number
+    /** the film's cover picture, or the picture shown when there is no film */
+    filmPoster?: number
     autoplayClip?: boolean
     heroImage?: number
     /** the case's own five photos; without them, four library shots follow the key visual */
@@ -344,8 +393,7 @@ async function seed() {
       summary: 'A corporate phygital sports programme for 500 G42 employees at 321 Sports, Abu Dhabi.',
       client: 'G42, with Modon Holdings',
       services: ['strategy', 'events'],
-      image: cm.g42,
-      keyVisualPending: true,
+      ...own.g42,
       market: 'Abu Dhabi, UAE',
       year: '[To confirm]',
       brief: ['G42 wanted a large-scale sports programme for its workforce. Working with Modon Holdings through a joint venture, we designed and delivered it, from strategy through to event day.'],
@@ -447,9 +495,10 @@ async function seed() {
       gallery: (c.gallery ?? shotsFor(k)).map((image) => ({ image })),
       still: c.still ?? stillFor(k),
       stillCaption: 'On the ground',
-      // the film is the case's own clip, or the showreel
-      film: c.video ?? m.reel,
+      // the film is the case's own clip; without one a picture takes its place
+      film: c.video ?? null,
       filmCaption: 'Programme film',
+      filmPoster: c.filmPoster ?? null,
       metaDescription: c.metaDescription,
       sortOrder: k,
     })
@@ -666,7 +715,7 @@ async function seed() {
         toPage(ourWork, 'See Our Work'),
         { label: 'Talk to Us', appearance: 'ghost', type: 'section', section: 'contact' },
       ],
-      poster: m.mujtamae,
+      poster: ap.hero,
       showBrandMark: true,
     },
     {
@@ -708,19 +757,19 @@ async function seed() {
           title: 'Relationships',
           tag: 'Network',
           text: 'An established network across UAE government, sovereign-adjacent institutions and major corporates, built over more than a decade.',
-          image: m.bridge,
+          image: ap.relationships,
         },
         {
           title: 'Delivery',
           tag: 'Production',
           text: 'Production, tournament operations and broadcast, delivered to an international standard.',
-          image: m.workUci,
+          image: ap.delivery,
         },
         {
           title: 'Proof',
           tag: 'Analytics',
           text: 'An analytics platform that measures the return on every activation we run.',
-          image: m.stat4,
+          image: ap.proof,
         },
       ].map((c) => ({ ...c, hasLink: false })),
     },
@@ -749,7 +798,8 @@ async function seed() {
       ],
       showButton: true,
       link: { label: 'Request a Sample Report', appearance: 'primary', type: 'section', section: 'contact' },
-      image: m.stat2,
+      image: ap.mujtamae,
+      imageLabel: 'Mujtamae',
       imagePosition: 'left',
       report: {
         title: 'Mujtamae · Programme view',
@@ -791,7 +841,7 @@ async function seed() {
       title: 'A market in its own right. A base for every region.',
       gradientTitle: true,
       text: 'The UAE is one of the world’s fastest-growing sports markets, with major international properties, a young and digitally engaged population, and sustained national investment in technology. It is a significant market in its own right, and a strong base from which to work across regions.',
-      image: m.bridge,
+      image: ap.uae,
       ticker: [
         'One of the fastest-growing sports markets',
         'Major international properties',
@@ -856,19 +906,19 @@ async function seed() {
         {
           title: 'Our Story',
           text: 'How we got here. Three businesses. One commercial focus.',
-          image: m.mujtamae,
+          image: tile.story,
           link: { type: 'page', page: ourStory },
         },
         {
           title: 'The Team',
           text: 'The people behind PLG Acachet’s commercial, delivery and analytics work — based in the UAE, working internationally.',
-          image: m.stat1,
+          image: tile.team,
           link: { type: 'page', page: team },
         },
         {
           title: 'Join Us',
           text: 'We look for commercial judgement and delivery discipline — people who prefer evidence to assertion.',
-          image: m.serviceCard,
+          image: tile.join,
           link: { type: 'page', page: join },
         },
       ],
@@ -953,13 +1003,13 @@ async function seed() {
         {
           title: 'The Team',
           text: 'The people behind PLG Acachet’s commercial, delivery and analytics work — based in the UAE, working internationally.',
-          image: m.stat1,
+          image: tile.team,
           link: { type: 'page', page: team },
         },
         {
           title: 'Join Us',
           text: 'We look for commercial judgement and delivery discipline — people who prefer evidence to assertion.',
-          image: m.serviceCard,
+          image: tile.join,
           link: { type: 'page', page: join },
         },
       ],
@@ -1064,13 +1114,13 @@ async function seed() {
         {
           title: 'Our Story',
           text: 'Three businesses. One commercial focus.',
-          image: m.mujtamae,
+          image: tile.story,
           link: { type: 'page', page: ourStory },
         },
         {
           title: 'Join Us',
           text: 'We look for commercial judgement and delivery discipline — people who prefer evidence to assertion.',
-          image: m.serviceCard,
+          image: tile.join,
           link: { type: 'page', page: join },
         },
       ],
@@ -1207,13 +1257,13 @@ async function seed() {
         {
           title: 'Our Story',
           text: 'Three businesses. One commercial focus.',
-          image: m.mujtamae,
+          image: tile.story,
           link: { type: 'page', page: ourStory },
         },
         {
           title: 'The Team',
           text: 'The people behind PLG Acachet’s commercial, delivery and analytics work — based in the UAE, working internationally.',
-          image: m.stat1,
+          image: tile.team,
           link: { type: 'page', page: team },
         },
       ],
@@ -1421,8 +1471,8 @@ async function seed() {
         { label: 'View Case Studies', appearance: 'primary', type: 'section', section: 'cases' },
         toPage(contact, 'Talk to Us', undefined, 'ghost'),
       ],
-      poster: m.poster,
-      video: m.reel,
+      poster: await upsertMedia(payload, { file: 'our-work-banner-poster.webp', alt: 'Games of the Future Abu Dhabi 2025' }),
+      video: await upsertMedia(payload, { file: 'our-work-banner.mp4', alt: 'Games of the Future Abu Dhabi 2025' }),
       showBrandMark: false,
     },
     {
@@ -1454,7 +1504,13 @@ async function seed() {
   const ct = {
     // the banner crops contact-bg at 70% / 50%; the call-to-action banner keeps its own crop, so a copy
     hero: await upsertMedia(payload, { file: 'contact-bg.webp', as: 'contact-bg-hero.webp', focalX: 70, focalY: 50 }),
-    office: await upsertMedia(payload, { file: 'bridge.webp', as: 'bridge-office.webp', alt: 'Dubai skyline', focalX: 50, focalY: 40 }),
+    office: await upsertMedia(payload, {
+      file: 'about-hero.webp',
+      as: 'about-hero-office.webp',
+      alt: 'Burj Khalifa above the BALLERS venue in Dubai, framed by greenery',
+      focalX: 80,
+      focalY: 50,
+    }),
   }
   const contactLayout = [
     {

@@ -26,6 +26,7 @@ export function CardLayout({
   link,
   image,
   imagePosition,
+  imageLabel,
   report,
   anchorId,
 }: MediaTextBlock) {
@@ -39,6 +40,13 @@ export function CardLayout({
             { media: '(max-width: 1100px)', vw: 100, box: 1.2 },
             { vw: 50, box: 0.9 },
           ]} />
+          {imageLabel && (
+            <p className={styles.brand}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- 11 KB fixed brand asset */}
+              <img className={styles.mark} src="/brand/plg-mark-tight.webp" alt="" width={24} height={26} />
+              {imageLabel}
+            </p>
+          )}
           {report?.title && (
             <div className={styles.report} aria-hidden="true">
               <div className={styles.top}>

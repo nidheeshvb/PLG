@@ -22,12 +22,12 @@ For the most reliable result (video autoplay, page links), serve the folder loca
 | legal.html | Legal: `#terms`, `#privacy-policy`, `#cookies` | /legal/terms, /legal/privacy-policy, /legal/cookies |
 | pages.html | Page index (not part of the live site) | — |
 
-Each page is self-contained: CSS and JS are inline; images, video, favicon and the share image are in `assets/`.
+Each page loads its own CSS (`styles/<page>.css`) and JS (`js/<page>.js`). Photos, logos and the share image are in `assets/images/`, videos in `assets/video/`, favicons in `assets/icons/`.
 Fonts load from Google Fonts (Inter).
 
 ## Optimisation pass (30 Oct 2026)
 - Standalone documents: `lang="en"`, charset and viewport, page titles in the "Page | PLG Acachet" pattern, real meta descriptions.
-- Favicon, Apple touch icon, theme colour, Open Graph / Twitter share tags (share image `assets/og-image.jpg`).
+- Favicon, Apple touch icon, theme colour, Open Graph / Twitter share tags (share image `assets/images/og-image.jpg`).
 - Banner image preloaded with high priority; images below the first screen lazy-load; all images decode asynchronously.
 - Homepage images load directly (the old script-based image loader is removed).
 - Logo resized to its display size (8 KB → 3 KB).

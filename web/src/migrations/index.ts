@@ -5,6 +5,7 @@ import * as migration_20261204_045256_footer_style_short_labels from './20261204
 import * as migration_20261218_040212_form_submissions_cv_file from './20261218_040212_form_submissions_cv_file';
 import * as migration_20261218_043249_form_spam_check from './20261218_043249_form_spam_check';
 import * as migration_20261218_062523_recaptcha_keys_in_cms from './20261218_062523_recaptcha_keys_in_cms';
+import * as migration_20261228_044736_case_film_cover_image_label from './20261228_044736_case_film_cover_image_label';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261218_062523_recaptcha_keys_in_cms.up,
     down: migration_20261218_062523_recaptcha_keys_in_cms.down,
-    name: '20261218_062523_recaptcha_keys_in_cms'
+    name: '20261218_062523_recaptcha_keys_in_cms',
+  },
+  {
+    up: migration_20261228_044736_case_film_cover_image_label.up,
+    down: migration_20261228_044736_case_film_cover_image_label.down,
+    name: '20261228_044736_case_film_cover_image_label'
   },
 ];

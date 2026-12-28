@@ -126,7 +126,7 @@ src/
 | `hero` (Banner) | `variant`: `showreel` · `page` (auto breadcrumb, orange last word, intro rich text, brand mark, `headlineSize` wrap/oneLine/fitted, `largerOnPhones` (11vw), `imageStyle` dim/bright) | Home showreel; About, Our Story, Team, Join, Services banners (`smallerOnPhones` for Services) | every inner page (`page`) |
 | `sectionNav` (Section menu) | `source`: `sections` (from sections' `anchorId` + `navLabel`, scroll-spy, note) · `menu` (main-menu sub-links of the page's group + "Back to …") | About (sections); Our Story, Team, Join (menu); Services (sections, `barStyle: sticky`: numbered, sticks, progress line, gives way to the header) | — |
 | `leadText` (Lead paragraph) | `textSize` lg/md, `highlightMode` tail/words/phrase, scroll reveal, `diagram`: `none` · `merge` · `weave` (lanes into one) · `cross` (one line across 2–4 lanes), details row (heading + text + labelled list), `heading`, `textSize` sm, `band`, `notes`, closing line + button | About overview; Our Story combination; Join "Why join"; Services approach | — |
-| `mediaText` (Text with image) | `variant`: `fade` · `card` (list, report card with bars) | Home "Who we are"; About Mujtamae | — |
+| `mediaText` (Text with image) | `variant`: `fade` · `card` (list, name on the image, report card with bars) | Home "Who we are"; About Mujtamae | — |
 | `cardCarousel` (Cards) | `cardStyle`: `service` · `pillar` (card `tag`, note in header) | Home "What we do"; About pillars | — |
 | `stackedPanels` (Stacking panels) | 1–4 panels | Home | — |
 | `statements` (Side-by-side statements) | 1–3 items, brand mark | About vision & mission | — |
@@ -134,7 +134,7 @@ src/
 | `statsCarousel` (Key numbers) | autoplay | Home | — |
 | `logoMarquee` (Logo strip) | optional label (→ slim strip, label in the corner); 96px gaps, 150s loop (130s on phones) for ~40 logos | Home; Our Work | — |
 | `caseStudyGallery` (Case study showcase) | full-width tiles, optional per-tile photo | Home | — |
-| `caseStudyGrid` (Case study grid) | sticky filter by service, numbered tiles (clip on hover, or on screen with `autoplayClip`), full case study view at `#case-<slug>` (banner = `heroImage` › clip › key visual; gallery ≤5) | Our Work | — |
+| `caseStudyGrid` (Case study grid) | sticky filter by service, numbered tiles (clip on hover, or on screen with `autoplayClip`), full case study view at `#case-<slug>` (banner = `heroImage` › clip › key visual; gallery ≤5; film with cover, or the cover as a picture) | Our Work | — |
 | `ownership` (Group structure) | facts (count-up), closing, nested levels | About ownership | — |
 | `teamDirectory` (Team directory) | intro + orange words, `members` (empty = all from `team-members`), `showOrgChart`, `showFilter`; client grid ↔ org chart, filter with counts, profile drawer (portal) | Team "Leadership" | — |
 | `groupScale` (Group chain) | statement, 1–5 chain names (first highlighted), optional text link | Team "Group scale" | — |
@@ -172,7 +172,7 @@ npm run migrate:create -- <short-name>   # commit the generated files in src/mig
 npm run migrate                          # on the target database
 ```
 
-There is one migration so far (`20261118_161446_initial`, the full schema). Test every new migration on an **empty** database before deploying:
+`20261118_161446_initial` creates the full schema; the later ones build on it (list: `CLAUDE.md` → Migrations). Test every new migration on an **empty** database before deploying:
 1. Start a second embedded PostgreSQL (UTF-8, another port).
 2. Run `DATABASE_URL=<that db> NODE_ENV=production npm run migrate`.
 3. Seed it.
@@ -192,7 +192,7 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 - Cookie banner + Google Tag Manager (decided 2026-12-18: Cookiebot free plan, not CookieYes): `docs/backlog-cookie-consent.md`.
 - Open role descriptions (the six seeded roles from the prototype have none).
 - Team bios and social profile links (seeded as placeholders: no bios, platform home pages); photos for two people.
-- The G42 case study still uses library photos (key visual and gallery); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
+- The G42 case study shows computer-made placeholder visuals until PLG supplies photos (`docs/backlog-g42-visuals.md`); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
 - Provisioning the AWS environment (adapters for S3, CloudFront and email are built and switched on by env vars).
 - Thumbnails for the block picker.
 - Enforcing the Content Security Policy (report-only until staging shows no reports).

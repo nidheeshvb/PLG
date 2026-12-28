@@ -39,7 +39,7 @@ What's in the repository:
 | Folder | What it is |
 |---|---|
 | `web/` | The application. All commands below run inside it |
-| `assets/`, `*.html` | The original HTML prototype and its images/videos. The seed step (step 7) imports media from `assets/` |
+| `assets/`, `*.html` | The original HTML prototype (its CSS and JS are in `styles/` and `js/`) and its images/videos. The seed step (step 7) imports media from `assets/` |
 | `docs/` | Documentation (this guide, architecture, hosting plan, technical documentation) |
 | `CLAUDE.md` | Developer knowledge base: conventions, decisions, known issues |
 
@@ -137,7 +137,7 @@ npm run seed
 
 This:
 - creates the admin and editor users from your `SEED_*` settings,
-- uploads the images (including `assets/team/` portraits, `assets/clients/` logos and each case study's `assets/case-*` photos) and videos from the prototype's `assets/` folder (and fills in alt text added to the seed later, unless an editor already wrote one),
+- uploads the images from the prototype's `assets/images/` folder (including `team/` portraits, `clients/` logos and each case study's `case-*` photos) and the videos from `assets/video/` (and fills in alt text added to the seed later, unless an editor already wrote one),
 - creates the 40 partner logos (and removes partners no longer in that list), the eight case studies (with their full content), the 11 team members, the 6 open roles, the **Home**, **About**, **Our Story**, **The Team**, **Join Us**, **Services**, **Our Work** and **Contact** pages and the three **Legal** documents (Terms, Privacy Policy, Cookies) with all their sections; the **Legal** page forwards to Terms. Also the company details used by the legal pages, the header/footer links (including the About sub-links in the mobile menu) and the site-wide call to action.
 
 It ends with `Done.` It's safe to run again: it updates existing records instead of duplicating them (it never changes an existing user's password).
@@ -252,7 +252,7 @@ Restart `npm run dev` after changing `.env`. Files uploaded while S3 is on live 
 | `npm run dev`: port 3000 in use | `npx next dev -p 3001` and set `NEXT_PUBLIC_SITE_URL=http://localhost:3001` |
 | `npm run db` warns "uses WIN1252, not UTF-8", or saving Arabic text or emoji fails with "Sorry, something went wrong" / `has no equivalent in encoding "WIN1252"` | Your local database predates UTF-8. Stop `npm run db` and `npm run dev`, run `npm run db:utf8` (copies everything into a new UTF-8 database and checks the row counts; the old one is kept as `web/.postgres-old-<date>`), then start both again. Delete the old folder once the site looks right |
 | `ECONNREFUSED 127.0.0.1:5433` | The database isn't running: start `npm run db` (or check your `DATABASE_URL`) |
-| Seed fails with "file not found" | Run it inside `web/` from a full clone; it reads images from the repository's `assets/` folder |
+| Seed fails with "file not found" | Run it inside `web/` from a full clone; it reads the repository's `assets/images/` and `assets/video/` folders |
 | Can't sign in to `/admin` | Use the `SEED_*` email/password from `.env`. The seed doesn't change existing passwords: to reset, delete the user in the CMS as admin, or use "Forgot password" (the reset email appears in the `npm run dev` terminal) |
 | The CMS shows a blank page or "component not found" | `npm run generate:importmap`, then restart `npm run dev` |
 | TypeScript errors about CMS fields | `npm run generate:types` |

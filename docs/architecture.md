@@ -118,7 +118,7 @@ erDiagram
 |---|---|---|
 | Pages | title, slug, parent, path (computed), forwardTo, footerStyle (standard / As About Us), layout (sections), meta (SEO) | Drafts, autosave, versions (no scheduled publish) |
 | Section (block) | blockType + its fields + Section settings (anchorId, navLabel, theme, hideSection) | Stored inside the page |
-| Case studies | title, slug, cardTitle, summary, client, services[], image, video, autoplayClip, heroImage, wide, keyVisualPending, market, year, brief, approach, results[], points[], gallery[] (≤5), still, film, captions, metaDescription, sortOrder | Tiles (Home, Our Work) and the full case study at `/our-work#case-<slug>`; `[brackets]` = to be confirmed |
+| Case studies | title, slug, cardTitle, summary, client, services[], image, video, autoplayClip, heroImage, wide, keyVisualPending, market, year, brief, approach, results[], points[], gallery[] (≤5), still, film, filmPoster, captions, metaDescription, sortOrder | Tiles (Home, Our Work) and the full case study at `/our-work#case-<slug>`; `[brackets]` = to be confirmed |
 | Partners | name, logo, height, mobileHeight, sortOrder | |
 | Team members | name, jobTitle, photo, group (management / creative / staff), department (top / commercial / delivery / operations), headOfDepartment, accountOwner, bio, linkedin, instagram, x, sortOrder | The Team page directory; org chart derived from department + head |
 | Open roles | title, team (commercial / delivery / creative / analytics), location, employmentType, summary, points[], isOpen, sortOrder | Join Us "Open roles" list and the application form's role list (only `isOpen`) |
@@ -200,7 +200,7 @@ sequenceDiagram
 
 All case study content is part of the statically built Our Work page, so opening one needs no server request.
 
-The banner of an open case study is its **Banner image** if set, else its clip, else its key visual. The gallery shows up to five photos: a full five-photo gallery on its own, a shorter one after the key visual. A tile clip plays on hover (on phones, when the tile is on screen); with **autoplayClip** it plays whenever a quarter of the tile is on screen.
+The banner of an open case study is its **Banner image** if set, else its clip, else its key visual. The gallery shows up to five photos: a full five-photo gallery on its own, a shorter one after the key visual. A tile clip plays on hover (on phones, when the tile is on screen); with **autoplayClip** it plays whenever a quarter of the tile is on screen. The film after the impact shows **filmPoster** (else the key visual) as its cover; a case study with neither film nor clip shows that picture instead.
 
 ## A8. Form submission flow
 
@@ -380,7 +380,7 @@ When an editor publishes, the application clears the changed page from both Next
 | Images | Uploaded to S3. `next/image` serves each device a resized AVIF/WebP version; those versions are cached on the server and at CloudFront |
 | Background videos | Optimised MP4 files in S3, delivered through CloudFront. The banner supports a separate lighter **mobile video** (≤900px) and shows the poster image instantly |
 | Logos (SVG) | Served as-is from S3 via CloudFront |
-| More or longer videos | Not needed at launch: the two short clips are stored with the other media (S3, or Spaces in Option B) and delivered through the CDN. If more or longer videos (e.g. full films with a player) are needed later, consider a video service such as Bunny Stream; the rest of the architecture stays the same |
+| More or longer videos | Not needed at launch: the short videos (two page banners, five case study films of 3–8 MB) are stored with the other media (S3, or Spaces in Option B) and delivered through the CDN. If more or longer videos (e.g. full films with a player) are needed later, consider a video service such as Bunny Stream; the rest of the architecture stays the same |
 
 ## B5. Data, backups and migrations
 
