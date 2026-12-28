@@ -91,6 +91,15 @@ export const MediaTextBlock: Block = {
       ],
     },
     {
+      name: 'imageLabel',
+      type: 'text',
+      label: 'Name on the image (optional)',
+      admin: {
+        condition: isCard,
+        description: 'Shown in capitals beside the PLG mark, at the top left of the image. E.g. “Mujtamae”. Leave empty to hide both.',
+      },
+    },
+    {
       name: 'report',
       type: 'group',
       label: 'Report card over the image',

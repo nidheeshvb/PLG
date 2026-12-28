@@ -118,6 +118,7 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
   const next = cases[(cases.indexOf(cases.find((x) => x.id === c.id) ?? c) + 1) % cases.length]
   const clip = videoOf(c.video)
   const film = videoOf(c.film) ?? clip
+  const filmCover = isMediaDoc(c.filmPoster) ? c.filmPoster : c.image
   const reduce = typeof window !== 'undefined' && prefersReducedMotion()
   const results = c.results ?? []
   const services = (c.services ?? []).map(serviceLabel)
@@ -289,7 +290,7 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
           </div>
         </section>
 
-        {(c.still || film) && (
+        {(c.still || film || filmCover) && (
           <div className={styles.media} aria-label="Case study media">
             {c.still && (
               <figure className={styles.mImg}>
@@ -297,7 +298,7 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
                 {c.stillCaption && <figcaption>{c.stillCaption}</figcaption>}
               </figure>
             )}
-            {film && (
+            {film ? (
               <figure className={styles.mVid}>
                 <video
                   key={c.id}
@@ -306,12 +307,25 @@ export function CaseStudyView({ cases, open, pageTitle, anchorId, nextLabel, cta
                   loop
                   playsInline
                   preload="metadata"
-                  poster={isMediaDoc(c.image) ? (c.image.url ?? undefined) : undefined}
+                  poster={isMediaDoc(filmCover) ? (filmCover.url ?? undefined) : undefined}
                 >
                   <source src={film.url ?? ''} type={film.mimeType || 'video/mp4'} />
                 </video>
                 {c.filmCaption && <figcaption>{c.filmCaption}</figcaption>}
               </figure>
+            ) : (
+              isMediaDoc(filmCover) && (
+                <figure className={styles.mVid}>
+                  {/* the key visual's focal point is meant for the tile: here it is cropped from the centre, like the prototype */}
+                  <Media
+                    resource={filmCover}
+                    fill
+                    decorative
+                    sizes="(max-width: 900px) 100vw, 55vw"
+                    style={filmCover === c.image ? { objectPosition: '50% 50%' } : undefined}
+                  />
+                </figure>
+              )
             )}
           </div>
         )}

@@ -510,6 +510,10 @@ export interface MediaTextBlock {
   imagePosition?: ('right' | 'left') | null;
   fadeImageEdge?: boolean | null;
   /**
+   * Shown in capitals beside the PLG mark, at the top left of the image. E.g. “Mujtamae”. Leave empty to hide both.
+   */
+  imageLabel?: string | null;
+  /**
    * A small illustrative dashboard card on the image. Leave the title empty to hide it.
    */
   report?: {
@@ -945,6 +949,10 @@ export interface CaseStudy {
    */
   film?: (number | null) | Media;
   filmCaption?: string | null;
+  /**
+   * Shown before the film plays. Without a film or clip, this picture takes the film’s place (no caption). Leave empty to use the key visual.
+   */
+  filmPoster?: (number | null) | Media;
   /**
    * Used as the page description while this case study is open (about 150 characters).
    */
@@ -2158,6 +2166,7 @@ export interface MediaTextBlockSelect<T extends boolean = true> {
   image?: T;
   imagePosition?: T;
   fadeImageEdge?: T;
+  imageLabel?: T;
   report?:
     | T
     | {
@@ -2869,6 +2878,7 @@ export interface CaseStudiesSelect<T extends boolean = true> {
   stillCaption?: T;
   film?: T;
   filmCaption?: T;
+  filmPoster?: T;
   metaDescription?: T;
   slug?: T;
   sortOrder?: T;

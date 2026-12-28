@@ -190,6 +190,12 @@ export const CaseStudies: CollectionConfig = {
                 { name: 'filmCaption', type: 'text', label: 'Its caption', defaultValue: 'Programme film' },
               ],
             },
+            mediaField({
+              name: 'filmPoster',
+              label: 'Film cover picture (optional)',
+              description:
+                'Shown before the film plays. Without a film or clip, this picture takes the film’s place (no caption). Leave empty to use the key visual.',
+            }),
             {
               name: 'metaDescription',
               type: 'textarea',
