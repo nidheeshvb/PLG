@@ -162,7 +162,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 | `DATABASE_URL` | PostgreSQL connection (RDS) |
 | `PAYLOAD_SECRET` | Signs CMS sign-in sessions |
 | `NEXT_PUBLIC_SITE_URL` | Public website address (share images, sitemap, live preview, CMS sign-in protection) |
-| `SITE_INDEXING` | `off` on staging: keeps the site out of search engines |
+| `SITE_INDEXING` | `off` keeps the site out of search engines: used while the live site is filled with its final content |
 | `PREVIEW_SECRET` | Protects the preview link |
 | `S3_BUCKET`, `S3_REGION` | Media storage on Amazon S3 |
 | `MEDIA_PUBLIC_URL` | CDN address for media files |

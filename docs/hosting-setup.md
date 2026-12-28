@@ -11,7 +11,7 @@ For developers. **There is no test site** (user, 28 Dec 2026): the current versi
 | Size | 2 GB, US$25/month |
 | Database | `plg_live` |
 | Spaces bucket (one US$5 subscription) | `plg-acachet-media` |
-| Search engines | allowed |
+| Search engines | blocked for now (`SITE_INDEXING=off`), until the final content is in |
 | Tracking and cookies | none until the cookie banner is built; then only after consent |
 
 **Location: Frankfurt** (`fra`, `fra1`) for everything. New Spaces buckets are switched off in Bangalore (seen in the account, 28 Dec 2026).
@@ -39,7 +39,9 @@ Costs start when a service is created, so create them only when the step before 
 8. **Check on the free `.ondigitalocean.app` address, before the domain points at it:** `/next/health`, every page, images and videos, and memory and database connections under **Insights**. Links, sign-in to `/admin` and the forms expect plgacachet.com, so check those in step 10.
 9. **DNS.** Point plgacachet.com at the app through Cloudflare. Turn off Cloudflare's own Email Address Obfuscation for the domain. **From here the site is public.**
 10. **Check on plgacachet.com, right away:** `/admin` sign-in, an image upload, a publish, one form of each kind (email arrives at info@, Reply goes to the visitor), a CMS password reset. Then delete the test entries in **Form messages**.
-11. **PLG enters the final content directly on the live site** (see the next section), then powerleaguegaming.com is forwarded ([backlog-old-domain-redirect.md](backlog-old-domain-redirect.md)).
+11. **PLG enters the final content directly on the live site** (see the next section), then:
+    1. Allow search engines: set `SITE_INDEXING` to `""` in `.do/app.yaml` **and** in the app on DigitalOcean, then release. It is fixed into the build, so a restart is not enough. Check that `/robots.txt` no longer says `Disallow: /` and that `/sitemap.xml` lists the pages.
+    2. Forward powerleaguegaming.com ([backlog-old-domain-redirect.md](backlog-old-domain-redirect.md)). Not before step 1: the old addresses would lead Google to pages it may not list.
 
 ## Placeholders the public will see
 
@@ -51,7 +53,7 @@ The current version still has placeholder content. Without a test site, it is pu
 - team social links that open the social networks' home pages, and job openings without descriptions;
 - the "Manage Cookie Preferences" button, which shows a "not connected yet" note.
 
-To keep the site out of Google while PLG fills these in, set `SITE_INDEXING` to `off` in `.do/app.yaml`; empty it and release again when the content is ready. The pages stay open to anyone with the address. Not decided: the file has it empty (search engines allowed).
+Search engines are kept out meanwhile: the site is hosted with `SITE_INDEXING=off` (user, 28 Dec 2026). The pages stay open to anyone with the address.
 
 ## Trying changes without a test site
 

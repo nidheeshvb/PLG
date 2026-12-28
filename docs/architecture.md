@@ -432,7 +432,7 @@ Integrations switch on when their variables are set, so the same code runs local
 | `CDN_PAGE_CACHE` | `off` = CDNs keep no copies of pages. **Fixed into the build** | Option B: `off`; empty with CloudFront |
 | `PAYLOAD_SECRET` | Signs CMS sessions | long random string |
 | `NEXT_PUBLIC_SITE_URL` | Public site address: canonical links, sitemap, robots.txt, share images, the CMS CSRF/CORS list. **Fixed into the build** | `https://www.<domain>` |
-| `SITE_INDEXING` | `off` keeps the site out of search engines (robots.txt, noindex, `X-Robots-Tag`). **Fixed into the build** | empty on production, `off` on staging |
+| `SITE_INDEXING` | `off` keeps the site out of search engines (robots.txt, noindex, `X-Robots-Tag`). **Fixed into the build** | `off` when the live site is first hosted (user, 28 Dec 2026); emptied once the final content is in |
 | `PREVIEW_SECRET` | Protects the preview route | long random string |
 | `S3_BUCKET`, `S3_REGION`, `S3_PREFIX` | Media storage on S3 (unset = local disk) | bucket name, `me-central-1`, `media` |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Only outside AWS (EC2 uses its IAM role) | — |
