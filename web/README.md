@@ -14,6 +14,7 @@ More documentation:
 - [`../docs/backlog-form-emails.md`](../docs/backlog-form-emails.md): form submissions emailed to info@powerleaguegaming.com through PLG's Microsoft 365 (Microsoft Graph; waits for PLG's admin approval and a client secret).
 - [`../docs/backlog-cookie-consent.md`](../docs/backlog-cookie-consent.md): Cookiebot cookie banner + Google Tag Manager.
 - [`../docs/backlog-old-domain-redirect.md`](../docs/backlog-old-domain-redirect.md): powerleaguegaming.com forwarded to the new domain at go-live.
+- [`../docs/hosting-setup.md`](../docs/hosting-setup.md) — setting up DigitalOcean (the chosen hosting), with the settings files in `../.do/`. `npm run start:hosted` = migrate, then start.
 - [`../docs/hosting-architecture.md`](../docs/hosting-architecture.md) — proposed AWS production hosting (the target this app is built for).
 - [`../docs/local-setup.md`](../docs/local-setup.md) — detailed local installation guide.
 - [`../docs/editor-guide.md`](../docs/editor-guide.md) — plain-language CMS guide for content editors.

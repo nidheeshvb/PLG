@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 24 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 27 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -148,7 +148,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 | Security (optional) | AWS WAF | Firewall against bots and common attacks |
 | Monitoring | Amazon CloudWatch | Uptime, performance and error alerts |
 
-**Most likely choice: Option B** (17 December 2026, not final): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.
+**Chosen setup: Option B** (27 December 2026): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.
 
 **Email:** form emails and CMS password resets are sent from PLG's own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft's secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG's Microsoft 365 administrator approves the website's app ("PLG Website Mailer") for that one mailbox.
 
@@ -197,7 +197,7 @@ Developers can run the full website and CMS on their own computer by following `
 | 9 | **Legal** (Terms & Conditions, Privacy Policy, Cookies: header, document switcher, numbered contents, sections, cookie table, questions box). `/legal` opens Terms | ✅ Complete — in review. Wording by counsel still needed; cookie preferences button waits for the consent platform |
 | — | **New photos from the design team** (3 Dec): own photos for Home (banner video, sections, key numbers, case study tiles), Services (banner, categories, service photos) and seven of the eight case studies (tile, banner, five-photo gallery, photo after the impact); 40 client logos in the logo strip. Case studies gained a banner image and a "play the clip whenever on screen" option. Also taken over: the new Home card photo shape and sliders from 1188 px, new favicons; photo crops now follow the design on every banner and call to action | ✅ Done. Compared with the design at desktop, tablet and phone widths |
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
-| 10 | Go-live (Option B most likely, or AWS): hosting, database, media storage, CDN, email (Microsoft 365), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
+| 10 | Go-live (Option B, DigitalOcean): hosting, database, media storage, CDN, email (Microsoft 365), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
 
 ### Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain
 - **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. **Built on 18 December 2026.** Live sending starts once PLG's Microsoft 365 administrator approves the website's app. If an email with a CV can't be sent, the applicant is asked to try again; other messages are always kept in the CMS. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.

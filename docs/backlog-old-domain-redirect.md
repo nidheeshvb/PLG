@@ -1,6 +1,6 @@
 # Backlog: forward powerleaguegaming.com to the new site (go-live)
 
-_Status: **decided, not built** (client, 2026-12-17). Done at go-live, outside the app code. Last updated: 2026-12-17._
+_Status: **decided, not built** (client, 2026-12-17). Done at go-live, outside the app code. Last updated: 2026-12-27._
 
 ## Decision
 
@@ -14,7 +14,7 @@ Replaces the 2026-11-19 decision "no old-site redirects for now".
 
 - The blog decision (questionnaire §5): move the ~76 posts, or forward each to the closest new page.
 
-## How (Option B, likely hosting)
+## How (Option B, chosen hosting)
 
 - powerleaguegaming.com's DNS is at GoDaddy (we have access). GoDaddy's own domain forwarding is limited
   (no per-page mapping), so: **add powerleaguegaming.com to Cloudflare's free plan too** (nameservers → Cloudflare;

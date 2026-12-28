@@ -1,6 +1,6 @@
 # PLG Acachet Website — Architecture
 
-_Last updated: 24 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
+_Last updated: 28 December 2026 · Covers Phase 1, steps 1–9 (foundation and every page: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal) and the proposed AWS production setup_
 
 This document describes **how the application is built** (Part A) and **how it is hosted** (Part B).
 It contains no secrets and can be shared with the client. Diagrams use Mermaid (they render on GitHub, GitLab and most Markdown viewers).
@@ -286,7 +286,7 @@ flowchart LR
 
 The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-architecture.md`](hosting-architecture.md) (prepared 12 November 2026). Development proceeds on that basis. It may change later, so every external service is connected through environment variables and can be swapped without code changes (section B9).
 
-**Option B (DigitalOcean managed setup), in the hosting doc since 22 November 2026.** It replaced the 21 November AWS cost-optimised option. PLG chooses between the proposed AWS setup and Option B.
+**Option B (DigitalOcean managed setup), in the hosting doc since 22 November 2026.** It replaced the 21 November AWS cost-optimised option. **Chosen on 27 December 2026**; the AWS setup below stays as the alternative.
 
 | Area | Option B |
 |---|---|
@@ -295,14 +295,15 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
 | Media | DigitalOcean Spaces with its CDN, through the existing S3 adapter (`S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY`, `MEDIA_PUBLIC_URL`). 250 GB + 1 TB transfer included. A separate private bucket for CVs later |
 | CDN, DNS, firewall | Cloudflare free plan in front of the app. **DNS decided 2026-11-22 (Route 1):** PLG's domain stays registered at GoDaddy, and only its nameservers move to Cloudflare. Before the switch, check every imported record against GoDaddy (email MX/SPF/DKIM, other subdomains, verification records). The old site keeps running until launch day, when one record changes. A `staging.` record can be added at any time. Videos and media are served from the Spaces CDN, not proxied through Cloudflare (Cloudflare's free-plan terms on serving video) |
 | Region | No UAE data centre: Frankfurt or Bangalore. App, database and Spaces in the same region, so first-time image optimisation reads the originals quickly |
-| Cost | About US$45/month at list prices, monthly, no contract (live site only) |
+| Cost | About US$45/month at list prices, monthly, no contract (live site only): App Platform 2 GB $25, PostgreSQL 1 GB $15.15, Spaces $5 (checked 27 Dec 2026). Cloudflare Free and UptimeRobot Free: $0 |
 | Staging | Optional own small App Platform app plus a separate database in the same managed PostgreSQL cluster: about US$5–12/month extra (total about US$50–57). Can be switched off when not needed |
 
 - **One app instance:** Next.js keeps its page cache per instance, and `revalidatePath` only refreshes that instance's copy. Scaling to two instances would need a shared cache handler.
-- **App work if Option B is chosen:**
+- **Settings prepared 28 December 2026:** `.do/app.yaml` (live), `.do/app.staging.yaml` (test site); steps and reasons in [`hosting-setup.md`](hosting-setup.md). Location: Frankfurt (new Spaces buckets are switched off in Bangalore).
+- **App work for Option B:**
   - set the Spaces endpoint for media (no code change expected; to verify);
   - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
-  - an App Platform spec with the health check `/next/health`;
+  - ~~an App Platform spec with the health check `/next/health`~~ done 28 Dec 2026;
   - check that 1 GB of memory is enough and that sharp works on the platform;
   - email: Microsoft Graph over HTTPS from PLG's Microsoft 365 mailbox (`GRAPH_*` settings), decided 24 Dec 2026; no DNS records needed;
   - powerleaguegaming.com added to Cloudflare too, with redirect rules forwarding it page by page to the new domain (decided 17 Dec 2026, `docs/backlog-old-domain-redirect.md`), keeping its mail records.
@@ -425,20 +426,25 @@ Integrations switch on when their variables are set, so the same code runs local
 | Variable | Purpose | Production value (example) |
 |---|---|---|
 | `DATABASE_URL` | PostgreSQL connection | RDS endpoint, `?sslmode=require` |
+| `DATABASE_POOL_MAX` | Most connections one copy of the app opens (default 10) | Option B: 5 live, 4 test site |
+| `DATABASE_CA_CERT` | CA certificate of the hosted database; turns on verified encryption | Option B: `${db.CA_CERT}` |
+| `BUILD_WITHOUT_DB` | `on` = the build doesn't use the database; pages are made on their first visit | Option B: `on` |
+| `CDN_PAGE_CACHE` | `off` = CDNs keep no copies of pages. **Fixed into the build** | Option B: `off`; empty with CloudFront |
 | `PAYLOAD_SECRET` | Signs CMS sessions | long random string |
 | `NEXT_PUBLIC_SITE_URL` | Public site address: canonical links, sitemap, robots.txt, share images, the CMS CSRF/CORS list. **Fixed into the build** | `https://www.<domain>` |
 | `SITE_INDEXING` | `off` keeps the site out of search engines (robots.txt, noindex, `X-Robots-Tag`). **Fixed into the build** | empty on production, `off` on staging |
 | `PREVIEW_SECRET` | Protects the preview route | long random string |
 | `S3_BUCKET`, `S3_REGION`, `S3_PREFIX` | Media storage on S3 (unset = local disk) | bucket name, `me-central-1`, `media` |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Only outside AWS (EC2 uses its IAM role) | — |
-| `S3_ENDPOINT` | Only for S3-compatible services other than AWS | — |
+| `S3_ENDPOINT` | Only for S3-compatible services other than AWS | Option B: `https://fra1.digitaloceanspaces.com` with `S3_REGION=us-east-1` |
+| `S3_ACL` | `public-read` = uploaded files are public, as the Spaces CDN needs | Option B: `public-read`; empty on AWS |
 | `MEDIA_PUBLIC_URL` | Media URLs point at the CDN instead of the app | `https://media.<domain>` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | Clear CDN cache on publish | distribution ID |
 | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_MAILBOX` | Outgoing email through PLG's Microsoft 365 (any one unset = printed to console) | Entra app "PLG Website Mailer"; mailbox `info@powerleaguegaming.com` |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Fallback for the forms' Google reCAPTCHA keys, used only when both CMS fields (Header & footer → Spam check) are empty | Usually unset: PLG's keys go in the CMS |
 | `FORMS_NOTIFY_TO` | Address that receives form emails (default info@powerleaguegaming.com) | `info@powerleaguegaming.com` |
 
-Code locations: `web/src/integrations/storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (Microsoft Graph), `recaptcha.ts` (Google reCAPTCHA).
+Code locations: `web/src/integrations/database.ts` (connection), `storage.ts` (S3), `cdn.ts` (CloudFront), `email.ts` (Microsoft Graph), `recaptcha.ts` (Google reCAPTCHA).
 
 ## B10. Deployment on EC2 (outline)
 
@@ -477,7 +483,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
 | Email | Microsoft Graph from PLG's Microsoft 365 mailbox (Entra app "PLG Website Mailer") | Decided and built 24 Dec 2026; waits for PLG's admin approval and a client secret |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
-| Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B most likely** (17 Dec 2026, not final; Option B replaced on 22 Nov 2026) |
+| Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B, decided 27 Dec 2026** |
 | Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 |
 | Spam check | Google reCAPTCHA v2 Invisible on every form, switchable per form; keys in PLG's Google account | Decided 18 Dec 2026; built 18 Dec 2026; waits for PLG's keys |
 | Old domain | powerleaguegaming.com forwards (301, page by page) to the new domain at go-live; its email keeps working | Decided 17 Dec 2026; new domain plgacachet.com (18 Dec 2026) |

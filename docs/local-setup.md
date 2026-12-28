@@ -2,7 +2,7 @@
 
 How to get the PLG Acachet website (Next.js + Payload CMS) running on your own computer, from a fresh machine to a working site and CMS.
 
-_Last updated: 24 December 2026 (form emails: Microsoft Graph; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
+_Last updated: 28 December 2026 (hosted-style settings; form emails: Microsoft Graph; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
 
 **Time needed:** about 15–20 minutes (most of it is downloading packages).
 **Result:** the website at <http://localhost:3000> and the CMS at <http://localhost:3000/admin>, filled with the Home page content.
@@ -236,6 +236,7 @@ The production setup (see `docs/hosting-architecture.md`) uses Amazon S3, CloudF
 | S3 media storage | `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` (a test bucket and an IAM user with access to it). For an S3-compatible local server such as MinIO also set `S3_ENDPOINT` |
 | Media from a CDN | `MEDIA_PUBLIC_URL` (restart `npm run dev` afterwards) |
 | Email | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_MAILBOX` (all four), optional `FORMS_NOTIFY_TO` (who receives form emails; default info@powerleaguegaming.com: point it at your own address when testing). Without them, each form send prints a `[form email]` line (to, subject, attached CV) in the terminal. **`npm run start` refuses to start with email on and a localhost site address**, so test real sending with `npm run dev` |
+| Hosted-style build and database | `BUILD_WITHOUT_DB=on`, `CDN_PAGE_CACHE=off`, `DATABASE_POOL_MAX`, `DATABASE_CA_CERT`; start with `npm run start:hosted` (see `docs/hosting-setup.md`) |
 | CDN refresh on publish | `CLOUDFRONT_DISTRIBUTION_ID` plus AWS credentials in your environment |
 | Spam check (Google reCAPTCHA v2 Invisible) | Nothing in `.env`: paste the keys in the CMS, **Header & footer → Spam check**, and save (pages refresh at once, no rebuild). To try it without PLG's keys, use Google's public test keys (in `.env.example`): every check passes and the badge says "for testing purposes only". Google's badge appears in the bottom-right corner once you click into a form. Empty both fields to switch it off again. `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` in `.env` are only a fallback for empty CMS fields. Each Form section's **Spam check** switch turns it off for that form |
 
@@ -245,7 +246,7 @@ Restart `npm run dev` after changing `.env`. Files uploaded while S3 is on live 
 
 | Problem | Fix |
 |---|---|
-| `EBADENGINE` error or Payload refuses to start | Check `node -v` is 22.23.5 or newer on the 22 line (or 24.22.3+ / 26.13.1+) |
+| `EBADENGINE` error or Payload refuses to start | Check `node -v` is 22.23.5 or newer on the 22 line (the only line we test and host on) |
 | `npm run db`: "port 5433 already in use" | Another PostgreSQL is running. Use `PG_PORT=5434 npm run db` and change `DATABASE_URL` to `:5434` |
 | `npm run db` fails on Windows | Install the latest "Microsoft Visual C++ Redistributable (x64)" and try again; or use option B/C in step 5 |
 | `npm run dev`: port 3000 in use | `npx next dev -p 3001` and set `NEXT_PUBLIC_SITE_URL=http://localhost:3001` |
