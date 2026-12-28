@@ -293,13 +293,13 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
 | App | DigitalOcean App Platform: one always-on Node app (`next start`), the same as on EC2. Automatic restart, zero-downtime deploys from GitHub, one-click rollback. Size 2 GB (1 GB to test) |
 | Database | DigitalOcean Managed PostgreSQL (UTF-8): daily backups, 7-day point-in-time restore. Optional standby node (~US$15/month) for about 1-minute failover |
 | Media | DigitalOcean Spaces with its CDN, through the existing S3 adapter (`S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`/`S3_SECRET_ACCESS_KEY`, `MEDIA_PUBLIC_URL`). 250 GB + 1 TB transfer included. A separate private bucket for CVs later |
-| CDN, DNS, firewall | Cloudflare free plan in front of the app. **DNS decided 2026-11-22 (Route 1):** PLG's domain stays registered at GoDaddy, and only its nameservers move to Cloudflare. Before the switch, check every imported record against GoDaddy (email MX/SPF/DKIM, other subdomains, verification records). The old site keeps running until launch day, when one record changes. A `staging.` record can be added at any time. Videos and media are served from the Spaces CDN, not proxied through Cloudflare (Cloudflare's free-plan terms on serving video) |
+| CDN, DNS, firewall | Cloudflare free plan in front of the app. **DNS decided 2026-11-22 (Route 1):** PLG's domain stays registered at GoDaddy, and only its nameservers move to Cloudflare. Before the switch, check every imported record against GoDaddy (email MX/SPF/DKIM, other subdomains, verification records). The old site keeps running until launch day, when one record changes. Videos and media are served from the Spaces CDN, not proxied through Cloudflare (Cloudflare's free-plan terms on serving video) |
 | Region | No UAE data centre: Frankfurt or Bangalore. App, database and Spaces in the same region, so first-time image optimisation reads the originals quickly |
 | Cost | About US$45/month at list prices, monthly, no contract (live site only): App Platform 2 GB $25, PostgreSQL 1 GB $15.15, Spaces $5 (checked 27 Dec 2026). Cloudflare Free and UptimeRobot Free: $0 |
-| Staging | Optional own small App Platform app plus a separate database in the same managed PostgreSQL cluster: about US$5–12/month extra (total about US$50–57). Can be switched off when not needed |
+| Staging | None (user, 28 Dec 2026): the current version goes straight to the live site. Changes are checked on a developer machine first |
 
 - **One app instance:** Next.js keeps its page cache per instance, and `revalidatePath` only refreshes that instance's copy. Scaling to two instances would need a shared cache handler.
-- **Settings prepared 28 December 2026:** `.do/app.yaml` (live), `.do/app.staging.yaml` (test site); steps and reasons in [`hosting-setup.md`](hosting-setup.md). PLG writes the final content on the test site; at launch its database and media are copied to the live site. No tracking on the test site. Location: Frankfurt (new Spaces buckets are switched off in Bangalore).
+- **Settings prepared 28 December 2026:** `.do/app.yaml` (live site, the only one); steps and reasons in [`hosting-setup.md`](hosting-setup.md). PLG writes the final content on the live site. Location: Frankfurt (new Spaces buckets are switched off in Bangalore).
 - **App work for Option B:**
   - set the Spaces endpoint for media (no code change expected; to verify);
   - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
@@ -426,7 +426,7 @@ Integrations switch on when their variables are set, so the same code runs local
 | Variable | Purpose | Production value (example) |
 |---|---|---|
 | `DATABASE_URL` | PostgreSQL connection | RDS endpoint, `?sslmode=require` |
-| `DATABASE_POOL_MAX` | Most connections one copy of the app opens (default 10) | Option B: 5 live, 4 test site |
+| `DATABASE_POOL_MAX` | Most connections one copy of the app opens (default 10) | Option B: 5 |
 | `DATABASE_CA_CERT` | CA certificate of the hosted database; turns on verified encryption | Option B: `${db.CA_CERT}` |
 | `BUILD_WITHOUT_DB` | `on` = the build doesn't use the database; pages are made on their first visit | Option B: `on` |
 | `CDN_PAGE_CACHE` | `off` = CDNs keep no copies of pages. **Fixed into the build** | Option B: `off`; empty with CloudFront |

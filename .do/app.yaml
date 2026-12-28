@@ -63,11 +63,11 @@ services:
       - key: DATABASE_CA_CERT
         value: ${db.CA_CERT}
         scope: RUN_TIME
-      # The 1 GB database allows 22 connections: live 5 + test 4, doubled while a release replaces the old copy = 18
+      # The 1 GB database allows 22 connections: 5, doubled while a release replaces the old copy = 10
       - key: DATABASE_POOL_MAX
         value: "5"
         scope: RUN_TIME
-      # --- Secrets: a different long random value for each app ---
+      # --- Secrets: long random values ---
       - key: PAYLOAD_SECRET
         value: ENTER-IN-DIGITALOCEAN
         scope: RUN_AND_BUILD_TIME

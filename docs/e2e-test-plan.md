@@ -1,10 +1,11 @@
 # PLG Acachet website: end-to-end test plan (before go-live)
 
-Last updated: 2026-12-18 (spam check with Google reCAPTCHA v2 Invisible built and tested locally, keys editable in the CMS: 3.13; form emails and CV upload built and tested locally: 3.9, 3.12); 2026-12-17 (forms and CVs emailed to info@powerleaguegaming.com, no HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-08 (forms and CVs to HubSpot, since replaced); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
+Last updated: 2026-12-28 (no test site: "Staging" tests move to the live site before the domain points at it); 2026-12-18 (spam check with Google reCAPTCHA v2 Invisible built and tested locally, keys editable in the CMS: 3.13; form emails and CV upload built and tested locally: 3.9, 3.12); 2026-12-17 (forms and CVs emailed to info@powerleaguegaming.com, no HubSpot: 3.9, 3.10, 3.12 updated); 2026-12-08 (forms and CVs to HubSpot, since replaced); 2026-12-04 (button labels clip on one line as in the prototype; long-text and 320 px checks re-run)
 
 Every kind of test the site should pass before it goes live, in one list so we can work through it and track progress. Each test has:
 - **Priority**: **Must** before launch, **Should** before launch, **Later** (nice to have, or after launch).
 - **Where**: **Local** (this machine), **Staging** (AWS test environment), **Prod** (the live site, just before or right after launch).
+  **There is no staging site** (user, 2026-12-28): run tests marked Staging on the live app, as many as possible before the domain points at it, the rest right after (`docs/hosting-setup.md` steps 8 and 10).
 - **Status**:
   - ✅ Pass;
   - ❌ Fail (see [Issues found](#issues-found));

@@ -1,6 +1,6 @@
 # Backlog: form submissions by email
 
-_Status: **built and approved; waiting for the client secret and a real email from the test site** (email through Microsoft Graph decided 2026-12-24; approval reported by the project lead 2026-12-28, not tested yet). Last updated: 2026-12-28._
+_Status: **built and approved; waiting for the client secret and a real email from the live site** (email through Microsoft Graph decided 2026-12-24; approval reported by the project lead 2026-12-28, not tested yet). Last updated: 2026-12-28._
 
 ## Decisions
 
@@ -31,7 +31,7 @@ _Status: **built and approved; waiting for the client secret and a real email fr
    as anyone in the company.
 2. Create a client secret (Entra > App registrations > PLG Website Mailer > Certificates & secrets), put it in the host's
    secret settings as `GRAPH_CLIENT_SECRET`, and note its expiry date: emails stop when it expires.
-3. Send one form of each kind from the test site with `FORMS_NOTIFY_TO` set to our own address, then to info@. The other
+3. Send one form of each kind from the live site (there is no test site) with `FORMS_NOTIFY_TO` set to our own address, then to info@. The other
    `GRAPH_*` settings are already in `.do/*.yaml`.
 4. In the app's Authentication settings, turn off "Allow public client flows" (only the test sign-in needed it), and
    remove the delegated `Mail.Send` permission.

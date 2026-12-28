@@ -7,8 +7,8 @@ _Status: **decided, not built**. **Cookiebot free plan** (2026-12-18), account c
 - The **Cookies** page (`/legal/cookies`) with its cookie table (CMS field, `legalDocument` → `cookieTable`) and the
   "Manage Cookie Preferences" button, which only shows a "not connected yet" note.
 - No banner (the prototype has none) and no tracking tags.
-- **Test site: all tracking stays off** (user, 2026-12-28). It deploys without the Tag Manager and Analytics access. When
-  tracking is built, it needs its own setting per site, left empty on the test site.
+- **The live site deploys without tracking** until this is built, and without waiting for the Tag Manager and Analytics
+  access. There is no test site (user, 2026-12-28). Tracking needs its own env setting, left empty on developer machines.
 
 ## Decision
 

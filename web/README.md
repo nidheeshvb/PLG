@@ -195,5 +195,5 @@ Never add an enum value and use it in the same migration: PostgreSQL refuses tha
 - The G42 case study shows computer-made placeholder visuals until PLG supplies photos (`docs/backlog-g42-visuals.md`); extra case study sections are on the backlog (`docs/backlog-case-study-extras.md`).
 - Provisioning the AWS environment (adapters for S3, CloudFront and email are built and switched on by env vars).
 - Thumbnails for the block picker.
-- Enforcing the Content Security Policy (report-only until staging shows no reports).
+- Enforcing the Content Security Policy (report-only until the live site shows no reports).
 - A lighter phone version of the Home showreel, and the 404 page without JavaScript (E2E-9-1, E2E-1-1 in `docs/e2e-test-plan.md`).
