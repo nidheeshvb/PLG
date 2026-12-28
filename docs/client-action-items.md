@@ -1,6 +1,6 @@
 # PLG Acachet website: what we need from you
 
-_Last updated: 24 December 2026 · For: PLG Acachet marketing team · From: the website team_
+_Last updated: 28 December 2026 · For: PLG Acachet marketing team · From: the website team_
 
 All pages of the new website are built, as in the approved design. A few parts are on the site but don't do their final job yet, because we need your answer or access to one of your accounts.
 
@@ -54,9 +54,7 @@ Today the CV is **not sent**: visitors can pick a file, but it doesn't reach you
 
 **Decided:** the website sends the form emails from your own Microsoft 365 account, using the mailbox info@powerleaguegaming.com. No other email service is used.
 
-The website is registered in your Microsoft 365 account as an app called "PLG Website Mailer". Before it can send emails, your Microsoft 365 administrator needs to approve it. Please ask them to allow this app (ID: a98475f2-a124-466e-9a57-d2eb9834da95) to send email from info@powerleaguegaming.com only, so the website can't send as anyone else in your company. We are happy to join a short call with them.
-
-**Your answer (done / not yet):**
+The website is registered in your Microsoft 365 account as an app called "PLG Website Mailer". Your Microsoft 365 administrator has approved it. Nothing more is needed from you.
 
 ---
 
@@ -133,11 +131,9 @@ Messages sent through the forms arrive by email at info@powerleaguegaming.com, w
 
 You can also add other people: open **Users**, add the person's name and email, set a starting password and give it to them privately (not by email). They can change it after they sign in. Everyone you add has the same full access.
 
-Who should get the first account?
+**Decided:** the first account is for PLG, with the email powerleaguegaming@gmail.com. We give you the password privately.
 
-**Name:**
-
-**Email:**
+Form messages stay in the admin area until you delete them.
 
 ---
 

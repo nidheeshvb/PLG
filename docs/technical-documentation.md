@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 27 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 28 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -150,7 +150,7 @@ The website is being built for the hosting plan in **PLG Acachet: Proposed Hosti
 
 **Chosen setup: Option B** (27 December 2026): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.
 
-**Email:** form emails and CMS password resets are sent from PLG's own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft's secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG's Microsoft 365 administrator approves the website's app ("PLG Website Mailer") for that one mailbox.
+**Email:** form emails and CMS password resets are sent from PLG's own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft's secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG's Microsoft 365 administrator has approved the website's app ("PLG Website Mailer") for that one mailbox.
 
 **Ready in the application:** uploads go to S3 once the bucket is configured; media can be served from the CDN; publishing a change clears it from the CDN automatically; email works with PLG's Microsoft 365; a health-check address (`/next/health`) is available for monitoring. Each of these is switched on by configuration at deployment, with no code changes, so the hosting choices can still change.
 
@@ -200,7 +200,7 @@ Developers can run the full website and CMS on their own computer by following `
 | 10 | Go-live (Option B, DigitalOcean): hosting, database, media storage, CDN, email (Microsoft 365), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
 
 ### Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain
-- **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. **Built on 18 December 2026.** Live sending starts once PLG's Microsoft 365 administrator approves the website's app. If an email with a CV can't be sent, the applicant is asked to try again; other messages are always kept in the CMS. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
+- **Forms:** every form submission (Home, Contact, job applications) is emailed to **info@powerleaguegaming.com**, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (**Inbox → Form messages**). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. **Built on 18 December 2026.** PLG's Microsoft 365 administrator has approved the website's app; live sending starts on the test site. Messages stay in the CMS until PLG deletes them. If an email with a CV can't be sent, the applicant is asked to try again; other messages are always kept in the CMS. Details: `docs/backlog-form-emails.md` and `docs/backlog-cv-upload.md`.
 - **Spam check:** Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (**Spam check**). We create the keys in PLG's Google account (free, no card). The keys are entered in the CMS (**Header & footer → Spam check**), so PLG can replace them at any time without a developer: the website uses new keys as soon as they are saved. The secret key is never shown on the website. **Built on 18 December 2026**; it starts working once the keys are entered.
 - **Cookie banner:** Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG's Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG's existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page. Planned implementation: `docs/backlog-cookie-consent.md`.
 - **Old domain:** at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working. Planned in `docs/backlog-old-domain-redirect.md`.
@@ -210,7 +210,6 @@ Developers can run the full website and CMS on their own computer by following `
 The full list is in the separate document **"What we need from you"** (`docs/client-action-items.md`, also shared as a Google Doc). In short:
 
 - **Cookies and visitor statistics:** access to the existing Google Analytics property and the Google Tag Manager container (the cookie banner needs no account), so the tools the current website uses carry over.
-- **CMS:** the name and email for the first account.
 - **Blog posts** on the current website (about 76): move them, or point their old addresses to new pages. Not blocking the launch.
 
-Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG's counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, "[to confirm]" facts, legal text) is entered by PLG directly in the CMS.
+Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG's counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, "[to confirm]" facts, legal text) is entered by PLG directly in the CMS, on the test site. At launch, that content is copied to the live website. The test site has no tracking, and the first CMS account is PLG (powerleaguegaming@gmail.com).

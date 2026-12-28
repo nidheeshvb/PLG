@@ -1,12 +1,14 @@
 # Backlog: cookie consent banner and tracking
 
-_Status: **decided, not built**. **Cookiebot free plan** (2026-12-18), account created with PLG's Google account (powerleaguegaming@gmail.com). Replaces the free self-hosted banner (2026-12-17), CookieYes (2026-12-02) and the first Cookiebot plan (2026-11-19). Last updated: 2026-12-18._
+_Status: **decided, not built**. **Cookiebot free plan** (2026-12-18), account created with PLG's Google account (powerleaguegaming@gmail.com). Replaces the free self-hosted banner (2026-12-17), CookieYes (2026-12-02) and the first Cookiebot plan (2026-11-19). Last updated: 2026-12-28._
 
 ## What is built
 
 - The **Cookies** page (`/legal/cookies`) with its cookie table (CMS field, `legalDocument` → `cookieTable`) and the
   "Manage Cookie Preferences" button, which only shows a "not connected yet" note.
 - No banner (the prototype has none) and no tracking tags.
+- **Test site: all tracking stays off** (user, 2026-12-28). It deploys without the Tag Manager and Analytics access. When
+  tracking is built, it needs its own setting per site, left empty on the test site.
 
 ## Decision
 

@@ -98,8 +98,22 @@ services:
         value: ENTER-IN-DIGITALOCEAN
         scope: RUN_TIME
         type: SECRET
-      # Email (GRAPH_*, FORMS_NOTIFY_TO): add once PLG's Microsoft 365 admin has approved the app
-      # (docs/backlog-form-emails.md). Until then form messages are kept in the CMS only.
+      # --- Email through PLG's Microsoft 365, to info@powerleaguegaming.com (docs/backlog-form-emails.md) ---
+      # To send test messages elsewhere, add FORMS_NOTIFY_TO in DigitalOcean.
+      - key: GRAPH_TENANT_ID
+        value: b956ee5f-7733-44f5-ad5f-c3351a57ce52
+        scope: RUN_TIME
+      - key: GRAPH_CLIENT_ID
+        value: a98475f2-a124-466e-9a57-d2eb9834da95
+        scope: RUN_TIME
+      - key: GRAPH_MAILBOX
+        value: info@powerleaguegaming.com
+        scope: RUN_TIME
+      # Emails stop when this secret expires: note the date
+      - key: GRAPH_CLIENT_SECRET
+        value: ENTER-IN-DIGITALOCEAN
+        scope: RUN_TIME
+        type: SECRET
 
 databases:
   - name: db

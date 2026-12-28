@@ -71,7 +71,7 @@ async function upsertUser(payload: Payload, email: string | undefined, password:
   if (!email || !password) return
   const existing = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1 })
   if (existing.docs[0]) return
-  await payload.create({ collection: 'users', data: { email, password, role, name: role === 'admin' ? 'Admin' : 'Editor' } })
+  await payload.create({ collection: 'users', data: { email, password, role, name: role === 'admin' ? process.env.SEED_ADMIN_NAME || 'Admin' : 'Editor' } })
   payload.logger.info(`  user: ${email} (${role})`)
 }
 

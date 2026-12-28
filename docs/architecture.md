@@ -252,7 +252,7 @@ On Join Us, "Apply for this role" in the Open roles section sends a browser even
 | Authentication | Payload auth (hashed passwords, signed sessions via `PAYLOAD_SECRET`) |
 | Authorisation | Admin (every account PLG creates): everything. Editor role kept in code, unused. Public: published pages and media only |
 | Drafts | Readable only by signed-in users; preview route protected by `PREVIEW_SECRET` |
-| Form messages | API create/update disabled; only the server action can create them |
+| Form messages | API create/update disabled; only the server action can create them. Kept until PLG deletes them in the CMS (decided 28 Dec 2026) |
 | Secrets | Environment variables only; `.env` never committed |
 | Indexing | `/admin`, `/api`, `/next` disallowed in robots.txt. `SITE_INDEXING=off` (staging, test sites) keeps the whole site out of search engines: robots.txt `Disallow: /`, noindex on every page, `X-Robots-Tag` header, empty sitemap |
 | Response headers | Set by the app on every response (`next.config.ts`): HSTS (1 year), `X-Frame-Options: SAMEORIGIN` + CSP `frame-ancestors 'self'` (the CMS live preview frames the site), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, Permissions-Policy (camera, microphone, location, payment, USB off), Content Security Policy in **report-only** mode until staging shows no reports; no `X-Powered-By` |
@@ -299,7 +299,7 @@ The production plan is the **AWS Middle East (UAE) architecture** in [`hosting-a
 | Staging | Optional own small App Platform app plus a separate database in the same managed PostgreSQL cluster: about US$5–12/month extra (total about US$50–57). Can be switched off when not needed |
 
 - **One app instance:** Next.js keeps its page cache per instance, and `revalidatePath` only refreshes that instance's copy. Scaling to two instances would need a shared cache handler.
-- **Settings prepared 28 December 2026:** `.do/app.yaml` (live), `.do/app.staging.yaml` (test site); steps and reasons in [`hosting-setup.md`](hosting-setup.md). Location: Frankfurt (new Spaces buckets are switched off in Bangalore).
+- **Settings prepared 28 December 2026:** `.do/app.yaml` (live), `.do/app.staging.yaml` (test site); steps and reasons in [`hosting-setup.md`](hosting-setup.md). PLG writes the final content on the test site; at launch its database and media are copied to the live site. No tracking on the test site. Location: Frankfurt (new Spaces buckets are switched off in Bangalore).
 - **App work for Option B:**
   - set the Spaces endpoint for media (no code change expected; to verify);
   - a Cloudflare version of `integrations/cdn.ts` if Cloudflare is to cache whole pages (otherwise it only caches static files and media);
@@ -481,7 +481,7 @@ A CI pipeline (e.g. GitHub Actions) can run lint, typecheck and build, then depl
 | Video | Plain MP4 on S3/CloudFront, optional lighter mobile video; no streaming service at launch | Proposed; code ready |
 | Firewall | AWS WAF | Optional |
 | Monitoring | CloudWatch, health check `/next/health` | Proposed; endpoint ready |
-| Email | Microsoft Graph from PLG's Microsoft 365 mailbox (Entra app "PLG Website Mailer") | Decided and built 24 Dec 2026; waits for PLG's admin approval and a client secret |
+| Email | Microsoft Graph from PLG's Microsoft 365 mailbox (Entra app "PLG Website Mailer") | Decided and built 24 Dec 2026; approved by PLG (reported 28 Dec 2026); needs a client secret and a real test |
 | Server sizing & cost | Base plans cover up to about 100,000 visitors a month (≈8 MB per visit, about 1 TB included transfer on both options). PLG checks Google Analytics and sends figures only if above that (steps in the hosting doc) | Decided 22 Nov 2026; client input only above 100,000/month |
 | Hosting option | Proposed AWS setup, or Option B (DigitalOcean App Platform + Managed PostgreSQL + Spaces, Cloudflare in front). Both are in the hosting doc | **Option B, decided 27 Dec 2026** |
 | Form destinations | Every form submission emailed to info@powerleaguegaming.com; copy kept in Form messages; no HubSpot | Decided 17 Dec 2026 (replaces HubSpot, 8 Dec); built 18 Dec 2026 |

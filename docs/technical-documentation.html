@@ -77,7 +77,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
   <header class="top">
     <div class="brand"><i></i>PLG Acachet · Website rebuild</div>
     <h1>Website Technical Documentation</h1>
-    <div class="meta"><span>Last updated 27 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
+    <div class="meta"><span>Last updated 28 December 2026</span><span class="pill">All pages built · pre-launch fixes done</span></div>
   </header>
 
   <nav class="toc" aria-label="Contents">
@@ -261,7 +261,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
         </tbody>
       </table></div>
       <p class="note"><b>Chosen setup: Option B</b> (27 December 2026): the DigitalOcean managed setup described in the hosting document (App Platform, managed PostgreSQL, Spaces for media, Cloudflare in front). The application works on both; the email service below was chosen to suit it.</p>
-      <p class="note"><b>Email:</b> form emails and CMS password resets are sent from PLG&rsquo;s own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft&rsquo;s secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG&rsquo;s Microsoft 365 administrator approves the website&rsquo;s app (&ldquo;PLG Website Mailer&rdquo;) for that one mailbox.</p>
+      <p class="note"><b>Email:</b> form emails and CMS password resets are sent from PLG&rsquo;s own Microsoft 365 mailbox, info@powerleaguegaming.com, through Microsoft&rsquo;s secure web connection (Microsoft Graph). No other email service or DNS records are needed. PLG&rsquo;s Microsoft 365 administrator has approved the website&rsquo;s app (&ldquo;PLG Website Mailer&rdquo;) for that one mailbox.</p>
       <p class="note"><b>Ready in the application:</b> uploads go to S3 once the bucket is configured, media can be served from the CDN, publishing clears the changed page from the CDN automatically, email works with PLG&rsquo;s Microsoft 365, and <code>/next/health</code> is available for monitoring. Each is switched on by configuration at deployment, with no code changes, so hosting choices can still change.</p>
       <p><b>Images and videos:</b> images are delivered in several sizes in modern formats (AVIF/WebP), so each device downloads only what it needs. Background videos are optimised MP4 files on S3 delivered through CloudFront; the banner can take a lighter video for phones, and a preview image shows instantly while the video loads.</p>
       <h3>Configuration</h3>
@@ -314,7 +314,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
       </table></div>
       <h3>Decided (17–18 December 2026): form emails and CVs (built), spam check (built), cookie banner, old domain</h3>
       <ul>
-        <li><b>Forms:</b> every form submission (Home, Contact, job applications) is emailed to <b>info@powerleaguegaming.com</b>, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (<b>Inbox &rarr; Form messages</b>). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. <b>Built on 18 December 2026.</b> Live sending starts once PLG&rsquo;s Microsoft 365 administrator approves the website&rsquo;s app. If an email with a CV can&rsquo;t be sent, the applicant is asked to try again; other messages are always kept in the CMS.</li>
+        <li><b>Forms:</b> every form submission (Home, Contact, job applications) is emailed to <b>info@powerleaguegaming.com</b>, with the CV attached to job applications. Pressing Reply answers the visitor. A copy of each message, without the CV, stays in the CMS (<b>Inbox &rarr; Form messages</b>). There is no HubSpot connection (this replaces the HubSpot decision of 8 December). CVs can be PDF or Word files up to 3 MB and are never stored on the website. <b>Built on 18 December 2026.</b> PLG&rsquo;s Microsoft 365 administrator has approved the website&rsquo;s app; live sending starts on the test site. Messages stay in the CMS until PLG deletes them. If an email with a CV can&rsquo;t be sent, the applicant is asked to try again; other messages are always kept in the CMS.</li>
         <li><b>Spam check:</b> Google reCAPTCHA (invisible version) on every form, so visitors see no tick box and the forms look as designed; a small Google badge shows in the bottom-right corner of pages with a form, and only a suspicious sender gets a picture puzzle. It can be switched off per form in the CMS (<b>Spam check</b>). We create the keys in PLG&rsquo;s Google account (free, no card). The keys are entered in the CMS (<b>Header &amp; footer &rarr; Spam check</b>), so PLG can replace them at any time without a developer: the website uses new keys as soon as they are saved. The secret key is never shown on the website. <b>Built on 18 December 2026</b>; it starts working once the keys are entered.</li>
         <li><b>Cookie banner:</b> Cookiebot free plan instead of CookieYes (no monthly fee; one domain, up to 50 pages), account created with PLG&rsquo;s Google account (powerleaguegaming@gmail.com). GDPR opt-in, choice kept one year, Google Consent Mode, monthly cookie scan and consent log. PLG&rsquo;s existing Google Tag Manager container loads the same tools as today, each only after consent. Cookiebot fills in the cookie list on the Cookies page.</li>
         <li><b>Old domain:</b> at go-live, powerleaguegaming.com forwards page by page to the new website; its email addresses keep working.</li>
@@ -326,10 +326,9 @@ footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:
       <p>The full list is in the separate document &ldquo;What we need from you&rdquo;. In short:</p>
       <ul class="checks">
         <li><b>Cookies and visitor statistics:</b> access to the existing Google Analytics property and the Google Tag Manager container (the cookie banner needs no account), so the tools the current website uses carry over.</li>
-        <li><b>CMS:</b> the name and email for the first account.</li>
         <li><b>Blog posts</b> on the current website (about 76): move them, or point their old addresses to new pages. Not blocking the launch.</li>
       </ul>
-      <p class="note">Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG&rsquo;s counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, &ldquo;[to confirm]&rdquo; facts, legal text) is entered by PLG directly in the CMS.</p>
+      <p class="note">Already decided: no scheduled publishing, no Arabic version, legal wording written by PLG&rsquo;s counsel, and everyone PLG adds to the CMS has full access. Hosting is handled separately. Placeholder content that the design itself marks (team bios and social links, job descriptions, three case study key visuals, gallery photos, &ldquo;[to confirm]&rdquo; facts, legal text) is entered by PLG directly in the CMS, on the test site. At launch, that content is copied to the live website. The test site has no tracking, and the first CMS account is PLG (powerleaguegaming@gmail.com).</p>
     </section>
   </main>
 

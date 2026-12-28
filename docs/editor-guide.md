@@ -2,7 +2,7 @@
 
 How to update the website yourself using the content management system (CMS). No technical knowledge needed.
 
-_Last updated: 18 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
+_Last updated: 28 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
 
 ---
 
@@ -123,6 +123,7 @@ After signing in you see the **Dashboard**. The menu on the left (click ☰ if i
 | Send visitors from one page to another | That page → **Forward visitors to** (right side) |
 | Change how a page appears on Google / when shared | **Pages →** your page → **SEO** tab |
 | Read contact form messages and job applications | **Inbox → Form messages** |
+| Delete a form message or job application | **Inbox → Form messages** → open it → **⋯ → Delete** (delete the email in the info@ mailbox too) |
 | Change the office email, phone, address or hours | **Pages → Contact → Office** → **Contact details** |
 | Change the "What are you looking to unlock?" choices | **Pages → Contact → Form** → **Detailed enquiry** → **Choices** |
 | Add or replace the Google reCAPTCHA keys | **Settings → Header & footer → Spam check**, paste **Site key** and **Secret key**, **Save**, then send a test message |
@@ -765,7 +766,7 @@ To show a case study on Home: **Pages → Home → Case study showcase → Case 
 
 Each message is also **emailed to info@powerleaguegaming.com** at the moment it is sent, so you don't need to check this list every day: it is the backup copy. **CV file** only shows the name and size of the CV; the CV itself is attached to the email, and the website does not keep it.
 
-Messages can't be edited. Admins can delete them.
+Messages can't be edited. They stay here until you delete them: open the message → **⋯ → Delete**. If someone asks you to erase their details, delete the message here **and** the email in the info@powerleaguegaming.com mailbox (with the CV, if there is one).
 
 ## 16. Users and passwords
 

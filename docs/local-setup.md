@@ -2,7 +2,7 @@
 
 How to get the PLG Acachet website (Next.js + Payload CMS) running on your own computer, from a fresh machine to a working site and CMS.
 
-_Last updated: 28 December 2026 (hosted-style settings; form emails: Microsoft Graph; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
+_Last updated: 28 December 2026 (hosted-style settings, `SEED_ADMIN_NAME`; form emails: Microsoft Graph; spam check: reCAPTCHA; Node 22.23.5, Payload 3.94)_
 
 **Time needed:** about 15–20 minutes (most of it is downloading packages).
 **Result:** the website at <http://localhost:3000> and the CMS at <http://localhost:3000/admin>, filled with the Home page content.
@@ -73,7 +73,7 @@ Open `web/.env` and set:
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` (it is also the only address allowed to use the CMS sign-in cookie, so open the site at exactly this address, not `127.0.0.1`, when testing a production build) |
 | `SITE_INDEXING` | Leave empty. `off` is for staging/test sites (keeps them out of search engines) |
 | `PREVIEW_SECRET` | Another random string |
-| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Your local admin login (any email format works, e.g. `admin@plg.test`) |
+| `SEED_ADMIN_NAME` / `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Your local admin login (any email format works, e.g. `admin@plg.test`); the name is optional |
 | `SEED_EDITOR_EMAIL` / `SEED_EDITOR_PASSWORD` | A local editor login for testing the editor view |
 | Everything under "Production integrations" | **Leave empty.** S3, CloudFront and email stay off locally; files are saved to `web/media/` and emails are printed in the terminal |
 

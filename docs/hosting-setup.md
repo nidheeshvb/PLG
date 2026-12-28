@@ -12,6 +12,7 @@ For developers. The settings are in [`.do/app.staging.yaml`](../.do/app.staging.
 | Database (same server) | `plg_test` | `plg_live` |
 | Spaces bucket (one US$5 subscription) | `plg-acachet-test-media` | `plg-acachet-media` |
 | Search engines | blocked | allowed |
+| Tracking and cookies | none: no Google Analytics, Tag Manager or other tags | after consent, once the cookie banner is built |
 
 **Location: Frankfurt** (`fra`, `fra1`) for everything. New Spaces buckets are switched off in Bangalore (seen in the account, 28 Dec 2026).
 
@@ -26,12 +27,22 @@ Costs start when a service is created, so create them only when the step before 
      `ALTER DATABASE plg_test OWNER TO plg_test;` and `ALTER DATABASE plg_live OWNER TO plg_live;`
      (if refused, first `GRANT plg_test TO doadmin;` and the same for `plg_live`).
 3. **Spaces.** The two buckets above, Standard storage, CDN on. Create one access key per bucket, limited to that bucket.
-4. **Test app.** Create it from `.do/app.staging.yaml`. Enter the secrets in DigitalOcean: `PAYLOAD_SECRET`, `PREVIEW_SECRET` (new random values, different for each app), `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. Check the monthly price shown before confirming.
+4. **Test app.** Create it from `.do/app.staging.yaml`. Enter the secrets in DigitalOcean: `PAYLOAD_SECRET`, `PREVIEW_SECRET` (new random values, different for each app), `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `GRAPH_CLIENT_SECRET` (created in PLG's Microsoft Entra, see [backlog-form-emails.md](backlog-form-emails.md)). Check the monthly price shown before confirming.
 5. **DNS.** Add the `staging` CNAME that DigitalOcean shows, in PLG's GoDaddy DNS.
 6. **Trusted sources.** On the database, allow only the apps (plus our own address while loading content).
-7. **First content.** From a developer machine, run `npm run seed` with the test site's database and Spaces settings, then change the seeded passwords.
-8. **Check** `/next/health`, every page, `/admin`, an image upload, a publish, and memory and database connections under **Insights**.
-9. **Launch.** Merge `dev` into `main`, create the live app from `.do/app.yaml`, then DNS through Cloudflare. Turn off Cloudflare's own Email Address Obfuscation for the domain.
+7. **First content, once.** Merge the December design update into `dev` first. Then, from a developer machine, run `npm run seed` with the test site's database and Spaces settings, and for the accounts:
+   - `SEED_ADMIN_NAME=PLG`, `SEED_ADMIN_EMAIL=powerleaguegaming@gmail.com`, `SEED_ADMIN_PASSWORD` = a new strong password (never in chat, docs or git);
+   - `SEED_EDITOR_EMAIL` and `SEED_EDITOR_PASSWORD` set to empty, so no test account is created.
+
+   **Never run the seed again after PLG starts editing: it puts the original page content back over their changes.** Releases don't touch content.
+8. **Check** `/next/health`, every page, `/admin`, an image upload, a publish, one form of each kind (email arrives at info@, Reply goes to the visitor), a CMS password reset, and memory and database connections under **Insights**.
+9. **Launch.** PLG writes the final content on the test site, so the live site starts from a copy of it, not from the seed:
+   1. Agree a time when PLG stops editing.
+   2. Merge `dev` into `main`.
+   3. Copy the database `plg_test` to `plg_live` (`pg_dump --no-owner --no-privileges`, restored as `plg_live`) and every file from the test bucket to the live bucket (same `media/` folder).
+   4. Delete the test entries in **Form messages** on the live copy.
+   5. Create the live app from `.do/app.yaml`; check pages, images and sign-in. From here PLG edits only the live site.
+   6. Switch DNS through Cloudflare. Turn off Cloudflare's own Email Address Obfuscation for the domain.
 
 ## Why the settings are what they are
 
@@ -54,4 +65,4 @@ Costs start when a service is created, so create them only when the step before 
 - All 11 pages with 4 connections: all correct, cached from the second visit, and not cacheable by a CDN. Next's own files keep their one-year cache.
 - A publish showed on the page at once; 6 saves at the same time finished without errors.
 
-**Not tested until the services exist:** Spaces uploads and its CDN, the settings files on DigitalOcean itself, memory use there, and whether 1 GB is enough for the test site.
+**Not tested until the services exist:** real emails sent by the app itself, the copy from test to live, Spaces uploads and its CDN, the settings files on DigitalOcean itself, memory use there, and whether 1 GB is enough for the test site.

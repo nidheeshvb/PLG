@@ -1,6 +1,6 @@
 # Backlog: form submissions by email
 
-_Status: **built, waiting for PLG's Microsoft 365 admin** (email through Microsoft Graph decided 2026-12-24). Last updated: 2026-12-24._
+_Status: **built and approved; waiting for the client secret and a real email from the test site** (email through Microsoft Graph decided 2026-12-24; approval reported by the project lead 2026-12-28, not tested yet). Last updated: 2026-12-28._
 
 ## Decisions
 
@@ -26,12 +26,13 @@ _Status: **built, waiting for PLG's Microsoft 365 admin** (email through Microso
 
 ## To finish
 
-1. **PLG's Microsoft 365 admin** allows the app to send from info@ only, with Exchange RBAC for Applications (role
+1. ~~**PLG's Microsoft 365 admin**~~ **Approved (reported 2026-12-28).** Still check that it is limited to this one mailbox. It should allow the app to send from info@ only, with Exchange RBAC for Applications (role
    *Application Mail.Send*, scope = that mailbox). Don't grant tenant-wide `Mail.Send` in Entra: it lets the app send
    as anyone in the company.
 2. Create a client secret (Entra > App registrations > PLG Website Mailer > Certificates & secrets), put it in the host's
    secret settings as `GRAPH_CLIENT_SECRET`, and note its expiry date: emails stop when it expires.
-3. Send one form of each kind from staging with `FORMS_NOTIFY_TO` set to our own address, then to info@.
+3. Send one form of each kind from the test site with `FORMS_NOTIFY_TO` set to our own address, then to info@. The other
+   `GRAPH_*` settings are already in `.do/*.yaml`.
 4. In the app's Authentication settings, turn off "Allow public client flows" (only the test sign-in needed it), and
    remove the delegated `Mail.Send` permission.
 
@@ -39,5 +40,6 @@ _Status: **built, waiting for PLG's Microsoft 365 admin** (email through Microso
 
 - Each form sends one email to info@powerleaguegaming.com per submission; Reply goes to the visitor.
 - The app can't send from any other mailbox.
-- Form messages are still saved in the CMS.
+- Form messages are still saved in the CMS. The website never deletes them: PLG removes them when needed
+  (**Inbox → Form messages**, decided 2026-12-28).
 - Local development works with no email settings (emails printed to the console).
