@@ -14,8 +14,9 @@ import type { Page } from '../payload-types'
 import { docBody, paragraphs, richParagraph } from './lexical'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
-/** The prototype's asset folder (repo root /assets). */
+/** The prototype's asset folder (repo root /assets): photos and logos in images/, films in video/. */
 const ASSETS = path.resolve(dirname, '../../../assets')
+const assetPath = (file: string) => path.join(ASSETS, file.endsWith('.mp4') ? 'video' : 'images', file)
 const context = { disableRevalidate: true }
 
 /** `as`: store a copy under another file name (e.g. the same photo with its own focal point for one page). */
