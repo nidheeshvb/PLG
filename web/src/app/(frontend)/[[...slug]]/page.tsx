@@ -5,6 +5,7 @@ import { notFound, redirect } from 'next/navigation'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { getAllPagePaths, getPageByPath, pathFromSegments } from '@/lib/payload'
+import { buildWithoutDb } from '@/lib/siteEnv'
 import type { Media } from '@/payload-types'
 
 import { EmptyPage } from './EmptyPage'
@@ -12,6 +13,7 @@ import { EmptyPage } from './EmptyPage'
 type Props = { params: Promise<{ slug?: string[] }> }
 
 export async function generateStaticParams() {
+  if (buildWithoutDb) return []
   try {
     const paths = await getAllPagePaths()
     return paths.map((p) => ({ slug: p === '/' ? [] : p.slice(1).split('/') }))

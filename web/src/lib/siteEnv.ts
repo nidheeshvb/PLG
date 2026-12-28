@@ -13,6 +13,13 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || LOCAL_URL).replace(/
  */
 export const indexingAllowed = process.env.SITE_INDEXING !== 'off'
 
+/**
+ * BUILD_WITHOUT_DB=on: the build doesn't touch the database (DigitalOcean's build machines can't reach a
+ * protected one). Each page is then made on its first visit and cached from there, instead of during the build.
+ */
+export const buildWithoutDb =
+  process.env.BUILD_WITHOUT_DB === 'on' && process.env.NEXT_PHASE === 'phase-production-build'
+
 const isLocalHost = (url: string) => {
   try {
     const { hostname } = new URL(url)
@@ -32,7 +39,9 @@ export const isLiveSite = process.env.NODE_ENV === 'production' && !isLocalHost(
  */
 export function checkProductionEnv() {
   if (process.env.NODE_ENV !== 'production') return
-  const missing = ['DATABASE_URL', 'PAYLOAD_SECRET', 'NEXT_PUBLIC_SITE_URL'].filter((name) => !process.env[name])
+  const missing = ['DATABASE_URL', 'PAYLOAD_SECRET', 'NEXT_PUBLIC_SITE_URL'].filter(
+    (name) => !process.env[name] && !(name === 'DATABASE_URL' && buildWithoutDb),
+  )
   if (missing.length) {
     throw new Error(`Missing required setting(s): ${missing.join(', ')}. See web/.env.example.`)
   }

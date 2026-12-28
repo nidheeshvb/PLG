@@ -46,6 +46,20 @@ const securityHeaders = [
   ...(indexingAllowed ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
 ]
 
+// CDN_PAGE_CACHE=off: the CDN in front must not keep copies of pages. Next.js lets CDNs keep a page for a year, which
+// is right only where a publish also clears the CDN (CloudFront, integrations/cdn.ts). DigitalOcean's built-in
+// CDN can't be cleared, so editors' changes wouldn't show. Next.js's own page cache keeps working.
+const pageCacheHeaders =
+  process.env.CDN_PAGE_CACHE === 'off'
+    ? [
+        {
+          // pages only: not Next's own files, the CMS, the API or anything with a file ending
+          source: '/((?!_next/|admin|api/|next/|.*\\..*).*)',
+          headers: [{ key: 'Cache-Control', value: 'private, no-cache' }],
+        },
+      ]
+    : []
+
 const nextConfig: NextConfig = {
   // don't advertise the stack (withPayload also skips its own X-Powered-By when this is false)
   poweredByHeader: false,
@@ -54,7 +68,7 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: '5mb' },
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [{ source: '/:path*', headers: securityHeaders }, ...pageCacheHeaders]
   },
   images: {
     // several sizes per image in modern formats; each device downloads only what it needs

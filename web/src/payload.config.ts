@@ -16,6 +16,7 @@ import { Roles } from './collections/Roles'
 import { TeamMembers } from './collections/TeamMembers'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
+import { databasePool } from './integrations/database'
 import { emailAdapter } from './integrations/email'
 import { storagePlugin } from './integrations/storage'
 import { checkProductionEnv, siteUrl } from './lib/siteEnv'
@@ -58,7 +59,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: databasePool(),
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   sharp,
