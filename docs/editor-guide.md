@@ -2,7 +2,7 @@
 
 How to update the website yourself using the content management system (CMS). No technical knowledge needed.
 
-_Last updated: 18 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
+_Last updated: 28 December 2026 · Covers: Home, About, Our Story, The Team, Join Us, Services, Our Work, Contact and Legal pages, header and footer. More pages are added to this guide as they are built._
 
 ---
 
@@ -79,6 +79,8 @@ After signing in you see the **Dashboard**. The menu on the left (click ☰ if i
 | Make a case study tile full width on Our Work | The case study → **Wide tile on Our Work** |
 | Edit a full case study (brief, approach, figures, photos) | The case study → **Case study** tab |
 | Change the photo at the top of an open case study | The case study → **Case study** tab → **Banner image** |
+| Change the picture shown before a case study's film plays | The case study → **Case study** tab → **Film cover picture** |
+| Change the name written on the Mujtamae photo (About) | **Pages → About Us → Text with image → Name on the image** |
 | Make a tile's clip play without hovering | The case study → **Tile** tab → **Play the clip whenever the tile is on screen** |
 | Mark a fact as still to be confirmed | Put it in [square brackets] in the case study text: it shows highlighted in orange until you remove the brackets |
 | Link to one case study | Use the web address `/our-work#case-` followed by its **URL name** (e.g. `/our-work#case-kfc`) |
@@ -341,7 +343,7 @@ Some fields only appear for one style.
 | **Background photo** | Inner page | *Dimmed* (standard) or *Brighter* (About). To choose which part of the photo stays visible, set the photo's focal point ([section 9](#9-images-and-videos)). |
 | **Intro text** | both | The paragraph beside (inner page) or under (showreel) the headline. On inner pages, make words **bold** to show them in brighter white. |
 | **Buttons** | both | Up to 2 buttons ([section 7](#7-buttons-and-links)). Usually one *Orange*, one *Outline*. |
-| **Background video** | both | Muted, looping video. MP4, ideally under 8 MB ([section 9](#9-images-and-videos)). Optional on inner pages (Our Work uses the showreel); a pause button appears automatically in the corner. |
+| **Background video** | both | Muted, looping video. MP4, ideally under 8 MB ([section 9](#9-images-and-videos)). Optional on inner pages (Our Work has one); a pause button appears automatically in the corner. |
 | **Lighter video for phones** | both | Optional smaller video for phones. Leave empty to use the main video. |
 | **Background image** | both | Shown instantly while a video loads, and instead of the video if there is none. **Required.** |
 | **Show the "scroll down" indicator** | Showreel | The small mouse-shaped icon at the bottom. |
@@ -389,7 +391,7 @@ A small heading on the left and one large paragraph whose words light up as you 
 Heading, text and a button beside a picture. Two styles:
 
 - **Image fades into the background** ("Who we are" on Home).
-- **Rounded image on a grey band** ("Mujtamae" on About): adds an optional list and an optional report card over the picture.
+- **Rounded image on a grey band** ("Mujtamae" on About): adds an optional list, and an optional name and report card over the picture.
 
 | Field | What it does |
 |---|---|
@@ -401,6 +403,7 @@ Heading, text and a button beside a picture. Two styles:
 | **Image** | The picture. **Required.** |
 | **Image position** | **Right** or **Left** of the text. |
 | **Fade the image into the background** | *Fade* style only. Softens the image's edge into the dark background. |
+| **Name on the image** | *Rounded image* only. A short name in capitals beside the PLG mark, at the top left of the picture (e.g. "Mujtamae"). Leave empty to hide both. |
 | **Report card over the image** | *Rounded image* only. A small illustrative dashboard: **Card title**, **Badge** (pulsing, e.g. "Live"), up to 5 **Bars** (label + fill %, they fill up as the picture scrolls in) and a **Small caption**. Leave **Card title** empty to hide the card. |
 
 ### Cards
@@ -676,7 +679,8 @@ The website automatically creates smaller versions of every picture for each dev
 | **03 The Impact: headline figures** | 1–4 big figures with what they measure (e.g. "15,000" / "Attendees across six days") |
 | **Other results (optional)** | A bullet list under the figures |
 | **Gallery photos** | Up to 5: two halves, one full width, two halves. With 5 photos they fill the gallery on their own; with fewer, the key visual comes first |
-| **Photo after the impact** / **Film after the impact** | A photo and a film side by side, each with a small caption. Without a film, the short clip is used |
+| **Photo after the impact** / **Film after the impact** | A photo and a film side by side, each with a small caption. Without a film, the short clip is used; without either, a picture takes the film's place |
+| **Film cover picture (optional)** | Shown before the film plays, or instead of the film when there is none (without a caption). Empty: the key visual |
 | **Search description** | The page description while the case study is open (about 150 characters) |
 | **URL name**, **Order** (right side) | The address `/our-work#case-<URL name>`, and the position on Our Work (lower first) |
 
@@ -686,7 +690,9 @@ Editing a case study updates it **everywhere** it's shown, after you click **Sav
 
 To show a case study on Home: **Pages → Home → Case study showcase → Case studies → Add Case study**.
 
-> Every case study has its own photos except G42, which still uses library photos ("Key visual to come") until PLG supplies project photos.
+> Every case study has its own pictures. **G42's are computer-made placeholders**, not project photos: replace them when real photos are available (**Key visual**, **Banner image**, **Gallery photos**, **Photo after the impact**, **Film cover picture**).
+>
+> Call of Duty, EA Sports, KFC and Pizza Hut have their own film. It is set twice: as the **Short clip** (plays on the tile) and as the **Film after the impact**. Change both.
 >
 > To use the same photo with two different crops (e.g. the tile and the banner), upload it twice and set a focal point on each copy: a focal point applies everywhere the photo is used.
 

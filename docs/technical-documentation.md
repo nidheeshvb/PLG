@@ -1,6 +1,6 @@
 # PLG Acachet Website — Technical Documentation
 
-_Last updated: 27 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
+_Last updated: 28 December 2026 · Status: Phase 1 complete (every page is built); pre-launch fixes from testing done_
 
 ---
 
@@ -52,7 +52,7 @@ Each page has:
 ### 4.2 Shared content
 | Collection | Used for |
 |---|---|
-| Case studies | Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, banner image, gallery of up to 5 photos, photo and film, search description, order; a tile clip can play on hover or whenever the tile is on screen. Text in [square brackets] shows highlighted as "to be confirmed" |
+| Case studies | Tiles (Home, Our Work) and the full case study that opens over Our Work: client, services, market, year, brief, approach, 1–4 impact figures, other results, banner image, gallery of up to 5 photos, photo and film (with its own cover picture, or a picture instead of a film), search description, order; a tile clip can play on hover or whenever the tile is on screen. Text in [square brackets] shows highlighted as "to be confirmed" |
 | Partner logos | The scrolling logo strip (40 client logos); order and display size per logo on desktop and phone |
 | Team members | The Team page: name, job title, photo, filter group, org chart position (and column head), "Senior account owner" label, bio, social links, order |
 | Open roles | Join Us job listings: title, team, location, type, description, key points, "show on the website" switch, order. Also fills the application form's role list |
@@ -66,7 +66,7 @@ Each page has:
 | Banner (top of page) | Page-top banner. Styles: *Showreel* (Home, full-screen video) and *Inner page* (automatic breadcrumb, headline with orange last word, intro and buttons) | Style, video, background image, headline (size: wrapping, one line, fitted; slightly larger or smaller on phones), photo dimmed or brighter, intro text, buttons, scroll indicator, brand mark |
 | Section menu | Bar of links under the banner | Links generated either from the page's sections (highlighting the one being read) or from the main menu's sub-links (highlighting this page, with a "Back to…" link); optional note; *numbered* look that stays at the top while scrolling with a progress line and gives way to the main menu (Services) |
 | Lead paragraph | Large paragraph whose words light up while scrolling, optional diagram, details row and closing line | Text size, orange words (end of paragraph, particular names or a phrase), animation on/off, diagrams "Three into one", "Lanes into one" (rows with photos, lines drawn while scrolling) and "One line across lanes" (columns crossed by one line drawn while scrolling), row with heading, text and a labelled list (Join Us markets), heading above the paragraph, short notes, grey band background, closing line with button |
-| Text with image | Heading, text and button beside an image. Styles: *fade* (Home) and *rounded image on grey band* (About "Mujtamae") | Image left or right, shaded title, fade edge, button on/off, list, illustrative report card with bars |
+| Text with image | Heading, text and button beside an image. Styles: *fade* (Home) and *rounded image on grey band* (About "Mujtamae") | Image left or right, shaded title, fade edge, button on/off, list, name on the image, illustrative report card with bars |
 | Cards | Row of image cards (swipeable on mobile). Styles: *numbered* and *pillar* | Card style, cards (title, label, text, image, link), note, white or dark background |
 | Side-by-side statements | Heading plus 2–3 large statements (Vision & Mission) | Statements, brand mark on/off |
 | Text over image | Heading and text over a drifting photo with a scrolling fact strip | Image, text, strip items |
@@ -195,6 +195,7 @@ Developers can run the full website and CMS on their own computer by following `
 | 7 | **Our Work** (video banner with pause button, filter bar, eight case study tiles, full case study view, brand logos, call to action) | ✅ Complete — in review. Extra case study sections from the design kept in the backlog |
 | 8 | **Contact** (banner, detailed enquiry form with promises and choices, office with live local time, copy and directions) | ✅ Complete — in review |
 | 9 | **Legal** (Terms & Conditions, Privacy Policy, Cookies: header, document switcher, numbered contents, sections, cookie table, questions box). `/legal` opens Terms | ✅ Complete — in review. Wording by counsel still needed; cookie preferences button waits for the consent platform |
+| — | **Design update of 16–23 December**: new photos on About (banner, three pillars, Mujtamae with its name on the photo, Why the UAE), on the "More about us" tiles and for the Contact office; a new Our Work banner video; own films with cover pictures for Call of Duty, EA Sports, KFC and Pizza Hut; own visuals for G42 (computer-made placeholders until project photos arrive) | ✅ Done. Compared with the design at desktop, tablet and phone widths |
 | — | **New photos from the design team** (3 Dec): own photos for Home (banner video, sections, key numbers, case study tiles), Services (banner, categories, service photos) and seven of the eight case studies (tile, banner, five-photo gallery, photo after the impact); 40 client logos in the logo strip. Case studies gained a banner image and a "play the clip whenever on screen" option. Also taken over: the new Home card photo shape and sliders from 1188 px, new favicons; photo crops now follow the design on every banner and call to action | ✅ Done. Compared with the design at desktop, tablet and phone widths |
 | — | **Pre-launch fixes from testing** (20 Nov): security headers, staging kept out of search, start-up settings check, CMS sign-in protection, safe links, forms send once and are accessible, long text wraps, images update every page when changed in the CMS, lighter pages, "Open in a new tab" everywhere | ✅ Done. Also done: Node and CMS upgrade with the latest security updates (no high-severity issues left in the packages). Still to do: a lighter phone version of the Home video |
 | 10 | Go-live (Option B, DigitalOcean): hosting, database, media storage, CDN, email (Microsoft 365), domain; cookie banner and Google Tag Manager; powerleaguegaming.com forwarded to the new domain | Planned |
